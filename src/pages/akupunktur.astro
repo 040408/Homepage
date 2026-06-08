@@ -1,0 +1,161 @@
+---
+// Akupunktur — Redesign nach handover_2026-06-01_Leistungs-Subpages
+// (Quelle: quellen/Akupunktur.html). Text-only-Hero, 3 Methoden, 12
+// Indikationen (.indik-grid), GOÄ-Hinweis, 8 FAQ. Wiederverwendet die
+// Subpage-Infrastruktur (SubpageHero, KeyFacts, .tiles-grid, .closing-note).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import KeyFacts from '../components/KeyFacts.astro';
+import '../styles/subpage.css';
+
+const siteUrl = (Astro.site?.href ?? 'https://www.urologie-wor.de/').replace(/\/$/, '');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': siteUrl + '/#praxis',
+  name: 'Urologische Praxis Dr. med. Sandra Kurbin',
+  alternateName: 'Urologie Wolfratshausen – Dr. Kurbin',
+  description:
+    'Koreanische Handakupunktur als ergänzende Therapie in der urologischen Praxis Dr. Kurbin in Wolfratshausen — Privatleistung nach GOÄ.',
+  url: siteUrl + '/akupunktur/',
+  telephone: '+49-8171-999499',
+  email: 'anmeldung@urologie-wor.de',
+  medicalSpecialty: 'Urology',
+  address: { '@type': 'PostalAddress', streetAddress: 'Moosbauerweg 5', addressLocality: 'Wolfratshausen', postalCode: '82515', addressRegion: 'BY', addressCountry: 'DE' },
+  areaServed: ['Wolfratshausen', 'Geretsried', 'Bad Tölz', 'Starnberg', 'Penzberg', 'Holzkirchen', 'München Süd'],
+  availableService: {
+    '@type': 'MedicalProcedure',
+    name: 'Koreanische Handakupunktur in der Urologie',
+    procedureType: 'https://schema.org/TherapeuticProcedure',
+    howPerformed: 'Koreanische Handakupunktur — Reizung von Akupunkturpunkten ausschließlich an der Hand mit feinen, sterilen Einmalnadeln, als ergänzende Therapie bei funktionellen urologischen Beschwerden.',
+  },
+};
+
+const methoden = [
+  { term: 'Nur an der Hand', description: 'Die Nadeln werden ausschließlich an der Hand gesetzt. Sie bleiben bekleidet und sitzen während der Behandlung entspannt.' },
+  { term: 'Mikrosystem der Hand', description: 'Der gesamte Körper ist als Reflexzone auf der Hand abgebildet — so lassen sich innere Organe gezielt über kleine Punkte erreichen.' },
+  { term: 'Besonders sanft', description: 'Sehr dünne, sterile Kurznadeln; die Reizung ist schwächer und verträglicher als bei der klassischen Körperakupunktur.' },
+];
+
+const indikationen = [
+  'Schwache Blase / Harninkontinenz', 'Harnwegsinfekte / Cystitis', 'Chronisch rezidivierende Harnwegsinfekte',
+  'Reizblase', 'Chronische Prostatitis', 'Neigung zu Entzündungen', 'Nierenkolik', 'Nieren- und Harnleitersteine',
+  'Unfruchtbarkeit', 'Erektionsstörungen', 'Bettnässen', 'Beckenbodenschwäche',
+];
+
+const faqs = [
+  { q: 'Ist Akupunktur schmerzhaft?', a: 'In der Regel nicht. Die verwendeten Nadeln sind sehr dünn und werden nur oberflächlich in die Haut gestochen. Sie können ein leichtes Druckgefühl oder ein Kribbeln spüren, wenn die Nadel gesetzt wird — ein Zeichen dafür, dass der Akupunkturpunkt aktiviert wurde. Die meisten Patienten empfinden die Behandlung als entspannend.' },
+  { q: 'Wie viele Sitzungen sind notwendig?', a: 'Das hängt von Ihrer Diagnose und dem Verlauf ab. Bei akuten Beschwerden können bereits 3 bis 5 Sitzungen ausreichen, chronische Erkrankungen erfordern oft 10 bis 15 Sitzungen. In der Regel empfehlen wir zunächst 1 bis 2 Behandlungen pro Woche. Nach einem Erstgespräch erstellen wir einen individuellen Behandlungsplan für Sie.' },
+  { q: 'Übernimmt meine Krankenkasse die Kosten?', a: 'Die Akupunktur wird als Privatleistung abgerechnet — auch gesetzlich Versicherte werden bei dieser Behandlung zu Privatpatienten. Die Abrechnung erfolgt nach der Gebührenordnung für Ärzte (GOÄ). Private Kassen und Zusatzversicherungen übernehmen die Kosten häufig ganz oder teilweise. Wir empfehlen, vor Behandlungsbeginn bei Ihrer Versicherung nachzufragen.' },
+  { q: 'Wie lange dauert eine Akupunktursitzung?', a: 'Eine Sitzung dauert in der Regel 20 bis 30 Minuten. Die Nadeln bleiben nach dem Setzen etwa 20 Minuten in der Haut, während Sie in einer entspannten Position ruhen. Für den ersten Termin sollten Sie zusätzliche Zeit für ein ausführliches Vorgespräch und die Anamnese einplanen.' },
+  { q: 'Gibt es Nebenwirkungen oder Risiken?', a: 'Akupunktur ist eine sehr sichere Behandlungsmethode. Wir verwenden sterile Einmalnadeln, sodass Infektionsrisiken praktisch ausgeschlossen sind. Gelegentlich kann es zu kleinen Blutergüssen an den Einstichstellen kommen. Manche Patienten fühlen sich nach der ersten Sitzung müde oder entspannt — eine normale Reaktion des Körpers. Ernsthafte Nebenwirkungen sind sehr selten.' },
+  { q: 'Kann ich Akupunktur mit anderen Therapien kombinieren?', a: 'Ja. Akupunktur lässt sich gut mit schulmedizinischen Behandlungen kombinieren und kann deren Wirkung unterstützen oder helfen, die Dosierung von Medikamenten zu reduzieren. Auch eine Kombination mit Physiotherapie oder der EMSELLA®-Beckenbodentherapie ist möglich. Informieren Sie uns bitte über alle laufenden Behandlungen, damit wir die Therapie optimal abstimmen können.' },
+  { q: 'Warum gerade an der Hand?', a: 'Bei der koreanischen Handakupunktur ist der gesamte Körper als Reflexzone auf der Hand abgebildet. Über kleine Punkte an der Hand lassen sich so innere Organe und Beschwerden gezielt erreichen — ohne Nadeln am Körper, und ohne dass Sie sich entkleiden müssen. Das macht die Methode besonders schonend und gut verträglich.' },
+  { q: 'Wann spüre ich eine Verbesserung meiner Beschwerden?', a: 'Das ist individuell sehr unterschiedlich. Einige Patienten berichten bereits nach der ersten oder zweiten Sitzung von einer deutlichen Besserung, andere erst nach mehreren Behandlungen. Bei chronischen Erkrankungen ist Geduld wichtig — der Körper braucht Zeit, um das Gleichgewicht wiederherzustellen. In der Regel ziehen wir nach 5 bis 6 Sitzungen eine erste Zwischenbilanz.' },
+];
+
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+
+<BaseLayout
+  title="Akupunktur beim Urologen in Wolfratshausen | Dr. med. Sandra Kurbin"
+  description="Koreanische Handakupunktur als ergänzende Therapie in der Urologie-Praxis Dr. Kurbin in Wolfratshausen — bei Reizblase, chronischen Harnwegsinfekten, Prostatitis u. a. Privatleistung (GOÄ). Termine: 08171 999 499."
+  breadcrumbLabel="Akupunktur"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <SubpageHero parentLabel="Leistungen" parentHref="/leistungsangebot/" current="Akupunktur">
+    <h1>Akupunktur in der Urologie</h1>
+    <p class="subpage-hero-sub">
+      Koreanische Handakupunktur als ergänzende Therapie — zur Schmerzlinderung, zur Umstimmung des Immunsystems und bei funktionellen Beschwerden, die schulmedizinisch oft an Grenzen stoßen.
+    </p>
+    <p class="subpage-hero-meta">Koreanische Handakupunktur · 20 – 30 Min · Privatleistung (GOÄ)</p>
+  </SubpageHero>
+
+  <!-- ═══ LEAD + KeyFacts ═══ -->
+  <section class="lead-section">
+    <div class="lead-inner">
+      <div class="lead-text">
+        <h2>Ein ganzheitlicher Blick<br /><span style="color:var(--g600);font-weight:500;">Ergänzend, nicht statt der Schulmedizin</span></h2>
+        <p>In unserer Praxis bieten wir die <strong>koreanische Handakupunktur</strong> als ergänzende Therapie an — bewährt zur Schmerzlinderung, zur Umstimmung des Immunsystems und bei funktionellen wie psychisch mitbedingten Beschwerden.</p>
+        <p>Dem Verfahren liegt die Vorstellung zugrunde, dass bei einer Erkrankung der Fluss der Lebensenergie gestört ist. Bei der koreanischen Handakupunktur ist der gesamte Körper als Mikrosystem auf der Hand abgebildet — mit feinen Einmalnadeln werden Punkte <strong>ausschließlich an der Hand</strong> gereizt, die reflektorisch auch innere Organe günstig beeinflussen können.</p>
+        <p>Die Behandlung ist dabei nicht einseitig ausgerichtet: Begleitende Beschwerden wie Rückenschmerzen, Stress- oder Angstsymptome stehen oft mit den urologischen Beschwerden in Zusammenhang — und lassen sich mitbehandeln.</p>
+      </div>
+      <KeyFacts title="Auf einen Blick" items={[
+        'Punkte ausschließlich an der Hand — Sie bleiben bekleidet',
+        'Ergänzend — kein Ersatz für die Schulmedizin',
+        'Feine, sterile Einmalnadeln',
+        'Eine Sitzung dauert 20 bis 30 Minuten',
+        'Akut 3 – 5, chronisch 10 – 15 Sitzungen',
+        'Privatleistung nach GOÄ — auch für gesetzlich Versicherte',
+      ]} />
+    </div>
+  </section>
+
+  <!-- ═══ METHODEN (3 accent-tiles) ═══ -->
+  <section class="tiles-section">
+    <div class="tiles-inner">
+      <div class="accent-tiles-head">
+        <h2>Was die koreanische Handakupunktur ausmacht</h2>
+        <p class="accent-tiles-intro">Eine Mikrosystem-Methode aus Korea: Der ganze Körper ist auf der Hand abgebildet — behandelt wird ausschließlich dort.</p>
+      </div>
+      <div class="tiles-grid tiles-grid--3">
+        {methoden.map((m) => (
+          <article class="tile"><h3>{m.term}</h3><p>{m.description}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ INDIKATIONEN (12, mehrspaltig) ═══ -->
+  <section class="indik-section">
+    <div class="indik-inner">
+      <div class="indik-head">
+        <h2>Indikationen</h2>
+        <p>Aus Sicht der ganzheitlichen Urologie kommt die Akupunktur unter anderem bei diesen Beschwerden infrage.</p>
+      </div>
+      <ul class="indik-grid">
+        {indikationen.map((i) => (<li><i class="fas fa-check"></i>{i}</li>))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ ABRECHNUNG + QUERVERWEISE ═══ -->
+  <section class="closing-note">
+    <div class="closing-note-inner">
+      <p><strong>Hinweis zur Abrechnung:</strong> Bei diesen Leistungen werden Sie auch als gesetzlich Versicherter zum Privatpatienten; die Abrechnung erfolgt nach der Gebührenordnung für Ärzte (GOÄ). Private Kassen und Zusatzversicherungen übernehmen die Kosten häufig ganz oder teilweise. Akupunktur lässt sich gut mit anderen Verfahren kombinieren — etwa der <a href="/emsella/">EMSELLA®-Beckenbodentherapie</a> oder der <a href="/psychosomatik/">psychosomatischen Grundversorgung</a>.</p>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ═══ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <div class="faq-eyebrow"><span class="faq-eyebrow-line"></span><span>Häufige Fragen</span></div>
+        <h2>Fragen zur Akupunktur</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item"><summary>{f.q}</summary><div class="faq-item-body"><p>{f.a}</p></div></details>
+        ))}
+      </div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </section>
+
+  <!-- ═══ CTA-CLOSER ═══ -->
+  <section class="cta-closer">
+    <div class="cta-closer-inner">
+      <div class="cta-closer-text">
+        <p class="lead">Beratung</p>
+        <h2>Ist Akupunktur das Richtige für Sie?</h2>
+        <p class="body">Im persönlichen Gespräch klären wir, ob Akupunktur für Ihre Beschwerden infrage kommt — auch ergänzend zu einer laufenden Behandlung. Für Kassen- und Privatpatienten sowie Selbstzahler.</p>
+      </div>
+      <div class="cta-buttons">
+        <a href="/termine-online/" class="btn btn-primary"><i class="fas fa-calendar-check"></i>Termin</a>
+        <a href="tel:+498171999499" class="btn btn-outline"><i class="fas fa-phone"></i><span class="phone-num">+49 (0) 8171 999 499</span><span class="phone-action">Anrufen</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

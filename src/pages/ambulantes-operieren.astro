@@ -1,0 +1,156 @@
+---
+// Ambulantes Operieren — Redesign nach handover_2026-06-01_Leistungs-Subpages
+// (Quelle: quellen/Ambulantes-Operieren.html). Split-Hero (Dudek-Porträt 1/1),
+// 5 Verfahren, Standort-Klarstellung, 3 FAQ.
+// DUDEK/STANDORTE strikt: Starnberg = Dudeks OP-Ort + Chefarzt-Titel;
+// Beratung/Voruntersuchung/Nachsorge mittwochs in Wolfratshausen. Nie als
+// Praxis-/Sprechstunden-Standort.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import KeyFacts from '../components/KeyFacts.astro';
+import '../styles/subpage.css';
+import drDudek from '../images/landing/leistungen/dr-dudek.jpg';
+
+const siteUrl = (Astro.site?.href ?? 'https://www.urologie-wor.de/').replace(/\/$/, '');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': siteUrl + '/#praxis',
+  name: 'Urologische Praxis Dr. med. Sandra Kurbin',
+  alternateName: 'Urologie Wolfratshausen – Dr. Kurbin',
+  description:
+    'Ambulante urologische Eingriffe für Patienten aus Wolfratshausen: Beratung und Nachsorge in der Praxis, durchgeführt von Dr. Dudek am Klinikum Starnberg. Für Kassen- und Privatpatienten.',
+  url: siteUrl + '/ambulantes-operieren/',
+  telephone: '+49-8171-999499',
+  email: 'anmeldung@urologie-wor.de',
+  medicalSpecialty: 'Urology',
+  address: { '@type': 'PostalAddress', streetAddress: 'Moosbauerweg 5', addressLocality: 'Wolfratshausen', postalCode: '82515', addressRegion: 'BY', addressCountry: 'DE' },
+  areaServed: ['Wolfratshausen', 'Geretsried', 'Bad Tölz', 'Starnberg', 'Penzberg', 'Holzkirchen', 'München Süd'],
+  availableService: {
+    '@type': 'MedicalProcedure',
+    name: 'Ambulante urologische Eingriffe',
+    procedureType: 'https://schema.org/SurgicalProcedure',
+    howPerformed: 'Ambulante Eingriffe (u. a. Circumcision, Biopsie von Prostata und Harnblase, Vasektomie, suprapubischer Katheter, Schlitzung von Harnröhrenstrikturen), durchgeführt von Dr. Dudek am Klinikum Starnberg; Beratung und Nachsorge in der Praxis in Wolfratshausen.',
+  },
+};
+
+const verfahren = [
+  { term: 'Beschneidung (Circumcision)', description: 'Bei medizinischer Indikation oder auf Wunsch — auch bei Kindern.' },
+  { term: 'Biopsie von Prostata und Harnblase', description: 'Gewebeentnahme zur feingeweblichen (histologischen) Untersuchung.' },
+  { term: 'Sterilisation des Mannes', description: 'Vasektomie als sichere, dauerhafte Verhütungsmethode.' },
+  { term: 'Suprapubischer Katheter', description: 'Anlage über die Bauchdecke — eine Alternative zur transurethralen Katheterisierung.' },
+  { term: 'Schlitzung von Harnröhrenstrikturen', description: 'Transurethrale Behandlung von Verengungen der Harnröhre.' },
+];
+
+const faqs = [
+  { q: 'Was bedeutet ein ambulanter Eingriff?', a: 'Bei einem ambulanten Eingriff bleiben Sie nicht über Nacht in der Klinik — Sie können in der Regel noch am selben Tag wieder nach Hause. Größere Operationen, die eine längere Überwachung erfordern, führen wir stationär durch.' },
+  { q: 'Wer führt die Eingriffe durch und wo finden sie statt?', a: 'Die ambulanten Eingriffe übernimmt Dr. Dudek, Chefarzt am Klinikum Starnberg, im dortigen OP. Beratung, Voruntersuchung und Nachsorge finden in unserer Praxis in Wolfratshausen statt — dafür ist Dr. Dudek mittwochs bei uns.' },
+  { q: 'Übernimmt die Krankenkasse die Kosten?', a: 'Bei medizinischer Indikation werden die Eingriffe von den gesetzlichen Kassen und privaten Versicherungen übernommen. Eingriffe ohne medizinische Indikation — etwa eine Beschneidung auf Wunsch — sind Selbstzahlerleistungen; die Kosten besprechen wir vorab transparent mit Ihnen.' },
+];
+
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+
+<BaseLayout
+  title="Ambulantes Operieren in Wolfratshausen | Dr. med. Sandra Kurbin"
+  description="Ambulante urologische Eingriffe für Patienten aus Wolfratshausen: Beschneidung, Biopsie, Vasektomie, suprapubischer Katheter. Beratung und Nachsorge in der Praxis Dr. Kurbin, operiert von Dr. Dudek am Klinikum Starnberg. Termine: 08171 999 499."
+  breadcrumbLabel="Ambulantes Operieren"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <SubpageHero
+    parentLabel="Leistungen"
+    parentHref="/leistungsangebot/"
+    current="Ambulantes Operieren"
+    layout="split"
+    image={drDudek}
+    imageAlt="Urologe Dr. med. Carsten Dudek, Chefarzt am Klinikum Starnberg, operiert ambulante urologische Eingriffe für die Praxis Dr. Kurbin in Wolfratshausen"
+    caption="Dr. Dudek, Chefarzt am Klinikum Starnberg — mittwochs in unserer Praxis in Wolfratshausen"
+    frameRatio="1/1"
+    splitCols="1.5fr 1fr"
+  >
+    <h1>Ambulantes Operieren</h1>
+    <p class="subpage-hero-sub">
+      Manche urologischen Eingriffe lassen sich ambulant durchführen — ohne Klinikaufenthalt über Nacht. Beratung und Nachsorge übernehmen wir in Wolfratshausen, operiert wird von Dr. Dudek am Klinikum Starnberg.
+    </p>
+    <p class="subpage-hero-meta">Ambulante Eingriffe · Dr. Dudek · Klinikum Starnberg</p>
+  </SubpageHero>
+
+  <!-- ═══ LEAD + KeyFacts ═══ -->
+  <section class="lead-section">
+    <div class="lead-inner">
+      <div class="lead-text">
+        <h2>Ambulant operieren<br /><span style="color:var(--g600);font-weight:500;">Beratung bei uns, OP in Starnberg</span></h2>
+        <p>Einige urologische Eingriffe lassen sich ambulant durchführen — ohne Aufenthalt über Nacht. <strong>Beratung, Voruntersuchung und Nachsorge</strong> finden in unserer Praxis in Wolfratshausen statt; den Eingriff selbst übernimmt <strong>Dr. Dudek, Chefarzt am Klinikum Starnberg</strong>, im dortigen OP.</p>
+        <p>So bleiben die Wege kurz und die Betreuung persönlich — von der ersten Beratung bis zur Kontrolle nach dem Eingriff begleiten wir Sie aus einer Hand.</p>
+        <p>Für Patienten aus Wolfratshausen, Geretsried, Bad Tölz, Penzberg und dem Münchner Süden.</p>
+      </div>
+      <KeyFacts title="Vorteile ambulanter Eingriffe" items={[
+        'Noch am selben Tag zurück in gewohnter Umgebung',
+        'Eingriff durch einen erfahrenen Facharzt (Dr. Dudek)',
+        'Kurze Ausfallzeit durch schonende Verfahren',
+        'Beratung und Nachsorge wohnortnah in Wolfratshausen',
+      ]} />
+    </div>
+  </section>
+
+  <!-- ═══ VERFAHREN (5 accent-tiles, col3) ═══ -->
+  <section class="tiles-section">
+    <div class="tiles-inner">
+      <div class="accent-tiles-head">
+        <h2>Unsere ambulanten Eingriffe</h2>
+        <p class="accent-tiles-intro">Diese Eingriffe führen wir ambulant durch — meist in örtlicher Betäubung oder kurzer Narkose.</p>
+      </div>
+      <div class="tiles-grid tiles-grid--3">
+        {verfahren.map((v) => (
+          <article class="tile"><h3>{v.term}</h3><p>{v.description}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STANDORT-KLARSTELLUNG + QUERVERWEISE ═══ -->
+  <section class="closing-note">
+    <div class="closing-note-inner">
+      <p><strong>Operiert wird am Klinikum Starnberg, beraten in Wolfratshausen.</strong> Dr. Dudek, Chefarzt am Klinikum Starnberg, hält mittwochs Sprechstunde in unserer Praxis — für Beratung, Voruntersuchung und Nachsorge rund um operative Eingriffe. Das vollständige operative Spektrum finden Sie unter <a href="/stationaere-eingriffe/">stationäre Eingriffe</a>.</p>
+      <div id="anfahrt" style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(126,196,219,0.32);scroll-margin-top:88px;">
+        <p style="font-size:0.7rem;font-weight:700;color:var(--pd);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">Anfahrt zum OP-Ort</p>
+        <p>Operative Eingriffe finden an kooperierenden Kliniken statt — u. a. in Bad Tölz und Starnberg. Dr. Dudek operiert am <strong>Klinikum Starnberg</strong>:</p>
+        <p style="margin-top:6px;">Klinikum Starnberg · Oßwaldstr. 1 · 82319 Starnberg</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Klinikum+Starnberg,+O%C3%9Fwaldstr.+1,+82319+Starnberg" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:12px;"><i class="fas fa-diamond-turn-right"></i>Route zum Klinikum Starnberg planen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ═══ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <div class="faq-eyebrow"><span class="faq-eyebrow-line"></span><span>Häufige Fragen</span></div>
+        <h2>Fragen zu ambulanten Eingriffen</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item"><summary>{f.q}</summary><div class="faq-item-body"><p>{f.a}</p></div></details>
+        ))}
+      </div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </section>
+
+  <!-- ═══ CTA-CLOSER ═══ -->
+  <section class="cta-closer">
+    <div class="cta-closer-inner">
+      <div class="cta-closer-text">
+        <p class="lead">Operative Beratung</p>
+        <h2>Fragen zu einem ambulanten Eingriff?</h2>
+        <p class="body">Wir informieren Sie persönlich über Möglichkeiten und Ablauf — für Kassen- und Privatpatienten sowie Selbstzahler.</p>
+      </div>
+      <div class="cta-buttons">
+        <a href="/termine-online/" class="btn btn-primary"><i class="fas fa-calendar-check"></i>Termin</a>
+        <a href="tel:+498171999499" class="btn btn-outline"><i class="fas fa-phone"></i><span class="phone-num">+49 (0) 8171 999 499</span><span class="phone-action">Anrufen</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

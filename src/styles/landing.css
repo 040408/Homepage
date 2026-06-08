@@ -1,0 +1,202 @@
+@font-face{font-family:'ITC Samuel';src:url('/fonts/ITC Samuel W01 Regular.woff2?v=59f8d0f4') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scrollbar-gutter:stable;}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue',system-ui,'Segoe UI',Roboto,Arial,sans-serif;color:#1d1d1f;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-0.003em;}
+h1,h2,h3,h4{letter-spacing:-0.022em;font-weight:600;}
+/* Heading color hierarchy — CI-Blau-Stufen */
+h2{color:#1e3a8a;}
+h3{color:#0E7C8C;}
+
+/* Tokens (:root) + apple-* Typo-Helfer leben zentral in global.css. */
+a{text-decoration:none;color:inherit;}
+.samuel{font-family:'ITC Samuel',Georgia,serif;}
+
+/* ── Mobile CTA bar — shown only when html.mob is set by ResizeObserver ── */
+.mobile-cta{display:none;}
+@media(max-width:767px){
+  .mobile-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px;background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-bottom:0.5px solid rgba(0,0,0,0.08);position:sticky;top:72px;z-index:40;}
+  .mobile-cta a{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;padding:10px 0;border-radius:980px;font-size:0.8125rem;letter-spacing:-0.01em;}
+  /* v3-Hierarchie (= Closer): Termin (amber) links · Anrufen (getintet --ps) rechts. Reihenfolge per order. */
+  .mobile-cta a[href*="termine"]{order:1;background:var(--a);color:#fff;}
+  .mobile-cta a[href^="tel:"]{order:2;background:var(--ps);color:var(--navy);border:1px solid rgba(126,196,219,0.32);}
+  .mobile-cta a[href^="tel:"] i{color:var(--pd);}
+}
+
+/* ── Apple-style nav ── */
+
+/* ── Tweaks panel ── */
+
+/* ── Responsive grid helpers ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+
+/* svc-tile/grid-4/tile-Raster -> ersetzt durch die <TileGrid>-Komponente. */
+
+/* ── Accent bar (used inside rounded cards to mirror the TileGrid topline) ── */
+.accent-bar{display:block;width:36px;height:2px;background:var(--p);margin-bottom:14px;transition:width .25s var(--ease);}
+.premium-tile:hover .accent-bar{width:64px;}
+
+/* ── Card lift ── */
+
+/* ── Phone CTA label: number on desktop, "Jetzt Anrufen" on mobile ── */
+.phone-num{display:inline;}
+.phone-action{display:none;}
+html.mob .phone-num{display:none;}
+html.mob .phone-action{display:inline;}
+
+/* ────────────────────────────────────────────────────────────
+   AUTOMATISCHER SECTION-RHYTHMUS — weiß / grau alternierend
+   Per :nth-of-type. Sections lesen var(--section-bg, fallback).
+   Ausnahmen (EMSELLA navy, Online-Termin-CTA Navy-Gradient) setzen
+   background direkt und überschreiben die Variable.
+──────────────────────────────────────────────────────────── */
+section:nth-of-type(odd)  { --section-bg: var(--g50); }
+section:nth-of-type(even) { --section-bg: var(--bg); }
+
+/* ── Nav ── */
+
+/* ── Hero A ── */
+
+/* ── Hero D — full-bleed blurred photo ── */
+.hero-d{position:relative;min-height:clamp(460px,62vh,680px);overflow:hidden;display:flex;align-items:center;}
+.hero-d-bg{position:absolute;inset:0;z-index:0;filter:blur(4px) saturate(105%);transform:scale(1.04);transform-origin:center;}
+.hero-d-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,rgba(255,255,255,0.92) 0%,rgba(255,255,255,0.72) 40%,rgba(255,255,255,0.3) 70%,rgba(126,196,219,0.18) 100%);}
+.hero-d-content{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:40px var(--px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;align-items:center;}
+.hero-d-text{min-width:0;}
+.hero-d-imagery{position:relative;}
+/* Framed Print: kleiner Radius, Hairline, reduzierter Schatten (kein „floaty web asset") */
+/* aspect-ratio reserviert den Platz vor dem Bild-Load -> verhindert CLS
+   (Hero-Porträt war Hauptverursacher, ~0.107). 3521x2641 ≈ 4/3. */
+.hero-d-sharpbox{position:relative;aspect-ratio:3521/2641;border-radius:8px;overflow:hidden;border:1px solid rgba(0,0,0,0.06);box-shadow:0 4px 12px rgba(0,0,0,0.06);}
+.hero-d-sharpbox img{display:block;width:100%;height:100%;object-fit:cover;}
+/* Cropped via CSS — uses full-res source image, zoomed in to match the old physical crop */
+/* Portrait photos (stehend) need a max-height so they don't dominate the layout */
+/* Fullbleed: photo IS the background, no right-side image, text on left half */
+.hero-d-caption{margin-top:20px;display:block;max-width:560px;border-left:2px solid var(--p);padding:4px 0 4px 18px;}
+.hero-d-caption-eyebrow{display:block;font-size:0.78125rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.09em;margin:0 0 6px;}/* 12.5px — Typografie 55+ (war 0.6875rem/.1em) */
+.hero-d-caption-name{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:1.625rem;color:var(--navy);letter-spacing:-0.005em;line-height:1.15;margin:0 0 6px;}
+.hero-d-caption-quals{display:block;font-size:0.8125rem;color:var(--g600);line-height:1.55;letter-spacing:-0.005em;margin:0 0 3px;}
+.hero-d-caption-quals strong{color:var(--navy);font-weight:600;}
+.hero-d-caption-locale{display:block;font-size:0.8125rem;color:var(--g500);letter-spacing:.005em;margin:4px 0 0;}/* 13px — Typografie 55+ (war 0.75rem) */
+html.tab .hero-d-content{padding:48px 32px;grid-template-columns:1fr;gap:40px;}
+html.tab .hero-d-imagery{max-width:520px;margin:0 auto;width:100%;}
+html.mob .hero-d{min-height:auto;}
+html.mob .hero-d-content{padding:40px var(--px);gap:28px;}
+html.mob .hero-d-overlay{background:linear-gradient(180deg,rgba(255,255,255,0.92) 0%,rgba(255,255,255,0.82) 60%,rgba(255,255,255,0.78) 100%);}
+html.mob .hero-d-caption{margin-top:16px;padding-left:14px;}
+html.mob .hero-d-caption-name{font-size:1.375rem;}
+html.mob .hero-d-caption-quals{font-size:0.75rem;}
+
+/* ── Hero B ── */
+.hero-b{position:relative;min-height:calc(100vh - 48px);display:flex;align-items:center;overflow:hidden;background:var(--navy);padding:80px var(--px);}
+
+/* ── Flex layouts ── */
+.flex-2col{display:flex;flex-direction:row;gap:80px;align-items:flex-start;}
+.flex-2col-center{display:flex;flex-direction:row;gap:64px;align-items:center;}
+.flex-2col-72{display:flex;flex-direction:row;gap:72px;align-items:center;}
+
+/* ── Trust ── */
+
+/* ── Footer ── */
+
+/* ── Dudek card (Rev2 — Mitglied der Premium-/Tile-Card-Familie) ── */
+.dudek-card{position:relative;flex:1;background:#fff;border-radius:14px;border:1px solid var(--g200);padding:24px 28px;box-shadow:0 1px 2px rgba(0,0,0,0.04);display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;transition:background .2s var(--ease,ease);}
+.dudek-card::before{content:"";position:absolute;top:0;left:0;width:36px;height:2px;background:var(--p);transition:width .25s var(--ease,ease);}
+.dudek-card:hover::before{width:64px;}
+
+/* ── Section header ── */
+
+/* ── Hero CTAs & info ── */
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px;}
+
+/* ═══════════════════════════════════════════════════════════════
+   CONTAINER-WIDTH breakpoints via JS ResizeObserver classes:
+   html.tab  = container < 1024px
+   html.mob  = container < 768px
+   html.mob-sm = container < 640px
+═══════════════════════════════════════════════════════════════ */
+
+/* Tablet */
+html.tab .flex-2col{flex-direction:column;gap:24px;}
+html.tab .flex-2col-center{flex-direction:column;gap:28px;}
+html.tab .flex-2col-72{flex-direction:column;gap:28px;}
+html.tab .dudek-card{flex-direction:row;text-align:left;padding:22px;}
+/* Mobile-v3 Whitespace-Pass (Whitespace-Analyse v3.md): Header→Inhalt-Margins
+   gestapelt knapper. */
+html.tab .head-c{margin-bottom:26px;}
+
+/* Mobile */
+html.mob .mobile-cta{display:grid;}
+html.mob .grid-2{grid-template-columns:1fr;}
+html.mob .hero-b{min-height:auto;padding:56px var(--px) 48px;}
+html.mob .hero-btns{display:none;}
+
+/* Centered section head — zentriert auf Desktop, links auf Mobile */
+.head-c{text-align:center;}
+.head-c > p{margin-left:auto;margin-right:auto;}
+html.mob .head-c{text-align:left;}
+html.mob .head-c > h2,html.mob .head-c > p,html.mob .head-c > div{margin-left:0;margin-right:0;max-width:none;}
+
+/* (Leistungs-/Beschwerden-Raster -> jetzt <TileGrid>, eigene Media-Queries.) */
+
+/* ── Patient-Selector (Kasse/Privat-Tabs) ── */
+.pat-tabs{display:flex;gap:0;margin-bottom:24px;border:1px solid var(--g200);border-radius:12px;overflow:hidden;}
+.pat-tab{flex:1;padding:14px 20px;border:none;cursor:pointer;font-weight:700;font-size:0.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s;letter-spacing:-0.005em;background:#fff;color:var(--g600);}
+.pat-tab.is-active{background:var(--navy);color:#fff;}
+.pat-panel[hidden]{display:none;}
+
+/* ── FAQ (native <details>) ── */
+.faq-item{border-top:1px solid rgba(17,24,39,0.1);}
+.faq-item:first-child{border-top:none;}
+.faq-item summary{list-style:none;padding:18px 0;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-q{font-weight:600;color:var(--navy);font-size:1rem;line-height:1.5;letter-spacing:-0.005em;}
+.faq-icon{flex-shrink:0;color:var(--navy);margin-top:4px;font-size:0.85rem;transition:transform .2s;}
+.faq-item[open] .faq-icon{transform:rotate(180deg);}
+.faq-a{padding:0 48px 18px 0;font-size:1rem;color:var(--g600);line-height:1.75;}
+
+/* ── Aufklappbare Prosa (Mobile-v3, lp-more) ──
+   <details open> hält Inhalt im DOM (Desktop/No-JS/Crawler sehen alles).
+   Summary „Mehr lesen" + Chevron erscheint NUR ≤768px; dort entfernt das
+   matchMedia-Script `open`, sodass mobil eingeklappt wird. */
+.lp-more{margin:0;}
+.lp-link{color:var(--pd);text-decoration:underline;text-underline-offset:2px;font-weight:500;}
+html.tab .flex-2col-center.lp-row-rev{flex-direction:column-reverse;}
+.lp-more > summary{display:none;list-style:none;cursor:pointer;align-items:center;gap:8px;color:var(--navy);font-weight:700;font-size:0.875rem;letter-spacing:-0.01em;padding:6px 0 2px;width:max-content;}
+.lp-more > summary::-webkit-details-marker{display:none;}
+.lp-more > summary i{font-size:0.72rem;color:var(--pd);transition:transform .2s ease;}
+.lp-more[open] > summary i{transform:rotate(180deg);}
+@media (max-width:768px){ .lp-more > summary{display:inline-flex;} }
+
+/* ── Hero Live-Praxisstatus (Mobile-v3) ──
+   Status-Text wird per JS gefüllt; Zeile ist höhenreserviert (min-height +
+   Default-Dot), damit das Einfügen keinen Layout-Shift auslöst (CLS bleibt 0). */
+.info-row{display:flex;gap:20px;flex-wrap:wrap;padding-top:18px;}
+html.mob .info-row{padding-top:0;gap:12px;}
+/* Meta-Text mind. --g600 auf Weiß (WCAG AA, 55+). --g500 risse ~3,6:1. */
+.practice-status{font-size:0.8125rem;color:var(--g600);display:inline-flex;align-items:center;gap:8px;min-height:1.25rem;}
+.ps-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--g300);box-shadow:0 0 0 3px rgba(156,163,175,0.22);}
+.info-row__item{font-size:0.8125rem;color:var(--g600);display:flex;align-items:center;gap:6px;}
+
+/* ── EMSELLA-Teaser-Bild: gestapelt (Tablet/Mobil) größer ──
+   Desktop unverändert (max-width:460px wie bisher, nur aus dem Inline-Style
+   in die Klasse verschoben, damit die html.tab/html.mob-Regeln greifen). */
+.emsella-teaser-img{max-width:460px;}
+html.tab .emsella-teaser-media{min-height:0;flex-basis:auto;width:100%;margin:0 auto;}
+html.tab .emsella-teaser-img{max-width:600px;}
+html.tab .emsella-teaser-glow{width:440px;height:440px;}
+html.mob .emsella-teaser-img{max-width:420px;}
+html.mob .emsella-teaser-glow{width:340px;height:340px;}
+
+/* ── Philosophie 01–04: Nummer inline mit Überschrift (Tablet/Mobil) ── */
+html.tab .value-item{display:grid;grid-template-columns:auto 1fr;column-gap:11px;align-items:baseline;padding:10px 0 !important;}
+html.tab .value-num{margin-bottom:0 !important;grid-column:1;grid-row:1;}
+html.tab .value-item > h3{grid-column:2;grid-row:1;}
+html.tab .value-item > p{grid-column:2;grid-row:2;}
+
+/* ── EMSELLA-Detail Stat-Zeilen: Zahl inline mit Überschrift (Tablet/Mobil) ── */
+html.tab .stat-row{display:block !important;padding:14px 0 !important;}
+html.tab .stat-num{display:inline-flex !important;min-width:0 !important;margin-right:8px;vertical-align:baseline;}
+html.tab .stat-num > span:first-child{font-size:1rem !important;}
+html.tab .stat-row > div:last-child{display:contents;}
+html.tab .stat-row > div:last-child > p:first-child{display:inline;margin-bottom:0 !important;}
+html.tab .stat-row > div:last-child > p:last-child{display:block;margin-top:4px;}

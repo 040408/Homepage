@@ -1,0 +1,239 @@
+---
+// Diagnostik — Redesign nach Handover-2026-06-01 (Task 03, Quelle der Wahrheit:
+// 03-diagnostik-seite/reference/Diagnostik.html). Löst die alte Aufzählungs-
+// Seite ab. Geräte faktisch benannt (BK Medical, Olympus, Eigenlabor) — kein
+// „modern/hochwertig". Wiederverwendet die EMSELLA-Infrastruktur.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import KeyFacts from '../components/KeyFacts.astro';
+import '../styles/subpage.css';
+import { Image } from 'astro:assets';
+
+import ultraschallHero from '../images/landing/diagnostik/praxis-ultraschall-hero.jpg';
+import zystoskop from '../images/landing/diagnostik/zystoskop-olympus.jpg';
+
+const siteUrl = (Astro.site?.href ?? 'https://www.urologie-wor.de/').replace(/\/$/, '');
+
+const diagnosticSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': siteUrl + '/#praxis',
+  name: 'Urologische Praxis Dr. med. Sandra Kurbin',
+  alternateName: 'Urologie Wolfratshausen – Dr. Kurbin',
+  description:
+    'Urologische Diagnostik in Wolfratshausen: Ultraschall, Labor, flexible Endoskopie und transrektaler Prostata-Ultraschall — für Kassen- und Privatpatienten. Praxis Dr. med. Sandra Kurbin.',
+  url: siteUrl + '/diagnostik/',
+  telephone: '+49-8171-999499',
+  email: 'anmeldung@urologie-wor.de',
+  medicalSpecialty: 'Urology',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Moosbauerweg 5',
+    addressLocality: 'Wolfratshausen',
+    postalCode: '82515',
+    addressRegion: 'BY',
+    addressCountry: 'DE',
+  },
+  areaServed: ['Wolfratshausen', 'Geretsried', 'Bad Tölz', 'Starnberg', 'Penzberg', 'Holzkirchen', 'München Süd'],
+  availableService: {
+    '@type': 'MedicalProcedure',
+    name: 'Urologische Diagnostik',
+    procedureType: 'https://schema.org/DiagnosticProcedure',
+    howPerformed:
+      'Ultraschall (Sonographie, TRUS), Laboruntersuchungen, flexible Endoskopie von Harnröhre und Blase; CT/MRT über kooperierende Radiologen.',
+  },
+};
+
+const verfahren = [
+  { h: 'Blutuntersuchungen',
+    p: 'Tumormarker wie das PSA sowie weitere Blutwerte bestimmen wir über ein kooperierendes Fachlabor.',
+    tags: ['PSA', 'Tumormarker', 'Blutbild'] },
+  { h: 'Mikrobiologie & Zytologie — eigenes Labor',
+    p: 'Urin und Abstriche werten wir in unserem eigenen Labor aus — ohne Transportweg, dadurch liegen Befunde schneller vor. Dazu gehören die mikrobiologische Diagnostik (inkl. STI wie Chlamydien und HPV) sowie die Urin-Zytologie zur Abklärung und Nachsorge von Blasentumoren.',
+    tags: ['Eigenlabor', 'STI · HPV', 'Blasentumor'] },
+  { h: 'Ultraschall & Duplex',
+    p: 'Strahlenfreie Sonographie von Nieren, Blase, Prostata und Bauchorganen, TRUS der Prostata sowie farbcodierte Duplexsonographie zur Beurteilung der Durchblutung — mit einem Ultraschallsystem von BK Medical, einem auf Urologie spezialisierten Hersteller.',
+    tags: ['BK Medical', 'TRUS', 'Duplexsonographie', 'strahlenfrei'] },
+  { h: 'Flexible Zystoskopie',
+    p: 'Blasenspiegelung mit einem flexiblen Chip-on-the-Tip-Zystoskop von Olympus — deutlich dünner als starre Geräte und dadurch besonders schonend, mit klarer Videoübertragung.',
+    tags: ['flexibel', 'Chip-on-the-Tip', 'Olympus'] },
+  { h: 'Prostatabiopsie',
+    p: 'Ultraschallgesteuerte Gewebeentnahme aus der Prostata in örtlicher Betäubung — zur sicheren Abklärung eines auffälligen PSA-Werts oder Tastbefunds.',
+    tags: ['ultraschallgesteuert', 'örtliche Betäubung'] },
+  { h: 'Schnittbild & Röntgen',
+    p: 'Computer- und Kernspintomografie veranlassen wir gezielt und werten sie mit Ihnen aus — durchgeführt von kooperierenden Radiologen.',
+    tags: ['CT', 'MRT'] },
+];
+
+const faqs = [
+  { q: 'Ist eine Blasenspiegelung (Zystoskopie) schmerzhaft?',
+    a: 'Wir verwenden ein flexibles Chip-on-the-Tip-Zystoskop von Olympus mit dem Kamera-Chip direkt an der biegsamen Spitze. Es ist deutlich dünner als starre Zystoskope und passt sich dem Verlauf der Harnröhre an — zusammen mit einem lokal angewendeten Betäubungsgel ist die Untersuchung dadurch sehr schonend. Die meisten Patienten empfinden sie als kurzes Druckgefühl; sie dauert in der Regel nur wenige Minuten.' },
+  { q: 'Muss ich zu einer Untersuchung nüchtern sein oder etwas beachten?',
+    a: 'Für die meisten urologischen Untersuchungen müssen Sie nicht nüchtern sein. Für eine gute Beurteilung der Blase im Ultraschall ist es hilfreich, wenn die Blase gefüllt ist — trinken Sie vor dem Termin also etwas und halten Sie den Toilettengang möglichst zurück. Falls für Ihren Termin etwas Besonderes zu beachten ist, sagen wir Ihnen das vorab.' },
+  { q: 'Wie läuft der transrektale Prostata-Ultraschall (TRUS) ab?',
+    a: 'Beim TRUS führen wir eine schmale Ultraschallsonde vorsichtig in den Enddarm ein, um die Prostata von innen zu beurteilen. Die Untersuchung dauert nur wenige Minuten und ist in der Regel nicht schmerzhaft, sondern allenfalls etwas ungewohnt. Sie liefert ein genaues Bild von Größe und Struktur der Prostata.' },
+  { q: 'Ist die Ultraschalluntersuchung mit Strahlung verbunden?',
+    a: 'Nein. Ultraschall arbeitet mit Schallwellen, nicht mit Röntgenstrahlung — die Untersuchung ist schmerzfrei und kann beliebig oft wiederholt werden. Nur Computertomografie und Röntgen nutzen Strahlung; diese setzen wir bewusst zurückhaltend und nur bei klarer Notwendigkeit ein.' },
+  { q: 'Wie läuft eine Prostatabiopsie ab?',
+    a: 'Bei einem auffälligen PSA-Wert oder Tastbefund entnehmen wir unter Ultraschallkontrolle und in örtlicher Betäubung mehrere kleine Gewebeproben aus der Prostata. Der Eingriff dauert nur wenige Minuten. Das Gewebe wird anschließend feingeweblich untersucht; das Ergebnis besprechen wir in Ruhe gemeinsam mit Ihnen.' },
+  { q: 'Übernimmt die Krankenkasse den PSA-Test?',
+    a: 'Als reine Vorsorgeleistung ohne konkreten Verdacht ist der PSA-Test bei gesetzlich Versicherten eine Selbstzahlerleistung (IGeL) und wird nach GOÄ abgerechnet. Besteht ein begründeter Krankheitsverdacht oder dient der Test der Verlaufskontrolle, übernehmen die gesetzlichen Kassen die Kosten. Wir besprechen das vorab transparent mit Ihnen.' },
+  { q: 'Wann erhalte ich meine Ergebnisse?',
+    a: 'Ultraschall- und Endoskopiebefunde besprechen wir unmittelbar im Anschluss mit Ihnen. Mikrobiologische Befunde aus unserem eigenen Labor liegen oft schneller vor, da kein Transportweg nötig ist. Übrige Laborwerte liegen je nach Untersuchung nach wenigen Tagen vor — wir informieren Sie zeitnah und besprechen das weitere Vorgehen gemeinsam.' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Urologische Diagnostik in Wolfratshausen | Dr. med. Sandra Kurbin"
+  description="Urologische Diagnostik in Wolfratshausen: Ultraschall & Duplexsonographie, eigenes Mikrobiologielabor, schonende flexible Zystoskopie, TRUS und Prostatabiopsie — vieles vor Ort. Praxis Dr. Kurbin, Termine: 08171 999 499."
+  breadcrumbLabel="Diagnostik"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(diagnosticSchema)} />
+
+  <!-- ═══ 1. HERO (split, Geräte-Crop, Ratio 745/690) ═══ -->
+  <SubpageHero
+    parentLabel="Leistungen"
+    parentHref="/leistungsangebot/"
+    current="Diagnostik"
+    layout="split"
+    image={ultraschallHero}
+    imageAlt="Ultraschallgerät von BK Medical in der Urologie-Praxis Dr. Kurbin in Wolfratshausen"
+    caption="Unser Ultraschallsystem von BK Medical in der Praxis am Moosbauerweg 5"
+    frameRatio="745/690"
+  >
+    <h1>Urologische Diagnostik</h1>
+    <p class="subpage-hero-sub">
+      Ein klarer Befund ist die Grundlage jeder Behandlung. Vieles klären wir direkt in unserer Praxis in Wolfratshausen ab — strahlenarm, schonend und ohne lange Wartezeiten.
+    </p>
+    <p class="subpage-hero-meta">Ultraschall · Labor · Flexible Endoskopie · TRUS</p>
+  </SubpageHero>
+
+  <!-- ═══ 2. LEAD + KeyFacts ═══ -->
+  <section class="lead-section">
+    <div class="lead-inner">
+      <div class="lead-text">
+        <h2>Diagnostik mit Augenmaß<br /><span style="color:var(--g600);font-weight:500;">Gründlich, aber nie zu viel</span></h2>
+        <p>
+          Eine sorgfältige Abklärung steht am Anfang jeder urologischen Behandlung. Den größten Teil führen wir <strong>direkt in der Praxis</strong> durch — von der Ultraschall- und Laboruntersuchung bis zur Blasenspiegelung. Für diese verwenden wir ein besonders dünnes, <strong>flexibles Chip-on-the-Tip-Zystoskop von Olympus</strong> — schonender als die üblichen starren Instrumente.
+        </p>
+        <p>
+          Wir untersuchen <strong>gezielt das, was Ihre Beschwerden klärt</strong> — nicht mehr. Mikrobiologische Befunde aus Urin und Abstrichen erstellen wir in unserem <strong>eigenen Labor</strong> — das spart den Transportweg und damit Zeit. Für Blutwerte und Schnittbilder wie CT oder MRT arbeiten wir mit kooperierenden Partnern zusammen.
+        </p>
+        <p>
+          So lässt sich vieles <strong>wohnortnah abklären</strong> — für Patienten aus Wolfratshausen, Geretsried, Bad Tölz, Penzberg und dem Münchner Süden, ohne Fahrt in die Stadt.
+        </p>
+      </div>
+      <KeyFacts
+        title="Vor Ort möglich"
+        items={[
+          'Sonographie & Duplexsonographie (BK Medical)',
+          'Transrektaler Prostata-Ultraschall (TRUS)',
+          'Flexible Chip-on-the-Tip-Zystoskopie (Olympus)',
+          'Ultraschallgesteuerte Prostatabiopsie',
+          'Eigenes Mikrobiologielabor — Befunde ohne Transportweg',
+          'Blutwerte, PSA & Urin-Zytologie',
+          'CT & MRT über kooperierende Radiologen',
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- ═══ 3. VERFAHREN (6 Tiles mit Keyword-Pills, ohne Icons) ═══ -->
+  <section class="tiles-section">
+    <div class="tiles-inner">
+      <div class="accent-tiles-head">
+        <h2>Unsere diagnostischen Verfahren</h2>
+        <p class="accent-tiles-intro">Sechs Bausteine, mit denen wir urologische Beschwerden abklären — die meisten davon in einem einzigen Termin.</p>
+      </div>
+      <div class="tiles-grid tiles-grid--3">
+        {verfahren.map((v) => (
+          <article class="tile">
+            <h3>{v.h}</h3>
+            <p>{v.p}</p>
+            <ul class="tile-tags">{v.tags.map((t) => <li>{t}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 4. SCHONENDE BLASENSPIEGELUNG (Differentiator) ═══ -->
+  <section class="scope-section">
+    <div class="scope-inner">
+      <div class="scope-text">
+        <div class="scope-kicker"><span class="line"></span><span class="txt">Schonende Untersuchung</span></div>
+        <h2>Blasenspiegelung<br /><span style="color:var(--g600);font-weight:500;">so schonend wie möglich</span></h2>
+        <p>
+          Die Blasenspiegelung gehört zu den wichtigsten urologischen Untersuchungen — und ist zugleich die, vor der viele Patienten zurückschrecken. Wir verwenden dafür ein <strong>flexibles Chip-on-the-Tip-Zystoskop von Olympus</strong>: Der Kamera-Chip sitzt direkt an der biegsamen Spitze, liefert ein scharfes Bild und folgt dem natürlichen Verlauf der Harnröhre.
+        </p>
+        <p>
+          Anders als starre Instrumente ist dieses Endoskop deutlich dünner und beweglich. Zusammen mit einem lokal wirkenden Betäubungsgel empfinden die meisten Patienten die Untersuchung als kurzes Druckgefühl — sie dauert nur wenige Minuten.
+        </p>
+        <ul class="scope-list">
+          <li><i class="fas fa-check"></i>Flexibel statt starr — folgt der Anatomie</li>
+          <li><i class="fas fa-check"></i>Kamera-Chip an der Spitze für ein scharfes Bild</li>
+          <li><i class="fas fa-check"></i>Dünner als herkömmliche Zystoskope</li>
+          <li><i class="fas fa-check"></i>Lokales Betäubungsgel — meist nur kurzes Druckgefühl</li>
+        </ul>
+      </div>
+      <div class="scope-media">
+        <Image src={zystoskop} alt="Flexibles Chip-on-the-Tip-Zystoskop von Olympus mit Kamera-Chip an der biegsamen Spitze — Urologie Wolfratshausen" widths={[480, 610]} sizes="(max-width: 900px) 80vw, 480px" loading="lazy" />
+        <p class="scope-cap">Die flexible Spitze mit integriertem Kamera-Chip passt sich dem Verlauf der Harnröhre an.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 5. ABSCHLUSS-HINWEIS (Fazit + Psychosomatik-Brücke, ohne Icon) ═══ -->
+  <section class="closing-note">
+    <div class="closing-note-inner">
+      <p><strong>Welche Untersuchung sinnvoll ist, entscheiden wir gemeinsam.</strong> Wir setzen gezielt ein, was Ihre Situation klärt — und besprechen jeden Befund verständlich mit Ihnen. Zeigt die apparative und labortechnische Abklärung keine organische Ursache, suchen wir im persönlichen Gespräch nach funktionellen oder seelischen Auslösern — mehr dazu unter <a href="/psychosomatik/">Psychosomatik</a>.</p>
+    </div>
+  </section>
+
+  <!-- ═══ 6. FAQ ═══ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <div class="faq-eyebrow">
+          <span class="faq-eyebrow-line"></span>
+          <span>Häufige Fragen</span>
+        </div>
+        <h2>Fragen zur urologischen Diagnostik</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <div class="faq-item-body"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </section>
+
+  <!-- ═══ 7. CTA-CLOSER ═══ -->
+  <section class="cta-closer">
+    <div class="cta-closer-inner">
+      <div class="cta-closer-text">
+        <p class="lead">Diagnostik-Termin</p>
+        <h2>Fragen zu unseren Diagnoseverfahren?</h2>
+        <p class="body">Wir beraten Sie persönlich über die für Sie geeigneten Untersuchungen — für Kassen- und Privatpatienten sowie Selbstzahler.</p>
+      </div>
+      <div class="cta-buttons">
+        <a href="/termine-online/" class="btn btn-primary"><i class="fas fa-calendar-check"></i>Termin</a>
+        <a href="tel:+498171999499" class="btn btn-outline"><i class="fas fa-phone"></i><span class="phone-num">+49 (0) 8171 999 499</span><span class="phone-action">Anrufen</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

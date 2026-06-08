@@ -1,0 +1,67 @@
+---
+// Wiederverwendbare Sprechzeiten-Tabelle.
+// Konsumiert die zentrale Datenquelle src/data/practice-data.ts.
+// Bei Änderung von Sprechzeiten: NUR practice-data.ts editieren.
+// Verwendet in: sprechzeiten.astro (full) und BaseLayout.astro / index.astro (compact, Footer).
+import { formattedSprechzeiten, NOTFALL, PRIVAT_NOTE } from '../data/practice-data';
+
+interface Props {
+  variant?: 'full' | 'compact';
+}
+
+const { variant = 'full' } = Astro.props;
+const rows = formattedSprechzeiten();
+---
+
+{variant === 'full' ? (
+  <!-- Vollständige Tabelle: 2 Spalten (Tag / Sprechzeit) + Notfall-Block -->
+  <div>
+    <table class="w-full">
+      <thead>
+        <tr class="border-b-2 border-navy-apobank">
+          <th class="text-left py-3 px-4 font-bold text-navy-apobank w-2/5">Tag</th>
+          <th class="text-left py-3 px-4 font-bold text-navy-apobank">Sprechzeit</th>
+        </tr>
+      </thead>
+      <tbody class="text-gray-700">
+        {rows.map((eintrag, index) => (
+          <tr class={index < rows.length - 1 ? 'border-b border-gray-200' : ''}>
+            <td class="py-3 px-4 font-semibold">{eintrag.day}</td>
+            <td class={`py-3 px-4 tabular-nums${eintrag.isNote ? ' text-gray-500' : ''}`}>
+              {eintrag.isNote ? eintrag.hours : `${eintrag.hours} Uhr`}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <div class="mt-6 p-4 rounded-lg" style="background:var(--ps);border:1px solid rgba(126,196,219,0.2);">
+      <p class="font-semibold text-navy-apobank mb-2">{NOTFALL.title}</p>
+      {NOTFALL.rows.map((row) => (
+        <p class="text-sm text-gray-700">{row}</p>
+      ))}
+    </div>
+
+    <p class="mt-4 text-sm text-gray-500">{PRIVAT_NOTE}</p>
+  </div>
+) : (
+  <!-- Kompakte Darstellung für Footer -->
+  <div class="text-sm space-y-2 text-gray-700">
+    {rows.map((eintrag, index) => (
+      <div class={`flex justify-between${index < rows.length - 1 ? ' border-b border-gray-300 pb-2' : ''}`}>
+        <span class="font-semibold">{eintrag.day}:</span>
+        <span class={`tabular-nums${eintrag.isNote ? ' text-gray-500' : ''}`}>
+          {eintrag.isNote ? eintrag.hours : `${eintrag.hours} Uhr`}
+        </span>
+      </div>
+    ))}
+    <div class="mt-4 p-3 bg-accent/10 rounded">
+      <p class="font-semibold text-accent mb-1">
+        <i class="fas fa-exclamation-circle mr-2"></i>{NOTFALL.title}
+      </p>
+      {NOTFALL.rows.map((row) => (
+        <p class="text-xs">{row}</p>
+      ))}
+    </div>
+  </div>
+)}

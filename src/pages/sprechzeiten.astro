@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/subpage.css';
+import SprechzeitenTabelle from '../components/SprechzeitenTabelle.astro';
+import { CONTACT, SPRECHZEITEN } from '../data/practice-data';
+
+const siteUrl = (Astro.site?.href ?? 'https://www.urologie-wor.de/').replace(/\/$/, '');
+
+// openingHoursSpecification AUS practice-data ableiten (single source of truth).
+const DAY_EN: Record<string, string> = { Montag: 'Monday', Dienstag: 'Tuesday', Mittwoch: 'Wednesday', Donnerstag: 'Thursday', Freitag: 'Friday', Samstag: 'Saturday', Sonntag: 'Sunday' };
+const openingHoursSpecification = SPRECHZEITEN
+  .filter((s) => s.open && s.close && s.day in DAY_EN)
+  .map((s) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: DAY_EN[s.day], opens: s.open, closes: s.close }));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  name: 'Urologische Praxis Dr. med. Sandra Kurbin',
+  url: siteUrl + '/sprechzeiten/',
+  telephone: '+49-8171-999499',
+  medicalSpecialty: 'Urologic',
+  address: { '@type': 'PostalAddress', streetAddress: CONTACT.address.street, postalCode: CONTACT.address.zip, addressLocality: CONTACT.address.city, addressCountry: 'DE' },
+  areaServed: ['Wolfratshausen', 'Geretsried', 'Bad Tölz', 'Starnberg', 'Penzberg', 'Holzkirchen', 'Münchner Süden'],
+  openingHoursSpecification,
+};
+---
+
+<BaseLayout
+  title="Sprechzeiten | Urologie Wolfratshausen — Dr. Kurbin"
+  description="Sprechzeiten der Urologie-Praxis Dr. med. Sandra Kurbin in Wolfratshausen: Mo, Mi, Do 8–14, Di 8–15 Uhr, Fr nach Vereinbarung. Notfallsprechstunde Mo–Do 9–10 Uhr. Termine: 08171 999 499."
+  breadcrumbLabel="Sprechzeiten"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <!-- ═══ 1. HERO (zentriert, ohne Bild) ═══ -->
+  <section class="subpage-hero subpage-hero--center">
+    <div class="subpage-hero-inner">
+      <div class="subpage-hero-head">
+        <nav aria-label="Brotkrumen-Navigation" class="subpage-eyebrow">
+          <span class="subpage-eyebrow-line" aria-hidden="true"></span>
+          <ol class="subpage-eyebrow-list">
+            <li aria-current="page">Sprechzeiten</li>
+          </ol>
+        </nav>
+      </div>
+      <div class="subpage-hero-body subpage-hero-body--no-image">
+        <div class="subpage-hero-text">
+          <h1>Sprechzeiten</h1>
+          <p class="subpage-hero-sub">
+            Ihre Urologie in Wolfratshausen – Öffnungszeiten im Überblick
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 2. SPRECHZEITEN-TABELLE (funktionaler Block belassen) ═══ -->
+  <section class="subpage-section">
+    <div class="subpage-inner">
+
+      <!-- Einleitung -->
+      <div class="text-gray-700 leading-relaxed space-y-4 mb-10 text-sm sm:text-base">
+        <p>
+          Wir empfehlen eine <a href="/termine-online/" class="text-primary-dark hover:text-primary underline decoration-primary-dark/30 hover:decoration-primary transition">telefonische oder Online-Terminvereinbarung</a>, um Wartezeiten zu vermeiden. Bei urologischen Notfällen benötigen Sie keinen Termin – bitte rufen Sie uns in diesem Fall vorab an.
+        </p>
+      </div>
+
+      <!-- Sprechzeiten-Tabelle (zentriert, schmal — CLAUDE-Pattern A) -->
+      <div class="mb-10" style="max-width:480px;margin-inline:auto">
+        <h2 class="text-2xl font-bold text-navy-apobank mb-4 text-center">Unsere Sprechzeiten</h2>
+        <SprechzeitenTabelle variant="full" />
+        <!-- Dr.-Dudek-Sprechstunde in Wolfratshausen (eigener Block; die
+             allgemeine Mittwoch-Zeile aus practice-data bleibt unberührt). -->
+        <div class="mt-6 p-4 rounded-lg" style="background:var(--ps);border:1px solid rgba(126,196,219,0.2);">
+          <p class="font-semibold text-navy-apobank mb-1">Mittwochs · Sprechstunde Dr. Dudek</p>
+          <p class="text-sm text-gray-700 tabular-nums">8:00 – 14:00 Uhr</p>
+          <p class="text-sm text-gray-600 mt-1">Operative urologische Beratung, Voruntersuchung und Nachsorge – auch für Patienten, die einen männlichen Urologen wünschen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 3. HINWEISE + ZUSATZINFOS (Blöcke belassen) ═══ -->
+  <section class="subpage-section">
+    <div class="subpage-inner">
+
+      <!-- Wichtige Hinweise (Large/p-6, --ps, zentriert 760px) -->
+      <div class="p-6 rounded-lg mb-10" style="background:var(--ps);border:1px solid rgba(126,196,219,0.2);max-width:760px;margin-inline:auto;">
+        <h3 class="text-xl font-bold text-navy-apobank mb-4">
+          Wichtige Hinweise
+        </h3>
+        <ul class="space-y-3 text-gray-700 text-sm sm:text-base">
+          <li class="flex items-start gap-4">
+            <i class="fas fa-check text-primary-dark mt-1 mr-3 flex-shrink-0"></i>
+            <span><strong>Terminvereinbarung:</strong> Bitte vereinbaren Sie einen Termin telefonisch oder über unsere <a href="/termine-online/" class="text-primary-dark hover:text-primary underline decoration-primary-dark/30 hover:decoration-primary transition">Online-Terminvereinbarung</a>.</span>
+          </li>
+          <li class="flex items-start gap-4">
+            <i class="fas fa-check text-primary-dark mt-1 mr-3 flex-shrink-0"></i>
+            <span><strong>Versichertenkarte:</strong> Bringen Sie bitte Ihre Versichertenkarte zu jedem Termin mit.</span>
+          </li>
+          <li class="flex items-start gap-4">
+            <i class="fas fa-check text-primary-dark mt-1 mr-3 flex-shrink-0"></i>
+            <span><strong>Überweisungen:</strong> Falls vorhanden, bringen Sie bitte Ihre Überweisung mit.</span>
+          </li>
+          <li class="flex items-start gap-4">
+            <i class="fas fa-check text-primary-dark mt-1 mr-3 flex-shrink-0"></i>
+            <span><strong>Vorbefunde:</strong> Relevante Vorbefunde und Arztbriefe helfen uns bei der Behandlung.</span>
+          </li>
+          <li class="flex items-start gap-4">
+            <i class="fas fa-check text-primary-dark mt-1 mr-3 flex-shrink-0"></i>
+            <span><strong>Absagen:</strong> Falls Sie einen Termin nicht wahrnehmen können, sagen Sie bitte rechtzeitig ab, damit andere Patienten den Termin nutzen können.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Zusatzinfos: Notfälle & Online-Rezeption (--ps, p-5, ohne Trope-Icons) -->
+      <div class="grid md:grid-cols-2 gap-5" style="max-width:760px;margin-inline:auto;">
+
+        <!-- Notfälle -->
+        <div class="rounded-lg p-5" style="background:var(--ps);border:1px solid rgba(126,196,219,0.2);">
+          <h3 class="font-bold text-navy-apobank mb-1 text-sm sm:text-base">Notfälle</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-2">
+            Bei urologischen Notfällen benötigen Sie keinen Termin. Bitte kontaktieren Sie uns nach Möglichkeit vorab telefonisch.
+          </p>
+          <a href="tel:+498171999499" class="font-semibold text-navy-apobank text-sm">
+            <i class="fas fa-phone text-primary-dark mr-1"></i>+49 (0) 8171 999 499
+          </a>
+        </div>
+
+        <!-- Online-Rezeption -->
+        <div class="rounded-lg p-5" style="background:var(--ps);border:1px solid rgba(126,196,219,0.2);">
+          <h3 class="font-bold text-navy-apobank mb-1 text-sm sm:text-base">Online-Rezeption</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">
+            Nutzen Sie unsere <a href="/termine-online/" class="text-primary-dark hover:text-primary underline decoration-primary-dark/30 hover:decoration-primary transition">Online-Rezeption</a> für Terminanfragen, Rezepte und Überweisungen.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 4. CTA-CLOSER ═══ -->
+  <section class="cta-closer">
+    <div class="cta-closer-inner">
+      <div class="cta-closer-text">
+        <p class="lead">Beratungstermin</p>
+        <h2>Termin vereinbaren</h2>
+        <p class="body">Rufen Sie uns an oder buchen Sie Ihren Termin bequem online.</p>
+      </div>
+      <div class="cta-buttons">
+        <a href="/termine-online/" class="btn btn-primary"><i class="fas fa-calendar-check"></i>Termin</a>
+        <a href="tel:+498171999499" class="btn btn-outline"><i class="fas fa-phone"></i><span class="phone-num">+49 (0) 8171 999 499</span><span class="phone-action">Anrufen</span></a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

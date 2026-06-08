@@ -1,0 +1,172 @@
+---
+// Die Praxis — geschärfte Über-uns-Seite (handover_2026-06-03_GESAMT, Teil C).
+// Struktur: Hero(Bild) → Haltung(+Side-Card+Kurbin-Zitat) → Räume & Ausstattung
+// (2× Bild+Text) → Ihr erster Besuch (1 zentrierte fv-card) → CTA-Closer.
+// Bewusst entfernt: „Was uns ausmacht"-Tiles, Qualifikation, „Bitte mitbringen"
+// (Heimat: Landing / Sprechzeiten). Keine Marketing-Adjektive.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import { Image } from 'astro:assets';
+import '../styles/subpage.css';
+import empfangImage from '../images/Empfangsbereich.jpg';
+import sprechzimmerImage from '../images/sprechzimmer.jpg';
+import behandlungsraumImage from '../images/Behandlungsraum.jpg';
+
+const siteUrl = (Astro.site?.href ?? 'https://www.urologie-wor.de/').replace(/\/$/, '');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': siteUrl + '/#praxis',
+  name: 'Urologische Praxis Dr. med. Sandra Kurbin',
+  alternateName: 'Urologie Wolfratshausen – Dr. Kurbin',
+  description:
+    'Urologische Praxis in Wolfratshausen: wie wir arbeiten, unsere Räume und Diagnostik auf aktuellem Stand. Für Frauen und Männer, Kasse und Privat.',
+  url: siteUrl + '/die-praxis/',
+  telephone: '+49-8171-999499',
+  email: 'anmeldung@urologie-wor.de',
+  medicalSpecialty: 'Urology',
+  address: { '@type': 'PostalAddress', streetAddress: 'Moosbauerweg 5', addressLocality: 'Wolfratshausen', postalCode: '82515', addressRegion: 'BY', addressCountry: 'DE' },
+  areaServed: ['Wolfratshausen', 'Geretsried', 'Bad Tölz', 'Starnberg', 'Penzberg', 'Holzkirchen', 'München Süd'],
+  founder: { '@type': 'Physician', name: 'Dr. med. Sandra Kurbin', jobTitle: 'Fachärztin für Urologie', medicalSpecialty: 'Urology' },
+};
+---
+
+<BaseLayout
+  title="Die Praxis | Urologie Wolfratshausen — Dr. med. Sandra Kurbin"
+  description="Die Urologie-Praxis Dr. med. Sandra Kurbin in Wolfratshausen: wie wir arbeiten, unsere Räume und Diagnostik auf aktuellem Stand. Für Frauen und Männer, Kasse und Privat. Termine: 08171 999 499."
+  breadcrumbLabel="Die Praxis"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <SubpageHero
+    parentLabel="Urologie Kurbin"
+    parentHref="/"
+    current="Die Praxis"
+    layout="split"
+    image={empfangImage}
+    imageAlt="Empfangsbereich der Urologischen Praxis Dr. Kurbin in Wolfratshausen"
+    caption="Empfang unserer Praxis am Moosbauerweg 5 in Wolfratshausen"
+    splitCols="1.6fr 1fr"
+    frameRatio="4/3"
+  >
+    <h1>Unsere Praxis in Wolfratshausen</h1>
+    <p class="subpage-hero-sub">
+      Wie wir arbeiten, woran wir uns messen lassen — und was Sie bei uns erwartet. Urologische Versorgung für Frauen und Männer, für Kassen- und Privatpatienten.
+    </p>
+    <p class="subpage-hero-meta">Moosbauerweg 5 · 82515 Wolfratshausen · direkt an der Kreisklinik</p>
+  </SubpageHero>
+
+  <!-- ═══ HALTUNG ═══ -->
+  <section class="lead-section">
+    <div class="lead-inner">
+      <div class="lead-text">
+        <h2>Wie wir arbeiten<br /><span style="color:var(--g600);font-weight:500;">Was Sie erwarten dürfen</span></h2>
+        <p>Urologische Anliegen sind sensibel und für viele mit Überwindung verbunden. Wir richten unsere Praxis deshalb auf das aus, was Vertrauen wirklich trägt: <strong>Zeit, Diskretion und ein ruhiges Gegenüber</strong> — nicht auf schnelle Durchläufe.</p>
+        <p>Wir suchen nach der <strong>Ursache</strong> Ihrer Beschwerden, nicht nur nach der schnellsten Linderung der Symptome. Dazu gehört ein ausführliches Gespräch zu Beginn, in dem Sie das Tempo bestimmen, und eine Behandlung, die zu Ihrer Situation passt.</p>
+        <p>Bei uns betreut Sie durchgehend <strong>dieselbe Ärztin</strong>. Unsere Sprechzeiten laufen ohne Mittagspause durch; gesetzlich und privat Versicherte werden gleichermaßen willkommen geheißen.</p>
+      </div>
+      <aside class="lead-side">
+        <h4>Auf einen Blick</h4>
+        <ul>
+          <li><i class="fas fa-check"></i>Ausführliches Erstgespräch — in der Regel 30 bis 45 Minuten</li>
+          <li><i class="fas fa-check"></i>Durchgehende Sprechzeiten, keine Mittagspause</li>
+          <li><i class="fas fa-check"></i>Ein fester ärztlicher Ansprechpartner</li>
+          <li><i class="fas fa-check"></i>Sie bestimmen das Tempo jeder Untersuchung</li>
+          <li><i class="fas fa-check"></i>Kasse und Privat — gleichwertig betreut</li>
+        </ul>
+      </aside>
+    </div>
+    <figure class="praxis-quote">
+      <blockquote>„Mir ist wichtig, dass Sie sich bei uns wohl und respektiert fühlen. Urologische Anliegen erfordern Vertrauen — und dieses Vertrauen möchte ich mir bei jedem Patienten verdienen."</blockquote>
+      <cite>Dr. med. Sandra Kurbin · Fachärztin für Urologie</cite>
+    </figure>
+  </section>
+
+  <!-- ═══ RÄUME & AUSSTATTUNG ═══ -->
+  <section class="alt-section">
+    <div class="alt-head">
+      <span class="kicker">Räume &amp; Ausstattung</span>
+      <h2>Ein Ort, der zur Sache passt</h2>
+    </div>
+    <div class="alt-inner">
+      <div class="alt-block">
+        <div>
+          <h3>Raum für das Gespräch</h3>
+          <p>Bevor untersucht wird, wird gesprochen. Unser Sprechzimmer ist dafür gemacht: ein ruhiger, heller Raum, in dem in Ruhe Platz genommen und zugehört wird — <strong>kein Durchlauf am Stehpult</strong>.</p>
+          <p>Diese Atmosphäre ist kein Beiwerk, sondern Voraussetzung dafür, dass auch unangenehme Themen offen angesprochen werden können.</p>
+        </div>
+        <Image src={sprechzimmerImage} alt="Sprechzimmer der Urologie-Praxis Dr. Kurbin in Wolfratshausen mit Platz für ausführliche Gespräche" widths={[480, 960]} sizes="(max-width: 900px) 90vw, 480px" format="webp" />
+      </div>
+
+      <div class="alt-block reverse">
+        <div>
+          <h3>Diagnostik auf aktuellem Stand</h3>
+          <p>In der Praxis steht ein <strong>High-End-Ultraschall</strong> für die strahlenfreie Untersuchung von Nieren, Blase, Prostata und Hoden in Echtzeit zur Verfügung — schmerzfrei und ohne Belastung.</p>
+          <p>Für die Blasenspiegelung nutzen wir eine <strong>flexible Videoendoskopie in HD-Qualität</strong>. Das macht die Untersuchung deutlich angenehmer und zeigt feine Schleimhautveränderungen zuverlässig.</p>
+        </div>
+        <Image src={behandlungsraumImage} alt="Behandlungsraum mit High-End-Ultraschall in der Urologie-Praxis Wolfratshausen" widths={[480, 960]} sizes="(max-width: 900px) 90vw, 480px" format="webp" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ IHR ERSTER BESUCH ═══ -->
+  <section class="firstvisit">
+    <div class="firstvisit-inner">
+      <div class="firstvisit-head">
+        <span class="kicker">Ihr erster Besuch</span>
+        <h2>Damit Sie wissen, was Sie erwartet</h2>
+        <p>Beim ersten Termin nehmen wir uns besonders viel Zeit. Was Sie mitbringen sollten, finden Sie bei unseren <a href="/sprechzeiten/" style="color:var(--pd);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Sprechzeiten</a>.</p>
+      </div>
+      <div class="firstvisit-grid">
+        <div class="fv-card">
+          <h3>So läuft der Termin ab</h3>
+          <ol>
+            <li>Ausführliches Gespräch zu Beschwerden, Vorgeschichte und Ihrer Situation</li>
+            <li>Falls nötig, eine körperliche Untersuchung — vorher erklärt, in Ihrem Tempo</li>
+            <li>Gemeinsame Besprechung der nächsten Schritte. Der Ersttermin dauert meist 30 bis 45 Minuten</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA-CLOSER ═══ -->
+  <section class="cta-closer">
+    <div class="cta-closer-inner">
+      <div class="cta-closer-text">
+        <p class="lead">Termin vereinbaren</p>
+        <h2>Lernen Sie unsere Praxis kennen</h2>
+        <p class="body">Online rund um die Uhr oder telefonisch — unser Telefonassistent nimmt sofort an.</p>
+      </div>
+      <div class="cta-buttons">
+        <a href="/termine-online/" class="btn btn-primary"><i class="fas fa-calendar-check"></i>Termin</a>
+        <a href="tel:+498171999499" class="btn btn-outline"><i class="fas fa-phone"></i><span class="phone-num">+49 (0) 8171 999 499</span><span class="phone-action">Anrufen</span></a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    /* Die-Praxis — seiten-eigene Bausteine (Mockup-Pattern). */
+    .praxis-quote{max-width:1100px;margin:36px auto 0;border-left:3px solid var(--p);padding:4px 0 4px 24px;}
+    .praxis-quote blockquote{font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.6;color:var(--navy);letter-spacing:-0.012em;font-weight:500;}
+    .praxis-quote cite{display:block;margin-top:12px;font-style:normal;font-size:0.8125rem;color:var(--g500);letter-spacing:.01em;}
+
+    .alt-head{max-width:1100px;margin:0 auto clamp(24px,3vw,36px);}
+    .alt-head .kicker{font-size:0.7rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:10px;}
+    .alt-head h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:var(--navy);letter-spacing:-0.022em;line-height:1.15;}
+
+    .firstvisit{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,var(--g50));}
+    .firstvisit-inner{max-width:900px;margin:0 auto;}
+    .firstvisit-head{text-align:center;margin-bottom:clamp(24px,3vw,36px);}
+    .firstvisit-head .kicker{font-size:0.7rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:12px;}
+    .firstvisit-head h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:var(--navy);letter-spacing:-0.022em;line-height:1.15;margin-bottom:12px;}
+    .firstvisit-head p{font-size:1rem;color:var(--g600);line-height:1.7;max-width:620px;margin:0 auto;}
+    .firstvisit-grid{display:grid;grid-template-columns:1fr;gap:24px;max-width:620px;margin:0 auto;}
+    .fv-card{background:#fff;border:1px solid var(--g200);border-radius:16px;padding:24px 28px;}
+    .fv-card h3{font-size:1.0625rem;font-weight:700;color:var(--navy);letter-spacing:-0.01em;margin-bottom:16px;}
+    .fv-card ol{list-style:none;counter-reset:step;display:flex;flex-direction:column;gap:14px;}
+    .fv-card ol li{counter-increment:step;display:flex;gap:12px;font-size:0.9375rem;color:var(--g700);line-height:1.55;}
+    .fv-card ol li::before{content:counter(step);flex:0 0 24px;height:24px;border-radius:50%;background:var(--ps);color:var(--pd);font-size:0.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  </style>
+</BaseLayout>

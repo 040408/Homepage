@@ -1,0 +1,269 @@
+---
+// Leistungsangebot — Directory-Subpage, neu gebaut nach dem Handover-Mockup
+// (handover_2026-05-29 Leistungsangebot.html): Text-Hero → Foto-Band →
+// Lead + Cormorant-Pull-Quote → tile-grid--rich (6 Navi-Karten) →
+// Abrechnung → FAQ → Notfall → CTA. Stil in src/styles/subpage.css.
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PhoneCta from '../components/PhoneCta.astro';
+import { CONTACT } from '../data/practice-data';
+import arbeitsplatz from '../images/dr-kurbin-arbeitsplatz.jpg';
+import '../styles/subpage.css';
+
+const siteUrl = (Astro.site?.href ?? 'https://www.urologie-wor.de/').replace(/\/$/, '');
+
+// Navigations-Karten (reine Navigation auf Detailseiten; Mockup-Links → echte Slugs)
+const tiles = [
+  { id: 'leistung-vorsorge', href: '/vorsorge/', jump: 'Vorsorge',
+    term: 'Vorsorge & Früherkennung',
+    pitch: 'Krebsvorsorge mit PSA-Test und Ultraschall für Prostata, Blase, Hoden und Nieren.',
+    tags: ['PSA-Test', 'Ultraschall', 'TRUS', 'Tastuntersuchung'] },
+  { id: 'leistung-emsella', href: '/emsella/', jump: 'Beckenboden (EMSELLA®)',
+    term: 'Beckenboden (EMSELLA®)',
+    pitch: 'Nicht-invasive Beckenbodentherapie bei Inkontinenz – für Frauen und Männer, bekleidet und schmerzfrei.',
+    tags: ['Inkontinenz', 'Beckenbodenschwäche', 'Nicht-invasiv'] },
+  { id: 'leistung-diagnostik', href: '/diagnostik/', jump: 'Diagnostik',
+    term: 'Diagnostik',
+    pitch: 'Hochauflösender Ultraschall (BK Medical), Videoendoskopie und praxiseigenes mikrobiologisches Labor.',
+    tags: ['Sonographie', 'Zystoskopie', 'TRUS', 'Labordiagnostik', 'STD-Diagnostik'] },
+  { id: 'leistung-therapie', href: '/therapie-der-blase-mit-botox/', jump: 'Therapie',
+    term: 'Therapie',
+    pitch: 'Individuelle Therapiepläne: Medikamente, Botox-Therapie, EMSELLA® und psychosomatische Ansätze.',
+    tags: ['Botox-Therapie', 'EMSELLA®', 'Akupunktur', 'Psychosomatik'] },
+  { id: 'leistung-operativ', href: '/ambulantes-operieren/', jump: 'Operative Eingriffe',
+    term: 'Operative Eingriffe',
+    pitch: 'Ambulante Eingriffe in der Praxis, stationäre OPs im Klinikum Starnberg und Partnerkliniken.',
+    tags: ['Ambulant', 'Stationär', 'Steintherapie', 'Tumorchirurgie', 'Klinikum-Partner'] },
+  { id: 'leistung-naturheilkunde', href: '/akupunktur/', jump: 'Naturheilkunde',
+    term: 'Naturheilkunde',
+    pitch: 'Ganzheitliche Behandlung: Akupunktur, Phytotherapie und Ernährungsberatung als Ergänzung zur klassischen Urologie.',
+    tags: ['Akupunktur', 'Phytotherapie', 'Ernährungsberatung'] },
+];
+
+// FAQ — eine Quelle für Render (HTML, mit Links) UND FAQPage-Schema (Plaintext)
+const faqs = [
+  { q: 'Brauche ich eine Überweisung?',
+    a: 'Nein. Für einen Termin in unserer Praxis benötigen Sie keine Überweisung – Sie können sich direkt an uns wenden, gesetzlich wie privat versichert.' },
+  { q: 'Ist EMSELLA® eine Kassenleistung?',
+    a: 'Die <a href="/emsella/">EMSELLA®-Beckenbodentherapie</a> ist eine individuelle Gesundheitsleistung (Selbstzahler). Im Beratungsgespräch klären wir, ob die Behandlung für Sie geeignet ist, und nennen Ihnen die Kosten vorab.' },
+  { q: 'Ab welchem Alter ist Vorsorge sinnvoll?',
+    a: 'Die gesetzliche Prostata-Krebsvorsorge steht Männern ab 45 Jahren zu. Eine erweiterte <a href="/vorsorge/">Vorsorge</a> mit PSA-Test und Ultraschall kann je nach persönlichem Risiko auch früher sinnvoll sein – das besprechen wir individuell.' },
+  { q: 'Werden auch Frauen behandelt?',
+    a: 'Ja. Als Urologin behandelt Dr. Kurbin auch Patientinnen – etwa bei Blasenentzündungen, Reizblase, Inkontinenz und zur Beckenbodentherapie mit EMSELLA®.' },
+  { q: 'Bekomme ich kurzfristig einen Termin?',
+    a: 'Für dringende Anliegen gibt es unsere Notfallsprechstunde ohne Termin. Reguläre Termine vereinbaren Sie telefonisch unter 08171 999 499 oder <a href="/termine-online/">online</a>.' },
+];
+const stripTags = (s: string) => s.replace(/<[^>]+>/g, '');
+
+const medicalBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': siteUrl + '/#praxis',
+  name: 'Urologische Praxis Dr. med. Sandra Kurbin',
+  alternateName: 'Urologie Wolfratshausen – Dr. Kurbin',
+  description:
+    'Leistungsspektrum der Urologie-Praxis in Wolfratshausen: Vorsorge, Diagnostik, Therapie, ambulante und stationäre Eingriffe, EMSELLA®-Beckenbodentherapie, Botox-Therapie der Blase, Akupunktur und Naturheilkunde. Für Kassen- und Privatpatienten.',
+  url: siteUrl + '/leistungsangebot/',
+  telephone: '+49-8171-999499',
+  email: CONTACT.emailPatients,
+  medicalSpecialty: 'Urology',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: CONTACT.address.street,
+    addressLocality: CONTACT.address.city,
+    postalCode: CONTACT.address.zip,
+    addressRegion: 'BY',
+    addressCountry: 'DE',
+  },
+  areaServed: ['Wolfratshausen', 'Geretsried', 'Bad Tölz', 'Starnberg', 'Penzberg', 'Holzkirchen', 'München Süd'],
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Monday', opens: '08:00', closes: '14:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Tuesday', opens: '08:00', closes: '15:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Wednesday', opens: '08:00', closes: '14:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Thursday', opens: '08:00', closes: '14:00' },
+  ],
+  founder: {
+    '@type': 'Physician',
+    name: 'Dr. med. Sandra Kurbin',
+    jobTitle: 'Fachärztin für Urologie',
+    medicalSpecialty: 'Urology',
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: stripTags(f.a) },
+  })),
+};
+---
+
+<BaseLayout
+  title="Leistungsangebot · Urologie Wolfratshausen | Dr. med. Sandra Kurbin"
+  description="Leistungsspektrum Ihres Urologen in Wolfratshausen: Vorsorge, Diagnostik, Therapie, ambulante Eingriffe, EMSELLA® & Akupunktur. Kassen- & Privatpatienten. Termine: +49 (0) 8171 999 499."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(medicalBusinessSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <!-- ═══ 1. HERO (zentriert, ohne Bild) ═══ -->
+  <section class="subpage-hero subpage-hero--center">
+    <div class="subpage-hero-inner">
+      <div class="subpage-hero-head">
+        <nav aria-label="Brotkrumen-Navigation" class="subpage-eyebrow">
+          <span class="subpage-eyebrow-line" aria-hidden="true"></span>
+          <ol class="subpage-eyebrow-list">
+            <li><a href="/">Urologe Wolfratshausen</a></li>
+            <li aria-current="page">Leistungsangebot</li>
+          </ol>
+        </nav>
+      </div>
+      <div class="subpage-hero-body subpage-hero-body--no-image">
+        <div class="subpage-hero-text">
+          <h1>Unser Leistungsangebot</h1>
+          <p class="subpage-hero-sub">
+            Umfassende urologische Versorgung in Wolfratshausen – von der Vorsorge bis zur operativen Therapie
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Foto-Band — visueller Anker direkt nach dem Hero ═══ -->
+  <section class="photo-band">
+    <figure class="photo-band-inner">
+      <Image
+        src={arbeitsplatz}
+        alt="Dr. med. Sandra Kurbin, Urologin in Wolfratshausen, an ihrem Arbeitsplatz in der Praxis"
+        widths={[760, 1100, 1650]}
+        sizes="(max-width: 1140px) 100vw, 1100px"
+      />
+      <figcaption>Dr. med. Sandra Kurbin · Praxis Wolfratshausen</figcaption>
+    </figure>
+  </section>
+
+  <!-- ═══ 2. LEAD INTRO (zentriert) + Cormorant-Pull-Quote ═══ -->
+  <section class="lead-section lead-section--single">
+    <div class="lead-inner">
+      <div class="lead-text">
+        <p>
+          Als <a href="/">Ihr Urologe in Wolfratshausen</a> bieten wir Ihnen ein breites Spektrum der Urologie – konservativ, operativ und ergänzend durch alternative Verfahren. Unser Anspruch ist eine ganzheitliche Betreuung, bei der wir Sie vom ersten Gespräch über die <a href="/diagnostik/">Diagnostik</a> bis zur individuellen Therapie begleiten.
+        </p>
+        <p>
+          Ob <a href="/vorsorge/">Krebsvorsorge</a>, Abklärung von Blasen- und Prostatabeschwerden, <a href="/emsella/">Beckenbodentherapie mit EMSELLA®</a> oder operative Eingriffe – für gesetzlich Versicherte, Privatpatienten und Selbstzahler gleichermaßen.
+        </p>
+        <p class="lead-accent">Wir nehmen uns die Zeit für eine gründliche Untersuchung und ausführliche Beratung.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 3. SERVICE-CARD-GRID (tile-grid--rich, Navigations-Modus) ═══ -->
+  <section class="svc-section">
+    <div class="svc-inner">
+      <div class="svc-header head-c">
+        <div class="sec-label"><span class="rule"></span><span class="txt">Leistungen</span></div>
+        <SectionHeading background="none" align="center" size="md" title="Unsere Leistungen im Überblick" />
+        <nav class="svc-jump" aria-label="Direktsprung zu den Leistungen">
+          {tiles.map((t) => <a href={`#${t.id}`}>{t.jump}</a>)}
+        </nav>
+      </div>
+      <ul class="tile-grid tile-grid--cards tile-grid--rich" style="--tg-cols:2">
+        {tiles.map((t) => (
+          <li class="tile-grid__item" id={t.id}>
+            <a class="tile-grid__inner" href={t.href}>
+              <h3 class="tile-grid__term">{t.term}</h3>
+              <p class="tile-grid__pitch">{t.pitch}</p>
+              <ul class="tile-grid__tags">
+                {t.tags.map((tag) => <li class="tile-grid__tag">{tag}</li>)}
+              </ul>
+              <span class="tile-grid__more">Mehr erfahren <i class="fas fa-arrow-right"></i></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ 4. ABRECHNUNG & VERSICHERUNG (Kasse → Privat → Selbstzahler) ═══ -->
+  <section class="billing-section">
+    <div class="billing-inner">
+      <div class="svc-header head-c">
+        <div class="sec-label"><span class="rule"></span><span class="txt">Abrechnung</span></div>
+        <SectionHeading
+          background="none"
+          align="center"
+          size="md"
+          title="Kasse, Privat & Selbstzahler"
+          intro="Wir behandeln gesetzlich und privat Versicherte gleichermaßen. Welche Leistungen wie abgerechnet werden, besprechen wir vorab transparent mit Ihnen."
+        />
+      </div>
+      <ul class="billing-grid">
+        <li class="billing-card">
+          <h3 class="billing-card__title">Gesetzlich versichert</h3>
+          <p class="billing-card__body">Die Behandlung gesetzlich Versicherter rechnen wir direkt über Ihre Versichertenkarte (eGK) ab. Dazu zählen die notwendige Diagnostik, Therapie und die gesetzliche Krebsvorsorge.</p>
+        </li>
+        <li class="billing-card">
+          <h3 class="billing-card__title">Privat versichert</h3>
+          <p class="billing-card__body">Privatpatienten rechnen wir nach der Gebührenordnung für Ärzte (GOÄ) ab. Die Abrechnung erfolgt in der Regel über die PVS Südwest – auf Wunsch auch direkt durch die Praxis. Den Umfang der Behandlung besprechen wir vorab mit Ihnen.</p>
+        </li>
+        <li class="billing-card">
+          <h3 class="billing-card__title">Selbstzahler & Wahlleistungen</h3>
+          <p class="billing-card__body">Erweiterte Vorsorge (etwa PSA-Test und Ultraschall) sowie Leistungen wie EMSELLA® sind individuelle Gesundheitsleistungen. Sie erhalten vorab einen transparenten Kostenüberblick.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ 5. FAQ (Trennlinien-Liste) ═══ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <div class="svc-header head-c">
+        <div class="sec-label"><span class="rule"></span><span class="txt">FAQ</span></div>
+        <SectionHeading background="none" align="center" size="md" title="Häufige Fragen" />
+      </div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <div class="faq-item-body" set:html={f.a}></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 6. NOTFALL-HINWEIS ═══ -->
+  <section class="notfall-section">
+    <div class="notfall-inner">
+      <div class="notfall-box">
+        <div class="notfall-text">
+          <h3>Notfälle</h3>
+          <p>Für unsere Notfallsprechstunde ist kein Termin notwendig.</p>
+        </div>
+        <div class="cta-buttons">
+          <PhoneCta />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 7. CTA-CLOSER ═══ -->
+  <section class="cta-closer">
+    <div class="cta-closer-inner">
+      <div class="cta-closer-text">
+        <p class="lead">Jetzt Termin vereinbaren</p>
+        <h2>Persönliche Beratung für Kasse & Privat</h2>
+        <p class="body">Persönliche Beratung für alle Kassen, Privatpatienten und Selbstzahler.</p>
+      </div>
+      <div class="cta-buttons">
+        <a href="/termine-online/" class="btn btn-primary"><i class="fas fa-calendar-check"></i>Termin</a>
+        <PhoneCta />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

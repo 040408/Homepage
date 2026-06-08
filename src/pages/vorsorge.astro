@@ -1,0 +1,197 @@
+---
+// Vorsorge — Redesign nach handover_2026-06-01_Vorsorge (Quelle der Wahrheit:
+// quellen/Vorsorge.html). Inhalt 1:1 von urologie-wor.de/vorsorge/, im
+// Subpage-Template. Wiederverwendet die EMSELLA/Diagnostik-Infrastruktur;
+// einziges seiten-eigenes Muster: die 3 IGeL-Pakete (.pakete).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import KeyFacts from '../components/KeyFacts.astro';
+import '../styles/subpage.css';
+import { Image } from 'astro:assets';
+
+import heroSprechzimmer from '../images/landing/vorsorge/praxis-sprechzimmer.jpg';
+
+const siteUrl = (Astro.site?.href ?? 'https://www.urologie-wor.de/').replace(/\/$/, '');
+
+const vorsorgeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': siteUrl + '/#praxis',
+  name: 'Urologische Praxis Dr. med. Sandra Kurbin',
+  alternateName: 'Urologie Wolfratshausen – Dr. Kurbin',
+  description:
+    'Urologische Vorsorge in Wolfratshausen: gesetzliche Krebsfrüherkennung ab 45, PSA-Test, Ultraschall und erweiterte Vorsorge-Pakete — für Kassen- und Privatpatienten. Praxis Dr. med. Sandra Kurbin.',
+  url: siteUrl + '/vorsorge/',
+  telephone: '+49-8171-999499',
+  email: 'anmeldung@urologie-wor.de',
+  medicalSpecialty: 'Urology',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Moosbauerweg 5',
+    addressLocality: 'Wolfratshausen',
+    postalCode: '82515',
+    addressRegion: 'BY',
+    addressCountry: 'DE',
+  },
+  areaServed: ['Wolfratshausen', 'Geretsried', 'Bad Tölz', 'Starnberg', 'Penzberg', 'Holzkirchen', 'München Süd'],
+  availableService: {
+    '@type': 'MedicalProcedure',
+    name: 'Urologische Krebsvorsorge',
+    procedureType: 'https://schema.org/DiagnosticProcedure',
+    howPerformed:
+      'Gesetzliche Krebsfrüherkennung (Anamnese, Urinuntersuchung, körperliche Untersuchung, Prostata-Tastuntersuchung) sowie erweiterte Vorsorge mit PSA-Bestimmung und Ultraschall von Niere, Blase und Prostata.',
+  },
+};
+
+const pakete = [
+  { title: 'Basis-Vorsorge', desc: 'Für gezielte Fragestellungen', featured: false,
+    items: ['Urinuntersuchung', 'PSA-Bluttest (Prostata-spezifisches Antigen)', 'Transrektaler Ultraschall (TRUS) für spezielle Fragestellungen'] },
+  { title: 'Standard-Vorsorge', desc: 'Der solide Überblick', featured: false,
+    items: ['Urinuntersuchung', 'PSA-Bluttest', 'Ultraschall von Niere und Blase'] },
+  { title: 'Komplett-Vorsorge', desc: 'Die umfassende Abklärung', featured: true,
+    items: ['Urinuntersuchung', 'PSA-Bluttest', 'Ultraschall von Niere und Blase', 'Ultraschall der Prostata'] },
+];
+
+const faqs = [
+  { q: 'Ab welchem Alter sollte ich zur urologischen Vorsorge?',
+    a: 'Die gesetzliche Krebsvorsorge für Männer beginnt ab 45 Jahren. Bei familiärer Vorbelastung — etwa Prostatakrebs bei Vater oder Großvater — empfehlen wir eine erste Untersuchung bereits ab 40 Jahren. Generell gilt: Je früher eine Erkrankung erkannt wird, desto besser sind die Behandlungsmöglichkeiten.' },
+  { q: 'Was ist der PSA-Test und wie aussagekräftig ist er?',
+    a: 'Der PSA-Test (Prostata-spezifisches Antigen) misst einen Eiweißwert im Blut, der bei Prostataerkrankungen erhöht sein kann. Er ist ein wichtiger Baustein der Vorsorge, wird aber immer im Zusammenhang mit weiteren Untersuchungen wie der Tastuntersuchung und dem Ultraschall bewertet. Das Ergebnis besprechen wir ausführlich mit Ihnen.' },
+  { q: 'Übernimmt meine Krankenkasse die Kosten der Vorsorge?',
+    a: 'Die gesetzliche Krebsvorsorge mit der Tastuntersuchung wird ab 45 Jahren von allen Kassen übernommen. Erweiterte Untersuchungen wie PSA-Test und Ultraschall sind individuelle Gesundheitsleistungen (IGeL), die wir zu transparenten Kosten anbieten und nach GOÄ abrechnen. Für Privatpatienten werden die Leistungen in der Regel vollständig erstattet.' },
+  { q: 'Sollten auch Frauen zur urologischen Vorsorge?',
+    a: 'Ja. Auch Frauen profitieren von einer urologischen Abklärung — insbesondere bei wiederkehrenden Harnwegsinfekten, Blasenbeschwerden oder Inkontinenz. Eine frühzeitige Abklärung hilft, chronische Beschwerden zu vermeiden und die Lebensqualität zu erhalten. Als Urologin ist Frau Dr. Kurbin hierfür die richtige Ansprechpartnerin.' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="Urologische Vorsorge in Wolfratshausen | Dr. med. Sandra Kurbin"
+  description="Urologische Vorsorge in Wolfratshausen: gesetzliche Krebsfrüherkennung ab 45, PSA-Test, Ultraschall und drei erweiterte Vorsorge-Pakete (IGeL) zu transparenten Kosten. Praxis Dr. Kurbin, Termine: 08171 999 499."
+  breadcrumbLabel="Vorsorge"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(vorsorgeSchema)} />
+
+  <!-- ═══ 1. HERO (split, Sprechzimmer Querformat 3/2) ═══ -->
+  <SubpageHero
+    parentLabel="Leistungen"
+    parentHref="/leistungsangebot/"
+    current="Vorsorge"
+    layout="split"
+    image={heroSprechzimmer}
+    imageAlt="Sprechzimmer der Urologie-Praxis Dr. Kurbin in Wolfratshausen — Raum für eine persönliche Vorsorgeberatung"
+    caption="Im Sprechzimmer am Moosbauerweg 5 nehmen wir uns Zeit für Befund und Beratung"
+    frameRatio="3/2"
+  >
+    <h1>Urologische Vorsorge</h1>
+    <p class="subpage-hero-sub">
+      Früherkennung kann Leben retten. Je früher eine urologische Erkrankung erkannt wird, desto besser sind die Heilungschancen — deshalb nehmen wir uns für Befund und Beratung bewusst Zeit.
+    </p>
+    <p class="subpage-hero-meta">Krebsvorsorge ab 45 · PSA-Test · Ultraschall · Auch für Frauen</p>
+  </SubpageHero>
+
+  <!-- ═══ 2. LEAD + KeyFacts ═══ -->
+  <section class="lead-section">
+    <div class="lead-inner">
+      <div class="lead-text">
+        <h2>Vorsorge mit Sorgfalt<br /><span style="color:var(--g600);font-weight:500;">Zeit für eine persönliche Beratung</span></h2>
+        <p>
+          Vorsorgeuntersuchungen zur Früherkennung gehören zu den wichtigsten Aufgaben einer urologischen Praxis. Wir legen besonderen Wert auf <strong>Sorgfalt bei der Befunderhebung</strong> — und auf ein ausführliches Gespräch, in dem wir jeden Befund verständlich mit Ihnen besprechen.
+        </p>
+        <p>
+          Die gesetzliche Krebsvorsorge steht <strong>allen Männern ab 45 Jahren</strong> zu. Bei familiärer Vorbelastung — etwa Prostatakrebs bei Vater oder Großvater — empfehlen wir eine erste Untersuchung bereits <strong>ab 40 Jahren</strong>.
+        </p>
+        <p>
+          So lässt sich vieles <strong>wohnortnah abklären</strong> — für Patienten aus Wolfratshausen, Geretsried, Bad Tölz, Penzberg und dem Münchner Süden, ohne Fahrt in die Stadt.
+        </p>
+      </div>
+      <KeyFacts
+        title="Gesetzliche Krebsvorsorge"
+        items={[
+          'Ausführliches Erstgespräch zur Krankengeschichte',
+          'Urinuntersuchung',
+          'Körperliche Untersuchung',
+          'Abtasten der Prostata (digitale rektale Untersuchung)',
+          'Für Männer ab 45 — Leistung der gesetzlichen Kassen',
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- ═══ 3. ERWEITERTE VORSORGE — 3 IGeL-Pakete ═══ -->
+  <section class="pakete-section">
+    <div class="pakete-inner">
+      <div class="pakete-head">
+        <h2>Erweiterte Vorsorge</h2>
+        <p>Über die gesetzliche Krebsvorsorge hinaus bieten wir erweiterte Untersuchungen als individuelle Gesundheitsleistungen (IGeL) zu transparenten Kosten an. Wählen Sie das Paket, das zu Ihnen passt.</p>
+      </div>
+      <div class="pakete-grid">
+        {pakete.map((p) => (
+          <article class:list={['paket', { 'paket--featured': p.featured }]}>
+            {p.featured && <span class="paket-badge">Empfohlen</span>}
+            <h3>{p.title}</h3>
+            <p class="paket-desc">{p.desc}</p>
+            <ul>
+              {p.items.map((it) => (
+                <li><i class="fas fa-check"></i>{it}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 4. ABSCHLUSS-HINWEIS (Frauen-Brücke + Querverweise) ═══ -->
+  <section class="closing-note">
+    <div class="closing-note-inner">
+      <p><strong>Auch Frauen profitieren von einer urologischen Vorsorge</strong> — etwa bei wiederkehrenden Harnwegsinfekten, Blasenbeschwerden oder Inkontinenz. Als Urologin ist Frau Dr. Kurbin auch hierfür Ansprechpartnerin. Vieles klären wir direkt in der Praxis ab — mehr dazu unter <a href="/diagnostik/">Diagnostik</a>; zur schonenden Beckenbodentherapie siehe <a href="/emsella/">EMSELLA®</a>.</p>
+    </div>
+  </section>
+
+  <!-- ═══ 5. FAQ ═══ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <div class="faq-eyebrow">
+          <span class="faq-eyebrow-line"></span>
+          <span>Häufige Fragen</span>
+        </div>
+        <h2>Fragen zur urologischen Vorsorge</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <div class="faq-item-body"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </section>
+
+  <!-- ═══ 6. CTA-CLOSER ═══ -->
+  <section class="cta-closer">
+    <div class="cta-closer-inner">
+      <div class="cta-closer-text">
+        <p class="lead">Vorsorgetermin</p>
+        <h2>Vorsorge frühzeitig wahrnehmen</h2>
+        <p class="body">Wir beraten Sie persönlich zu den verschiedenen Vorsorgeleistungen — für Kassen- und Privatpatienten sowie Selbstzahler.</p>
+      </div>
+      <div class="cta-buttons">
+        <a href="/termine-online/" class="btn btn-primary"><i class="fas fa-calendar-check"></i>Termin</a>
+        <a href="tel:+498171999499" class="btn btn-outline"><i class="fas fa-phone"></i><span class="phone-num">+49 (0) 8171 999 499</span><span class="phone-action">Anrufen</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

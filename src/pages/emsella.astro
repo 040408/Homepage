@@ -1,0 +1,425 @@
+---
+// Beckenboden (EMSELLA®) — Redesign nach Handover-2026-06-01 (Quelle der
+// Wahrheit: 02-emsella-seite/reference/EMSELLA.html). Erzähllogik
+// Relevanz → Verstehen → Beleg → Ablauf. Fachinfo/Studien bewusst auf
+// /fuer-experten/ (dezenter Link), nicht auf der Patientenseite.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import KeyFacts from '../components/KeyFacts.astro';
+import TileGrid from '../components/TileGrid.astro';
+import '../styles/subpage.css';
+import { Image } from 'astro:assets';
+
+import emsellaGeraet from '../images/landing/emsella/emsella-geraet.jpg';
+import emsellaFrau from '../images/landing/emsella/emsella-frau-stuhl-tight.png';
+import emsellaMann from '../images/landing/emsella/emsella-mann-stuhl-tight.png';
+import anatomieVorher from '../images/landing/emsella/emsella-anatomie-vorher.webp';
+import anatomieWaehrend from '../images/landing/emsella/emsella-anatomie-waehrend.webp';
+import anatomieNachher from '../images/landing/emsella/emsella-anatomie-nachher.webp';
+import ultraschallVor from '../images/landing/emsella/emsella-vorher.png';
+import ultraschallNach from '../images/landing/emsella/emsella-nachher.png';
+
+const siteUrl = (Astro.site?.href ?? 'https://www.urologie-wor.de/').replace(/\/$/, '');
+
+// Strukturierte Daten: MedicalBusiness + MedicalProcedure (Domain aus Astro.site).
+const procedureSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': siteUrl + '/#praxis',
+  name: 'Urologische Praxis Dr. med. Sandra Kurbin',
+  alternateName: 'Urologie Wolfratshausen – Dr. Kurbin',
+  description:
+    'EMSELLA®-Beckenbodentherapie in Wolfratshausen bei Inkontinenz und Beckenbodenschwäche — für Kassen- und Privatpatienten. Urologische Praxis Dr. med. Sandra Kurbin.',
+  url: siteUrl + '/emsella/',
+  telephone: '+49-8171-999499',
+  email: 'anmeldung@urologie-wor.de',
+  medicalSpecialty: 'Urology',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Moosbauerweg 5',
+    addressLocality: 'Wolfratshausen',
+    postalCode: '82515',
+    addressRegion: 'BY',
+    addressCountry: 'DE',
+  },
+  areaServed: ['Wolfratshausen', 'Geretsried', 'Bad Tölz', 'Starnberg', 'Penzberg', 'Holzkirchen', 'München Süd'],
+  availableService: {
+    '@type': 'MedicalProcedure',
+    name: 'EMSELLA® Beckenbodentherapie',
+    procedureType: 'https://schema.org/NoninvasiveProcedure',
+    howPerformed:
+      'Behandlung im Sitzen auf dem EMSELLA®-Stuhl, vollständig bekleidet, ca. 28 Minuten pro Sitzung mittels HIFEM-Technologie.',
+  },
+};
+
+// FAQ — eine Quelle für Render (HTML) UND FAQPage-Schema (Plaintext).
+const faqs = [
+  { q: 'Für wen ist EMSELLA® geeignet?',
+    a: 'EMSELLA® eignet sich für Frauen und Männer mit Inkontinenz oder Beckenbodenschwäche — etwa bei Belastungs- oder Dranginkontinenz, zur Rückbildung nach der Geburt oder nach einer Prostata-Operation. Im Erstgespräch prüfen wir gemeinsam, ob die Therapie in Ihrem Fall sinnvoll ist.' },
+  { q: 'Übernimmt die Krankenkasse die Kosten?',
+    a: 'EMSELLA® ist eine privatärztliche Leistung (IGeL) und wird nach GOÄ abgerechnet. Die gesetzlichen Krankenkassen übernehmen die Kosten nicht. Einige private Krankenversicherungen erstatten sie ganz oder teilweise — bitte klären Sie das vorab mit Ihrer Versicherung. Gern erstellen wir Ihnen einen Heil- und Kostenplan.' },
+  { q: 'Ist die Behandlung schmerzhaft?',
+    a: 'Nein. Sie spüren ein intensives Kribbeln und das Zusammenziehen der Beckenbodenmuskulatur. Die Intensität passen wir individuell an Ihr Empfinden an.' },
+  { q: 'Muss ich mich ausziehen?',
+    a: 'Nein. Sie bleiben während der gesamten Behandlung vollständig bekleidet — die elektromagnetischen Felder durchdringen die Kleidung.' },
+  { q: 'Wer darf nicht mit EMSELLA® behandelt werden?',
+    a: 'Da mit elektromagnetischen Feldern gearbeitet wird, ist die Behandlung nicht geeignet bei Herzschrittmachern, implantierten Defibrillatoren, Metallimplantaten im Behandlungsbereich (etwa einer künstlichen Hüfte) oder während der Schwangerschaft. Kontraindikationen klären wir vorab genau ab.' },
+  { q: 'Sind Spirale, Zahn- oder Brustimplantate ein Hindernis?',
+    a: 'In der Regel nicht. Eine Hormonspirale (etwa Mirena) enthält kein Metall und ist meist unproblematisch; Zahn- und Brustimplantate liegen zu weit vom Behandlungsbereich entfernt. Eine Kupfer- oder Metallspirale besprechen wir vorab. Im Zweifel klären wir alles im Erstgespräch.' },
+  { q: 'Muss ich etwas vorbereiten?',
+    a: 'Kaum. Sie bleiben vollständig bekleidet, eine Umkleide ist nicht nötig. Hilfreich ist nur, die Blase vor der Sitzung zu entleeren. Gel, Elektroden oder Sonden kommen nicht zum Einsatz.' },
+  { q: 'Kann EMSELLA® die erektile Funktion unterstützen?',
+    a: 'Ein gut trainierter Beckenboden spielt für die erektile Funktion eine Rolle, daher kann EMSELLA® hier begleitend unterstützen. Es handelt sich um eine ergänzende Anwendung, nicht um eine ursächliche Behandlung der erektilen Dysfunktion — deren Ursachen klären wir im Rahmen einer urologischen Untersuchung individuell ab.' },
+  { q: 'Wie lange halten die Ergebnisse?',
+    a: 'Studien zeigen bei den meisten Patienten auch sechs Monate nach Therapieende einen gleichbleibend positiven Effekt. Wie bei jedem Muskeltraining ist es sinnvoll, den Muskel aktiv zu halten — eine Auffrischung nach 6 bis 12 Monaten kann den Effekt langfristig sichern.' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const vorteile = [
+  { term: 'Ohne Eingriff', description: 'Keine OP, keine Medikamente, keine Nadeln oder Sonden.' },
+  { term: 'Bekleidet', description: 'Sie bleiben während der gesamten Sitzung vollständig angezogen.' },
+  { term: 'Keine Ausfallzeit', description: 'Nach 28 Minuten gehen Sie direkt wieder Ihrem Alltag nach.' },
+  { term: 'Schmerzfrei', description: 'Spürbar wie ein intensives Training — die Intensität stellen wir individuell ein.' },
+];
+---
+
+<BaseLayout
+  title="EMSELLA® Beckenbodentherapie in Wolfratshausen | Urologie Dr. Kurbin"
+  description="EMSELLA®-Beckenbodentherapie in Wolfratshausen — bei Inkontinenz und Beckenbodenschwäche für Frauen und Männer. Bekleidet, schmerzfrei, ohne Eingriff. Beratung: 08171 999 499."
+  breadcrumbLabel="Beckenboden (EMSELLA®)"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(procedureSchema)} />
+
+  <!-- ═══ 1. HERO (split, Gerät-Bild) ═══ -->
+  <SubpageHero
+    parentLabel="Leistungen"
+    parentHref="/leistungsangebot/"
+    current="Beckenboden (EMSELLA®)"
+    layout="split"
+    image={emsellaGeraet}
+    imageAlt="EMSELLA®-Behandlungsstuhl in der Urologie-Praxis Dr. Kurbin in Wolfratshausen"
+    caption="Der EMSELLA®-Stuhl in unserer Praxis am Moosbauerweg 5"
+    frameRatio="3/2"
+  >
+    <h1>Beckenbodentherapie mit EMSELLA®</h1>
+    <p class="subpage-hero-sub">
+      Gezielter Aufbau der Beckenbodenmuskulatur bei Inkontinenz und Beckenbodenschwäche — für Frauen und Männer. Ohne Eingriff, ohne Medikamente, vollständig bekleidet.
+    </p>
+    <p class="subpage-hero-meta">28 Minuten pro Sitzung · Schmerzfrei · Keine Ausfallzeit</p>
+  </SubpageHero>
+
+  <!-- ═══ 2. WAS EMSELLA® IST (Lead + KeyFacts) ═══ -->
+  <section class="lead-section">
+    <div class="lead-inner">
+      <div class="lead-text">
+        <h2>Was EMSELLA® ist<br /><span style="color:var(--g600);font-weight:500;">Und für wen</span></h2>
+        <p>
+          EMSELLA® ist eine nicht-invasive Behandlung zur Stärkung der Beckenbodenmuskulatur. Sie kommt zum Einsatz bei <strong>Inkontinenz, Blasenschwäche und zur Rückbildung nach einer Schwangerschaft</strong> — und ergänzt unser urologisches Spektrum dort, wo gezieltes Muskeltraining im Vordergrund steht.
+        </p>
+        <p>
+          Sie sitzen während der Behandlung <strong>vollständig bekleidet</strong> auf dem EMSELLA®-Stuhl und können in dieser Zeit lesen oder ruhen. Herkömmliches Beckenbodentraining nach Kegel erfordert Disziplin und wird häufig falsch ausgeführt — EMSELLA® löst die Muskelkontraktionen kontrolliert und vollständig aus.
+        </p>
+        <p>
+          Wir setzen die Therapie ein, wenn wir gemeinsam mit Ihnen zu der Einschätzung kommen, dass sie zu Ihrer Situation passt — und besprechen vorher offen, welche Ergebnisse realistisch sind.
+        </p>
+      </div>
+      <KeyFacts
+        title="Auf einen Blick"
+        items={[
+          'Ohne Eingriff, ohne Medikamente, ohne Nadeln',
+          '28 Minuten pro Sitzung, vollständig bekleidet',
+          'Schmerzfrei — keine Ausfallzeit danach',
+          'Empfohlen: 6 Sitzungen über 3 Wochen',
+          'Privatleistung (IGeL) — Abrechnung nach GOÄ',
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- ═══ 3. FRAUEN / MÄNNER ═══ -->
+  <section class="alt-section">
+    <div class="alt-inner">
+      <div class="alt-block figure">
+        <div>
+          <h3>EMSELLA® für Frauen</h3>
+          <p>
+            Eine Beckenbodenschwäche kann Frauen in jeder Lebensphase betreffen — nach Schwangerschaft und Geburt, in den Wechseljahren oder durch die natürliche Alterung des Gewebes. EMSELLA® setzt genau hier an.
+          </p>
+          <ul class="alt-list">
+            <li><i class="fas fa-check"></i>Belastungsinkontinenz beim Husten, Niesen, Lachen oder Sport</li>
+            <li><i class="fas fa-check"></i>Dranginkontinenz mit häufigem, plötzlichem Harndrang</li>
+            <li><i class="fas fa-check"></i>Rückbildung — einsetzbar ab etwa drei Monate nach der Geburt</li>
+          </ul>
+        </div>
+        <Image src={emsellaFrau} alt="Patientin sitzt bekleidet auf dem EMSELLA®-Stuhl in der Praxis Wolfratshausen" widths={[366, 540, 733]} sizes="(max-width: 900px) 80vw, 420px" loading="lazy" />
+      </div>
+
+      <div class="alt-block reverse figure">
+        <div>
+          <h3>EMSELLA® für Männer</h3>
+          <p>
+            Beckenbodenbeschwerden sind kein reines Frauenthema. Auch Männer profitieren — besonders nach urologischen Eingriffen oder bei funktionellen Beschwerden. Ein kräftiger Beckenboden trägt dabei nicht nur zur Blasenkontrolle bei, sondern spielt auch für die erektile Funktion eine Rolle. Die Behandlung ist diskret und ohne Ausfallzeit.
+          </p>
+          <ul class="alt-list">
+            <li><i class="fas fa-check"></i>Inkontinenz nach einer Prostata-Operation</li>
+            <li><i class="fas fa-check"></i>Nachtröpfeln nach dem Wasserlassen</li>
+            <li><i class="fas fa-check"></i>Gestärkter Beckenboden zur Unterstützung der Blasenkontrolle</li>
+            <li><i class="fas fa-check"></i>Begleitende Unterstützung der erektilen Funktion</li>
+          </ul>
+        </div>
+        <Image src={emsellaMann} alt="Patient sitzt bekleidet auf dem EMSELLA®-Stuhl in der Praxis Wolfratshausen" widths={[233, 374]} sizes="(max-width: 900px) 80vw, 420px" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 4. SELBSTTEST ═══ -->
+  <section class="selfcheck-section">
+    <div class="selfcheck-inner">
+      <h2>Könnte EMSELLA® für Sie infrage kommen?</h2>
+      <p class="selfcheck-intro">Diese Fragen sind ein erster Anhaltspunkt — keine Diagnose. Sie helfen Ihnen einzuschätzen, ob ein Gespräch über die Beckenbodentherapie sinnvoll sein könnte.</p>
+      <ul class="selfcheck-list">
+        <li>Verlieren Sie Urin beim Husten, Niesen, Lachen oder beim Sport?</li>
+        <li>Verspüren Sie häufigen oder plötzlichen, schwer kontrollierbaren Harndrang?</li>
+        <li>Meiden Sie Aktivitäten aus Sorge vor unkontrolliertem Harnverlust?</li>
+        <li>Hat sich Ihr Beckenboden nach Geburt oder einer Prostata-Operation verändert?</li>
+        <li>Möchten Sie Ihren Beckenboden gezielt kräftigen — etwa zur Unterstützung von Blasen- und erektiler Funktion?</li>
+      </ul>
+      <p class="selfcheck-note">Wenn Sie eine dieser Fragen mit <strong>Ja</strong> beantworten, kann ein Beratungsgespräch Klarheit bringen. Im persönlichen Termin klären wir, ob die Therapie zu Ihrer Situation passt.</p>
+    </div>
+  </section>
+
+  <!-- ═══ 5. SO VERÄNDERT SICH IHR BECKENBODEN (Anatomie) ═══ -->
+  <section class="anatomy-section">
+    <div class="anatomy-inner">
+      <div class="anatomy-head">
+        <div class="howto-kicker">
+          <span class="line"></span>
+          <span class="txt">Was im Körper passiert</span>
+          <span class="line"></span>
+        </div>
+        <h2>So verändert sich Ihr Beckenboden</h2>
+      </div>
+      <div class="anatomy-grid">
+        <div class="anatomy-step">
+          <div class="img-wrap">
+            <Image src={anatomieVorher} alt="Anatomische Darstellung eines geschwächten Beckenbodens mit abgesenkten Organen — Urologie Wolfratshausen" widths={[280, 567]} sizes="(max-width: 760px) 80vw, 340px" loading="lazy" />
+          </div>
+          <span class="badge">Vorher</span>
+          <h3>Geschwächte Muskulatur</h3>
+          <p>Der Beckenboden stützt die Organe nicht mehr ausreichend. Die Folge sind nachlassende Blasenkontrolle und Beschwerden im Alltag.</p>
+        </div>
+        <div class="anatomy-step">
+          <div class="img-wrap">
+            <Image src={anatomieWaehrend} alt="Anatomische Darstellung der HIFEM-Stimulation des Beckenbodens während der EMSELLA®-Behandlung in Wolfratshausen" widths={[280]} sizes="(max-width: 760px) 80vw, 280px" loading="lazy" />
+          </div>
+          <span class="badge">Während der Behandlung</span>
+          <h3>Gezielte Stimulation</h3>
+          <p>EMSELLA® regt mit HIFEM-Energie die gesamte Beckenbodenmuskulatur an — bis in tiefe Muskelfasern, die sich willkürlich kaum ansteuern lassen.</p>
+        </div>
+        <div class="anatomy-step">
+          <div class="img-wrap">
+            <Image src={anatomieNachher} alt="Anatomische Darstellung eines gekräftigten Beckenbodens nach der EMSELLA®-Behandlung in Wolfratshausen" widths={[280, 567]} sizes="(max-width: 760px) 80vw, 340px" loading="lazy" />
+          </div>
+          <span class="badge">Nachher</span>
+          <h3>Wieder gestützt</h3>
+          <p>Die Muskulatur ist gekräftigt, die neuromuskuläre Kontrolle über Blase und Beckenboden wird wiederhergestellt — die Organe sind wieder zuverlässig gestützt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 6. WIE ES WIRKT — HIFEM-Technologie + Beleg ═══ -->
+  <section class="howto-section">
+    <div class="howto-inner">
+      <div class="howto-head">
+        <div class="howto-kicker">
+          <span class="line"></span>
+          <span class="txt">Wie es wirkt</span>
+          <span class="line"></span>
+        </div>
+        <h2>Die HIFEM-Technologie</h2>
+      </div>
+
+      <div class="howto-grid">
+        <div class="howto-text">
+          <p>
+            EMSELLA® arbeitet mit <strong>hochintensiver fokussierter elektromagnetischer Energie (HIFEM)</strong>. Sie durchdringt das Gewebe und stimuliert die gesamte Beckenbodenmuskulatur — auch Muskelfasern, die sich durch willkürliches Anspannen kaum erreichen lassen.
+          </p>
+          <p>
+            Dabei werden Durchblutung und neuromuskuläre Kontrolle gefördert. Ein Behandlungszyklus löst tausende Kontraktionen aus, die manuell in dieser Intensität nicht möglich wären. EMSELLA® ist <strong>CE-zertifiziert und FDA-zugelassen</strong>.
+          </p>
+        </div>
+        <div class="stat-rows">
+          <div class="stat-row">
+            <div class="stat-num"><b>28</b><span>Min.</span></div>
+            <div class="stat-body">
+              <p class="t">pro Sitzung</p>
+              <p class="d">Vollständig bekleidet auf dem Behandlungsstuhl — keine Vorbereitung, keine Ausfallzeit.</p>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-num"><b>11.000</b></div>
+            <div class="stat-body">
+              <p class="t">Kontraktionen</p>
+              <p class="d">Entspricht etwa 11.000 Kegel-Übungen pro Sitzung — in einer einzigen Behandlung.</p>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-num"><b>0</b></div>
+            <div class="stat-body">
+              <p class="t">Schnitt · Nadel · Betäubung</p>
+              <p class="d">Keine Spritzen, kein Eingriff. Die Behandlung findet entspannt im Sitzen statt.</p>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-num"><b>6</b></div>
+            <div class="stat-body">
+              <p class="t">Sitzungen empfohlen</p>
+              <p class="d">Über drei Wochen, je zweimal pro Woche. Erste Veränderungen oft schon früher spürbar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ultra-card">
+        <h3>Messbar im Ultraschall — vorher und nachher</h3>
+        <div class="ultra-grid">
+          <figure>
+            <Image src={ultraschallVor} alt="Ultraschall des Beckenbodens vor der EMSELLA®-Behandlung in Wolfratshausen" widths={[200, 400]} sizes="200px" loading="lazy" />
+            <figcaption>Vor der Behandlung</figcaption>
+          </figure>
+          <figure class="after">
+            <Image src={ultraschallNach} alt="Ultraschall des gestärkten Beckenbodens nach der EMSELLA®-Behandlung in Wolfratshausen" widths={[200, 400]} sizes="200px" loading="lazy" />
+            <figcaption>Nach der Behandlung</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 7. VORTEILE (Tile-Grid mit Akzentlinien, ohne Icons) ═══ -->
+  <section class="tiles-section">
+    <div class="tiles-inner">
+      <div class="accent-tiles-head">
+        <h2>Vorteile auf einen Blick</h2>
+        <p class="accent-tiles-intro">Was die Behandlung im Alltag von herkömmlichem Beckenbodentraining unterscheidet.</p>
+      </div>
+      <TileGrid items={vorteile} columns={4} />
+      <div class="hint" style="margin-top:32px;">
+        <p>
+          <strong>Kosten:</strong> EMSELLA® ist eine privatärztliche Leistung (IGeL) und wird nach GOÄ abgerechnet. Die gesetzlichen Krankenkassen übernehmen die Kosten nicht; einige private Krankenversicherungen erstatten sie ganz oder teilweise — bitte klären Sie das vorab mit Ihrer Versicherung. Gern erstellen wir Ihnen einen Heil- und Kostenplan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 8. ABLAUF — Schritte + Phasen + Vorbereitung ═══ -->
+  <section class="steps-section">
+    <div class="steps-inner">
+      <div class="steps-head">
+        <div class="howto-kicker">
+          <span class="line"></span>
+          <span class="txt">Ablauf</span>
+        </div>
+        <h2>Ihre EMSELLA®-Therapie bei uns</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">01</span>
+          <h3>Beratungsgespräch</h3>
+          <p>Im persönlichen Gespräch und einer kurzen Untersuchung klären wir, ob EMSELLA® für Ihre Beschwerden geeignet ist.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">02</span>
+          <h3>Behandlungsplan</h3>
+          <p>Eine Kur umfasst in der Regel sechs Sitzungen über drei Wochen, jeweils zweimal pro Woche.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">03</span>
+          <h3>Die Sitzung</h3>
+          <p>Sie nehmen in normaler Alltagskleidung auf dem Stuhl Platz. Die Intensität stellen wir spürbar, aber schmerzfrei ein.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">04</span>
+          <h3>Danach</h3>
+          <p>Nach 28 Minuten ist die Sitzung beendet. Ohne Ausfallzeit gehen Sie direkt wieder Ihrem Tag nach.</p>
+        </div>
+      </div>
+
+      <div class="phases">
+        <div>
+          <h3>Was in der Sitzung passiert</h3>
+          <div class="phase-row">
+            <span class="phase-time">10 Min.</span>
+            <p>Aufwärmphase mit niedriger Frequenz — die Muskulatur gewöhnt sich an die Stimulation.</p>
+          </div>
+          <div class="phase-row">
+            <span class="phase-time">15 Min.</span>
+            <p>Trainingsphase mit höherer Intensität — kräftige, kontrollierte Kontraktionen des gesamten Beckenbodens.</p>
+          </div>
+          <div class="phase-row">
+            <span class="phase-time">3 Min.</span>
+            <p>Cool-down mit niedriger Frequenz. Während der gesamten Behandlung können Sie entspannt sitzen und lesen.</p>
+          </div>
+        </div>
+        <aside class="prep">
+          <h3>So bereiten Sie sich vor</h3>
+          <ul>
+            <li><i class="fas fa-check"></i>Vollständig bekleidet — keine Umkleide nötig</li>
+            <li><i class="fas fa-check"></i>Blase vor der Sitzung entleeren</li>
+            <li><i class="fas fa-check"></i>Kein Gel, keine Elektroden, keine Sonden</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 9. FAQ ═══ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <div class="faq-eyebrow">
+          <span class="faq-eyebrow-line"></span>
+          <span>Häufige Fragen</span>
+        </div>
+        <h2>Fragen zur EMSELLA®-Therapie</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <div class="faq-item-body"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+      <p class="expert-link">
+        Sie sind Ärztin oder Arzt und überweisen Patienten? Wissenschaftliche Evidenz, Indikationen und Behandlungsprotokolle finden Sie in unserer <a href="/fuer-experten/">Fachinformation für Überweiser</a>.
+      </p>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </section>
+
+  <!-- ═══ 10. CTA-CLOSER ═══ -->
+  <section class="cta-closer">
+    <div class="cta-closer-inner">
+      <div class="cta-closer-text">
+        <p class="lead">Beratungstermin</p>
+        <h2>Ist EMSELLA® das Richtige für Sie?</h2>
+        <p class="body">Im Erstgespräch klären wir gemeinsam, ob die Therapie zu Ihrer Situation passt, und stellen Ihren Behandlungsplan zusammen.</p>
+      </div>
+      <div class="cta-buttons">
+        <a href="/termine-online/" class="btn btn-primary"><i class="fas fa-calendar-check"></i>Termin</a>
+        <a href="tel:+498171999499" class="btn btn-outline"><i class="fas fa-phone"></i><span class="phone-num">+49 (0) 8171 999 499</span><span class="phone-action">Anrufen</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

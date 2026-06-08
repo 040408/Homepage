@@ -1,0 +1,1 @@
+import"./TopBar.astro_astro_type_script_index_0_lang.B-5YnJlj.js";import"./PraxisChat.astro_astro_type_script_index_0_lang.CS0p2Rl1.js";(function(){const e=document.querySelector(".tb-root"),t=document.getElementById("mobile-cta-bar");!e||!t||new ResizeObserver(function(o){t.style.top=o[0].contentRect.height+"px"}).observe(e)})();

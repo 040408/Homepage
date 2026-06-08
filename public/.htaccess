@@ -1,0 +1,125 @@
+# ==============================================================================
+# COMPRESSION (GZIP)
+# ==============================================================================
+<IfModule mod_deflate.c>
+  # Compress HTML, CSS, JavaScript, Text, XML, fonts
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/x-javascript
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE application/xhtml+xml
+  AddOutputFilterByType DEFLATE application/rss+xml
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE font/woff2
+  AddOutputFilterByType DEFLATE font/woff
+  AddOutputFilterByType DEFLATE font/ttf
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ==============================================================================
+# BROWSER CACHING
+# ==============================================================================
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+
+  # HTML - Cache but revalidate (allow updates)
+  ExpiresByType text/html "access plus 0 seconds"
+
+  # Images - Long cache (content-hashed by Astro)
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+
+  # Video
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType video/mpeg "access plus 1 year"
+  ExpiresByType video/webm "access plus 1 year"
+
+  # CSS, JavaScript - Long cache (content-hashed by Astro)
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType application/x-javascript "access plus 1 year"
+
+  # Fonts - Long cache
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType font/ttf "access plus 1 year"
+  ExpiresByType font/otf "access plus 1 year"
+  ExpiresByType application/font-woff "access plus 1 year"
+  ExpiresByType application/font-woff2 "access plus 1 year"
+
+  # Data/JSON
+  ExpiresByType application/json "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 0 seconds"
+  ExpiresByType text/xml "access plus 0 seconds"
+</IfModule>
+
+# ==============================================================================
+# CACHE-CONTROL HEADERS
+# ==============================================================================
+<IfModule mod_headers.c>
+  # HTML - Always revalidate
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  # Static assets (hashed filenames) - Immutable, cache forever
+  <FilesMatch "\.(ico|pdf|flv|jpg|jpeg|png|gif|webp|avif|woff2|woff|ttf|otf|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # CSS & JS (hashed by Astro) - Immutable, cache forever
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Enable ETags for validation
+  Header unset ETag
+  FileETag MTime Size
+</IfModule>
+
+# ==============================================================================
+# SECURITY HEADERS
+# ==============================================================================
+<IfModule mod_headers.c>
+  # Prevent MIME sniffing
+  Header set X-Content-Type-Options "nosniff"
+
+  # Enable XSS protection
+  Header set X-XSS-Protection "1; mode=block"
+
+  # Prevent clickjacking
+  Header set X-Frame-Options "SAMEORIGIN"
+
+  # Referrer policy
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # HSTS – HTTPS für 1 Jahr erzwingen (inkl. Subdomains)
+  # Hinweis: "preload" erst nach Testphase ergänzen (schwer rückgängig zu machen)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+  # Content Security Policy
+  # 'unsafe-inline' für Scripts: Astro inline JS (Mobile-Menü u.a.)
+  # 'unsafe-inline' für Styles: Tailwind (inlineStylesheets: always)
+  # frame-src: CGM LIFE eServices (Terminbuchung). home.cgm-life.de leitet auf
+  # clickdoc.de weiter; der Buchungs-Flow navigiert das iframe zudem über CGM-LIFE-
+  # Subdomains (Login) – deshalb beide Familien (Apex + Wildcard) freigeben.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://assistant.clickdoc.de https://cdn.matomo.cloud; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://cgm-life.de https://*.cgm-life.de https://cgmlife.com https://*.cgmlife.com https://clickdoc.de https://*.clickdoc.de https://www.google.com; connect-src 'self' https://urologiewor.matomo.cloud; object-src 'none'; base-uri 'self'; form-action 'self'"
+
+  # Browserfunktionen einschränken
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+  # PDFs aus dem Google-Index ausschließen
+  <FilesMatch "\.pdf$">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </FilesMatch>
+</IfModule>

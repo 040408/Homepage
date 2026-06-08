@@ -1,0 +1,176 @@
+---
+// Psychosomatik — Redesign nach handover_2026-06-01_Leistungs-Subpages
+// (Quelle: quellen/Psychosomatik.html). Split-Hero (Kurbin-Porträt 4/5),
+// Cormorant-Pull-Quote (sparsam), 4 Beschwerdebilder (.bw-grid),
+// Warum/Angebot (accent-tiles col2). Ich-Stimme von Dr. Kurbin (gewollt).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import KeyFacts from '../components/KeyFacts.astro';
+import '../styles/subpage.css';
+import { Image } from 'astro:assets';
+import drKurbin from '../images/landing/leistungen/dr-kurbin-sharpbox.jpg';
+
+const siteUrl = (Astro.site?.href ?? 'https://www.urologie-wor.de/').replace(/\/$/, '');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': siteUrl + '/#praxis',
+  name: 'Urologische Praxis Dr. med. Sandra Kurbin',
+  alternateName: 'Urologie Wolfratshausen – Dr. Kurbin',
+  description:
+    'Psychosomatische Grundversorgung in der Urologie — Praxis Dr. Kurbin in Wolfratshausen. Ganzheitlicher Blick bei funktionellen Blasenbeschwerden, chronischen Schmerzen und sexuellen Funktionsstörungen. Kassenleistung.',
+  url: siteUrl + '/psychosomatik/',
+  telephone: '+49-8171-999499',
+  email: 'anmeldung@urologie-wor.de',
+  medicalSpecialty: 'Urology',
+  address: { '@type': 'PostalAddress', streetAddress: 'Moosbauerweg 5', addressLocality: 'Wolfratshausen', postalCode: '82515', addressRegion: 'BY', addressCountry: 'DE' },
+  areaServed: ['Wolfratshausen', 'Geretsried', 'Bad Tölz', 'Starnberg', 'Penzberg', 'Holzkirchen', 'München Süd'],
+  availableService: {
+    '@type': 'MedicalProcedure',
+    name: 'Psychosomatische Grundversorgung in der Urologie',
+    procedureType: 'https://schema.org/TherapeuticProcedure',
+    howPerformed: 'Ausführliches ärztliches Gespräch und ganzheitliche Diagnostik bei funktionellen und psychosomatisch mitbedingten urologischen Beschwerden, nach Ausschluss organischer Ursachen.',
+  },
+};
+
+const warum = [
+  { term: 'Stress und die Blase', description: 'Bei chronischem Stress spannt sich der Beckenboden unwillkürlich an, die Blase wird überaktiv — obwohl organisch alles in Ordnung ist.' },
+  { term: 'Angst verstärkt Symptome', description: 'Die Sorge vor Schmerzen beim Wasserlassen oder dem nächtlichen Toilettengang kann die Beschwerden verstärken — ein Teufelskreis entsteht.' },
+  { term: 'Scham und Tabus', description: 'Sexuelle Beschwerden, Inkontinenz und Beckenschmerzen sind oft schambesetzt. Viele leiden jahrelang, ohne darüber zu sprechen — ein Gespräch kann befreien.' },
+  { term: 'Unverarbeitete Konflikte', description: 'Partnerschaftskonflikte, Verluste oder traumatische Erlebnisse können sich körperlich zeigen — etwa als chronische Unterbauchschmerzen oder Erektionsstörungen.' },
+];
+
+const beschwerden = [
+  { h: 'Funktionelle Blasenbeschwerden', items: ['Reizblase ohne Entzündung', 'Häufiger Harndrang ohne körperliche Ursache', 'Nächtliches Wasserlassen (Nykturie)', 'Schwierigkeiten beim Wasserlassen ohne Befund'] },
+  { h: 'Chronische Schmerzen', items: ['Chronische Unterbauchschmerzen', 'Chronisches Beckenschmerzsyndrom', 'Prostatodynie (Prostataschmerz ohne Entzündung)', 'Schmerzen beim Geschlechtsverkehr'] },
+  { h: 'Sexuelle Funktionsstörungen', items: ['Erektionsstörungen psychischer Ursache', 'Vorzeitiger Samenerguss (Ejaculatio praecox)', 'Libidoverlust', 'Partnerschaftsprobleme mit körperlichen Auswirkungen'] },
+  { h: 'Rezidivierende Infekte', items: ['Wiederkehrende Harnwegsinfekte trotz Antibiotika', 'Chronische Blasenentzündungen mit psychischer Komponente', 'Immunschwäche durch Dauerstress'] },
+];
+---
+
+<BaseLayout
+  title="Psychosomatik in der Urologie | Dr. med. Sandra Kurbin Wolfratshausen"
+  description="Psychosomatische Grundversorgung in der Urologie-Praxis Dr. Kurbin in Wolfratshausen: ganzheitlicher Blick bei funktionellen Blasenbeschwerden, chronischen Beckenschmerzen und sexuellen Funktionsstörungen. Kassenleistung. Termine: 08171 999 499."
+  breadcrumbLabel="Psychosomatik"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <SubpageHero
+    parentLabel="Leistungen"
+    parentHref="/leistungsangebot/"
+    current="Psychosomatik"
+    layout="split"
+    image={drKurbin}
+    imageAlt="Dr. med. Sandra Kurbin, Urologin in Wolfratshausen, in ihrem Sprechzimmer — Zeit für das psychosomatische Gespräch"
+    caption="Dr. med. Sandra Kurbin in ihrem Sprechzimmer am Moosbauerweg 5"
+    frameRatio="4/5"
+    splitCols="1.5fr 1fr"
+  >
+    <h1>Psychosomatik in der Urologie</h1>
+    <p class="subpage-hero-sub">
+      Viele Beschwerden an Blase, Beckenboden und Sexualfunktion haben keine rein organische Ursache. Ich nehme mir Zeit, hinter die Symptome zu schauen — und betrachte Körper und Seele gemeinsam.
+    </p>
+    <p class="subpage-hero-meta">Kassenleistung · Ganzheitlich · Vertraulich</p>
+  </SubpageHero>
+
+  <!-- ═══ LEAD + KeyFacts ═══ -->
+  <section class="lead-section">
+    <div class="lead-inner">
+      <div class="lead-text">
+        <h2>Was ist Psychosomatik<br /><span style="color:var(--g600);font-weight:500;">Körper und Seele zusammen</span></h2>
+        <p>Psychosomatik beschreibt das Zusammenspiel von Körper (Soma) und Seele (Psyche). Viele körperliche Beschwerden haben <strong>keine rein organische Ursache</strong> — sie entstehen oder verstärken sich durch Stress, Ängste oder ungelöste Konflikte.</p>
+        <p>Als Urologin mit Erfahrung in psychosomatischer Grundversorgung betrachte ich Sie als ganze Person. Ich nehme mir Zeit für ein ausführliches Gespräch und schaue hinter die Symptome: Was belastet Sie gerade? Gibt es Zusammenhänge zwischen Ihren Beschwerden und Ihrer Lebenssituation?</p>
+      </div>
+      <KeyFacts title="Auf einen Blick" items={[
+        'Ganzheitlicher Blick auf Körper und Seele',
+        'Zeit für ein ausführliches, vertrauliches Gespräch',
+        'Erfahrung in psychosomatischer Grundversorgung',
+        'Diskret — ärztliche Schweigepflicht',
+      ]} />
+    </div>
+  </section>
+
+  <!-- ═══ PULL-QUOTE (Cormorant) ═══ -->
+  <section class="pullquote-section">
+    <p class="pullquote">„Nicht jede Blase, die brennt, hat eine Entzündung. Und nicht jeder Schmerz braucht ein Skalpell.“</p>
+  </section>
+
+  <!-- ═══ WARUM IN DER UROLOGIE (accent-tiles col2) ═══ -->
+  <section class="tiles-section">
+    <div class="tiles-inner">
+      <div class="accent-tiles-head">
+        <h2>Warum gerade in der Urologie?</h2>
+        <p class="accent-tiles-intro">Blase, Beckenboden und Sexualfunktion reagieren besonders sensibel auf Stress, Angst und Anspannung.</p>
+      </div>
+      <div class="tiles-grid tiles-grid--2">
+        {warum.map((w) => (
+          <article class="tile"><h3>{w.term}</h3><p>{w.description}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BESCHWERDEBILDER (4 bw-cards) ═══ -->
+  <section class="bw-section">
+    <div class="bw-inner">
+      <div class="bw-head">
+        <h2>Wann ist eine psychosomatische Betrachtung sinnvoll?</h2>
+        <p>Wenn körperliche Untersuchungen keinen ausreichenden Befund ergeben oder Beschwerden trotz Behandlung bleiben, lohnt sich der Blick auf die psychische Ebene.</p>
+      </div>
+      <div class="bw-grid">
+        {beschwerden.map((b) => (
+          <article class="bw-card">
+            <h3>{b.h}</h3>
+            <ul>{b.items.map((it) => (<li><i class="fas fa-check"></i>{it}</li>))}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ HINWEIS: ORGANISCHE ABKLÄRUNG ZUERST ═══ -->
+  <section class="closing-note">
+    <div class="closing-note-inner">
+      <p><strong>Psychosomatik ersetzt keine organische Abklärung.</strong> Zuerst führe ich eine gründliche körperliche Untersuchung durch, um organische Ursachen auszuschließen oder zu behandeln. Erst wenn die körperliche Ebene geklärt ist — oder wenn körperliche und seelische Faktoren zusammenwirken — beziehe ich die psychosomatische Perspektive mit ein.</p>
+    </div>
+  </section>
+
+  <!-- ═══ UNSER ANGEBOT (accent-tiles col2) ═══ -->
+  <section class="tiles-section">
+    <div class="tiles-inner">
+      <div class="accent-tiles-head">
+        <h2>Unser Angebot in der Praxis</h2>
+        <p class="accent-tiles-intro">Ich verbinde schulmedizinische Diagnostik mit einem ganzheitlichen Blick auf Ihre Beschwerden.</p>
+      </div>
+      <div class="tiles-grid tiles-grid--2">
+        <article class="tile"><h3>Ausführliches Gespräch (Anamnese)</h3><p>In einem vertraulichen Gespräch erfrage ich nicht nur Ihre körperlichen Beschwerden, sondern auch Ihre Lebenssituation — oft zeigen sich hier schon wichtige Zusammenhänge.</p></article>
+        <article class="tile"><h3>Ganzheitliche Diagnostik</h3><p>Zunächst schließe ich organische Ursachen aus oder behandle sie gezielt (Ultraschall, Urinuntersuchung, Blasenspiegelung); parallel betrachte ich psychische und soziale Faktoren.</p></article>
+        <article class="tile"><h3>Individuelle Therapieplanung</h3><p>Je nach Befund: medikamentöse Symptomlinderung, Entspannungs- und Stressmanagement-Verfahren, Akupunktur, Beckenbodentraining (auch mit <a href="/emsella/">EMSELLA®</a>) sowie Beratung zu Lebensstil und Entlastung.</p></article>
+        <article class="tile"><h3>Kooperation mit Psychotherapeuten</h3><p>Bei komplexeren Belastungen wie Angststörungen, Depressionen oder Traumata arbeite ich mit erfahrenen Psychotherapeuten zusammen und vermittle Sie bei Bedarf weiter.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ VERTRAULICHKEIT + KOSTEN + QUERVERWEISE ═══ -->
+  <section class="closing-note">
+    <div class="closing-note-inner">
+      <p><strong>Vertraulich und ohne Zeitdruck.</strong> Alle Gespräche unterliegen der ärztlichen Schweigepflicht — Sie können offen über Ihre Beschwerden und Sorgen sprechen, in einem geschützten Rahmen. <strong>Die psychosomatische Grundversorgung ist eine Kassenleistung</strong> und wird von den gesetzlichen Kassen und privaten Versicherungen übernommen. Weitere ganzheitliche Optionen: <a href="/akupunktur/">Akupunktur</a> und die <a href="/emsella/">EMSELLA®-Beckenbodentherapie</a>.</p>
+    </div>
+  </section>
+
+  <!-- ═══ CTA-CLOSER ═══ -->
+  <section class="cta-closer">
+    <div class="cta-closer-inner">
+      <div class="cta-closer-text">
+        <p class="lead">Vertrauliches Gespräch</p>
+        <h2>Sie möchten darüber sprechen?</h2>
+        <p class="body">Gemeinsam finden wir heraus, was Ihnen wirklich hilft — für Kassen- und Privatpatienten sowie Selbstzahler.</p>
+      </div>
+      <div class="cta-buttons">
+        <a href="/termine-online/" class="btn btn-primary"><i class="fas fa-calendar-check"></i>Termin</a>
+        <a href="tel:+498171999499" class="btn btn-outline"><i class="fas fa-phone"></i><span class="phone-num">+49 (0) 8171 999 499</span><span class="phone-action">Anrufen</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

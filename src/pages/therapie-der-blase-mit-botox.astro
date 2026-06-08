@@ -1,0 +1,138 @@
+---
+// Botox-Therapie der Harnblase — Redesign nach
+// handover_2026-06-01_Leistungs-Subpages (Quelle: quellen/Botox-Therapie.html).
+// Text-only-Hero, 4 Anwendungsgebiete, Kosten/EMSELLA-Brücke, 4 FAQ.
+// Adjektiv-bereinigt (keine Marketing-Adjektive).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import KeyFacts from '../components/KeyFacts.astro';
+import '../styles/subpage.css';
+
+const siteUrl = (Astro.site?.href ?? 'https://www.urologie-wor.de/').replace(/\/$/, '');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': siteUrl + '/#praxis',
+  name: 'Urologische Praxis Dr. med. Sandra Kurbin',
+  alternateName: 'Urologie Wolfratshausen – Dr. Kurbin',
+  description:
+    'Botox-Therapie der Harnblase bei überaktiver Blase, chronischen Blasenschmerzen und neurogener Blasenfunktionsstörung — Praxis Dr. Kurbin in Wolfratshausen. Für Kassen- und Privatpatienten.',
+  url: siteUrl + '/therapie-der-blase-mit-botox/',
+  telephone: '+49-8171-999499',
+  email: 'anmeldung@urologie-wor.de',
+  medicalSpecialty: 'Urology',
+  address: { '@type': 'PostalAddress', streetAddress: 'Moosbauerweg 5', addressLocality: 'Wolfratshausen', postalCode: '82515', addressRegion: 'BY', addressCountry: 'DE' },
+  areaServed: ['Wolfratshausen', 'Geretsried', 'Bad Tölz', 'Starnberg', 'Penzberg', 'Holzkirchen', 'München Süd'],
+  availableService: {
+    '@type': 'MedicalProcedure',
+    name: 'Botox-Therapie der Harnblase',
+    procedureType: 'https://schema.org/TherapeuticProcedure',
+    howPerformed: 'Minimalinvasive Injektion von Botulinumtoxin in die Blasenmuskulatur unter örtlicher Betäubung oder kurzer Narkose bei überaktiver Blase und neurogener Blasenfunktionsstörung.',
+  },
+};
+
+const gebiete = [
+  { term: 'Überaktive Blase', description: 'Weniger unkontrollierte Kontraktionen bei häufigem Harndrang und Inkontinenz, wenn Medikamente nicht ausreichend wirken.' },
+  { term: 'Chronische Blasenschmerzen', description: 'Entspannung der Blasenwand und Schmerzlinderung bei interstitieller Zystitis.' },
+  { term: 'Neurogene Blasenfunktionsstörung', description: 'Bessere Blasenkontrolle bei neurologischen Erkrankungen wie Multipler Sklerose oder nach Rückenmarksverletzungen.' },
+  { term: 'Prostata- und Beckenbodenbeschwerden', description: 'Lösen von Muskelverspannungen und Schmerzreduktion bei chronischem Beckenschmerz.' },
+];
+
+const faqs = [
+  { q: 'Wie lange hält die Wirkung einer Botox-Behandlung an?', a: 'Die Wirkung von Botox in der Blase hält in der Regel 6 bis 9 Monate an. Danach kann die Behandlung bei Bedarf wiederholt werden. Viele Patienten berichten bereits nach wenigen Tagen über eine deutliche Besserung ihrer Beschwerden.' },
+  { q: 'Ist die Botox-Injektion in die Blase schmerzhaft?', a: 'Der Eingriff wird unter örtlicher Betäubung oder auf Wunsch in kurzer Narkose durchgeführt. Die meisten Patienten empfinden kaum Beschwerden. Die Behandlung dauert nur wenige Minuten, und Sie können in der Regel am gleichen Tag wieder nach Hause.' },
+  { q: 'Für wen ist die Botox-Therapie der Blase geeignet?', a: 'Sie eignet sich besonders für Patienten mit überaktiver Blase, die auf herkömmliche Medikamente nicht ausreichend ansprechen. Auch bei neurogener Blasenfunktionsstörung, chronischen Blasenschmerzen und bestimmten Beckenbodenbeschwerden kann Botox helfen. Im persönlichen Gespräch klären wir, ob die Therapie für Sie infrage kommt.' },
+  { q: 'Übernimmt die Krankenkasse die Kosten?', a: 'Bei entsprechender medizinischer Indikation — etwa überaktive Blase trotz medikamentöser Therapie oder neurogene Blasenfunktionsstörung — wird die Botox-Therapie der Blase sowohl von den gesetzlichen Kassen als auch von den privaten Versicherungen übernommen. Wir beraten Sie zu Ihrem individuellen Fall und unterstützen bei der Antragstellung.' },
+];
+
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+
+<BaseLayout
+  title="Botox-Therapie der Harnblase in Wolfratshausen | Dr. med. Sandra Kurbin"
+  description="Botox-Therapie der Harnblase bei überaktiver Blase, chronischen Blasenschmerzen und neurogener Blasenfunktionsstörung — minimalinvasiv, Praxis Dr. Kurbin in Wolfratshausen. Termine: 08171 999 499."
+  breadcrumbLabel="Botox-Therapie"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <SubpageHero parentLabel="Leistungen" parentHref="/leistungsangebot/" current="Botox-Therapie">
+    <h1>Botox-Therapie der Harnblase</h1>
+    <p class="subpage-hero-sub">
+      Bei überaktiver Blase, chronischen Blasenschmerzen und neurogener Blasenfunktionsstörung kann eine gezielte Botox-Injektion in die Blasenmuskulatur Linderung bringen — gerade dann, wenn Medikamente nicht ausreichen.
+    </p>
+    <p class="subpage-hero-meta">Überaktive Blase · Minimalinvasiv · Wirkung 6 – 9 Monate</p>
+  </SubpageHero>
+
+  <!-- ═══ LEAD + KeyFacts ═══ -->
+  <section class="lead-section">
+    <div class="lead-inner">
+      <div class="lead-text">
+        <h2>Botox für die Blase<br /><span style="color:var(--g600);font-weight:500;">Wenn Medikamente nicht ausreichen</span></h2>
+        <p>Botulinumtoxin — kurz Botox — wird in kleinen Mengen gezielt in die Blasenmuskulatur gespritzt und <strong>blockiert dort die unkontrollierten Muskelkontraktionen</strong>, die zu häufigem Harndrang und Inkontinenz führen. Das verschafft vielen Patienten spürbare Linderung, wenn herkömmliche Medikamente nicht ausreichend wirken.</p>
+        <p>Der Eingriff ist <strong>minimalinvasiv und dauert nur wenige Minuten</strong>. Er erfolgt unter örtlicher Betäubung oder auf Wunsch in kurzer Narkose — ambulant oder stationär, je nach Situation.</p>
+        <p>Die Wirkung setzt meist innerhalb weniger Tage ein und hält <strong>6 bis 9 Monate</strong> an; bei Bedarf lässt sich die Behandlung wiederholen. Vor jeder Behandlung besprechen wir Nutzen, Risiken und Alternativen mit Ihnen.</p>
+      </div>
+      <KeyFacts title="Auf einen Blick" items={[
+        'Minimalinvasiv — nur wenige Minuten',
+        'Örtliche Betäubung oder kurze Narkose',
+        'Ambulant oder stationär möglich',
+        'Wirkung hält 6 bis 9 Monate, wiederholbar',
+        'Bei Indikation Kassen- und Privatleistung',
+      ]} />
+    </div>
+  </section>
+
+  <!-- ═══ ANWENDUNGSGEBIETE (4 accent-tiles, col2) ═══ -->
+  <section class="tiles-section">
+    <div class="tiles-inner">
+      <div class="accent-tiles-head">
+        <h2>Anwendungsgebiete</h2>
+        <p class="accent-tiles-intro">Die Botox-Therapie der Harnblase kommt bei diesen Beschwerdebildern zum Einsatz.</p>
+      </div>
+      <div class="tiles-grid tiles-grid--2">
+        {gebiete.map((g) => (
+          <article class="tile"><h3>{g.term}</h3><p>{g.description}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ KOSTEN + EMSELLA-BRÜCKE ═══ -->
+  <section class="closing-note">
+    <div class="closing-note-inner">
+      <p><strong>Kostenübernahme:</strong> Bei entsprechender medizinischer Indikation — etwa überaktive Blase trotz medikamentöser Therapie oder neurogene Blasenfunktionsstörung — wird die Botox-Therapie der Blase von den gesetzlichen Kassen und privaten Versicherungen übernommen. Bei Beckenboden- und Inkontinenzbeschwerden kann auch die <a href="/emsella/">EMSELLA®-Beckenbodentherapie</a> eine schonende Option sein.</p>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ═══ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <div class="faq-eyebrow"><span class="faq-eyebrow-line"></span><span>Häufige Fragen</span></div>
+        <h2>Fragen zur Botox-Therapie der Blase</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item"><summary>{f.q}</summary><div class="faq-item-body"><p>{f.a}</p></div></details>
+        ))}
+      </div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </section>
+
+  <!-- ═══ CTA-CLOSER ═══ -->
+  <section class="cta-closer">
+    <div class="cta-closer-inner">
+      <div class="cta-closer-text">
+        <p class="lead">Beratung</p>
+        <h2>Ist die Botox-Therapie für Sie geeignet?</h2>
+        <p class="body">In einem persönlichen Gespräch klären wir, ob die Behandlung in Ihrem Fall infrage kommt — für Kassen- und Privatpatienten sowie Selbstzahler.</p>
+      </div>
+      <div class="cta-buttons">
+        <a href="/termine-online/" class="btn btn-primary"><i class="fas fa-calendar-check"></i>Termin</a>
+        <a href="tel:+498171999499" class="btn btn-outline"><i class="fas fa-phone"></i><span class="phone-num">+49 (0) 8171 999 499</span><span class="phone-action">Anrufen</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

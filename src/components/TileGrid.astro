@@ -1,0 +1,284 @@
+---
+/**
+ * TileGrid — Raster für „Begriff + Kurztext"-Kacheln, in zwei Box-Sprachen.
+ *
+ * variant:
+ *   "cards" (Default)  einzelne gerundete Karten mit Lücken + Akzentlinie —
+ *                       gleiche Tile-Sprache wie die Subpages.
+ *   "panel"            zusammenhängendes Panel: weiße Zellen in einem
+ *                       gerundeten Rahmen, durch feine 1px-Linien getrennt.
+ *
+ * Beide tragen die Primary-Akzentlinie oben (36→64px bei Hover). Nutzt die
+ * Design-Tokens aus global.css; Fallback-Werte sind eingebaut.
+ *
+ * ════════════════════════════════════════════════════════════════════
+ *  ENTSCHEIDUNGSHILFE (für Claude Code) — welche Variante / Komponente?
+ *  (Gegenstück zur Doku in CheckList.astro — beide aktuell halten.)
+ * ════════════════════════════════════════════════════════════════════
+ *
+ *  1) TileGrid ODER CheckList?  (zuerst klären)
+ *     • TileGrid  = „Schaufenster / Übersicht": parallele Angebote, Features
+ *       oder Pakete, die der Leser ÜBERFLIEGT; Beschreibung bringt Mehrwert;
+ *       optische Gewichtung erwünscht. Beispiele: Leistungs-Übersicht,
+ *       EMSELLA-Vorteile, Beschwerde-Übersicht der Startseite.
+ *     • CheckList = „Aufzählung": Fakten/Indikationen/Leistungen, die als
+ *       LISTE gelesen werden (nur Begriff, oder Begriff + ein Satz), oft
+ *       lange Phrasen. -> dann <CheckList> statt TileGrid (Listen-Semantik,
+ *       bessere Lesbarkeit). Beispiele: Botox-Indikationen, Diagnostik-
+ *       Verfahren, gesetzliche Krebsvorsorge.
+ *     Faustregel: reine Begriffe ohne echten Karten-Mehrwert -> CheckList.
+ *
+ *  2) Wenn TileGrid: "cards" (DEFAULT) oder "panel"?
+ *     • cards (Default): IMMER, wenn nicht ausdrücklich anders gewünscht.
+ *       Site-weite Tile-Sprache (= alle Subpages). Verträgt ungleiche
+ *       Textlängen, einfaches responsives Verhalten.
+ *     • panel: bewusste AUSNAHME. Nur für einen dichten „auf-einen-Blick"-
+ *       Block aus VIELEN, kurzen, etwa gleich langen Einträgen, der als EIN
+ *       zusammenhängendes Schaufenster wirken soll (z. B. das Leistungs-
+ *       spektrum der Startseite). NICHT verwenden bei stark ungleichen
+ *       Textlängen (Zellen wirken halbleer), wenigen Einträgen oder auf
+ *       normalen Inhalts-Subpages (dort cards = Konsistenz).
+ *
+ *  3) columns: 4 (Default) für viele kurze Einträge; 2–3 für wenige oder
+ *     lange Einträge.
+ *
+ * ────────────────────────────────────────────────────────────────────
+ * Props:
+ *   items     {term, description?, href?, badge?}[]   die Kacheln (Pflicht)
+ *   variant   "cards" | "panel"                         (Default "cards")
+ *   columns   2 | 3 | 4                                 Desktop-Spalten (Default 4)
+ *   class     string
+ *
+ * Beispielaufruf:
+ *   ---
+ *   import TileGrid from '../components/TileGrid.astro';
+ *   ---
+ *   <TileGrid
+ *     items={[
+ *       { term: 'Diagnostik', description: 'Ultraschall, Harnflussmessung, PSA' },
+ *       { term: 'Vorsorge',   description: 'Prostatavorsorge, Nierenultraschall' },
+ *     ]}
+ *   />
+ *   <!-- panel nur als Ausnahme: <TileGrid variant="panel" columns={4} … /> -->
+ */
+interface Item {
+  term: string;
+  description?: string;
+  href?: string;
+  badge?: string;
+}
+interface Props {
+  items: Item[];
+  variant?: 'cards' | 'panel';
+  columns?: 2 | 3 | 4;
+  class?: string;
+  /** Mobile-v3 (opt-in): ab diesem Index werden Kacheln ≤767px hinter
+   *  „Weitere anzeigen" verborgen. Voller DOM bleibt für Desktop + Crawler. */
+  collapseMobileAfter?: number;
+  revealMoreLabel?: string;
+  revealLessLabel?: string;
+}
+
+const {
+  items,
+  variant = 'cards',
+  columns = 4,
+  class: className,
+  collapseMobileAfter,
+  revealMoreLabel,
+  revealLessLabel,
+} = Astro.props;
+
+// Reveal nur sinnvoll, wenn echt Kacheln verborgen werden.
+const collapse =
+  typeof collapseMobileAfter === 'number' &&
+  collapseMobileAfter > 0 &&
+  collapseMobileAfter < items.length;
+const extraCount = collapse ? items.length - (collapseMobileAfter as number) : 0;
+const moreLabel = revealMoreLabel ?? `Weitere ${extraCount} anzeigen`;
+const lessLabel = revealLessLabel ?? 'Weniger anzeigen';
+---
+
+<ul class:list={['tile-grid', `tile-grid--${variant}`, collapse && 'is-collapsed', className]} style={`--tg-cols:${columns}`}>
+  {items.map((item, i) => {
+    const Inner = item.href ? 'a' : 'div';
+    return (
+      <li class:list={['tile-grid__item', collapse && i >= (collapseMobileAfter as number) && 'is-extra']}>
+        <Inner class="tile-grid__inner" href={item.href}>
+          <h3 class="tile-grid__term">
+            {item.term}
+            {item.badge && <span class="tile-grid__badge">{item.badge}</span>}
+          </h3>
+          {item.description && <p class="tile-grid__desc">{item.description}</p>}
+        </Inner>
+      </li>
+    );
+  })}
+</ul>
+{collapse && (
+  <div class="tile-grid__reveal-wrap">
+    <button class="tile-grid__reveal-btn" type="button" aria-expanded="false" data-more={moreLabel} data-less={lessLabel}>
+      <span class="tile-grid__reveal-label">{moreLabel}</span>
+      <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </button>
+  </div>
+)}
+
+<script>
+  // Mobile-v3 Reveal-Toggle (gebündelt, läuft einmal — gilt für alle TileGrids
+  // mit collapseMobileAfter). Grid = vorheriges Geschwister der reveal-wrap.
+  document.querySelectorAll('.tile-grid__reveal-btn').forEach((btn) => {
+    const wrap = btn.closest('.tile-grid__reveal-wrap');
+    const grid = wrap && wrap.previousElementSibling;
+    if (!grid || !grid.classList.contains('tile-grid')) return;
+    const label = btn.querySelector('.tile-grid__reveal-label');
+    const more = btn.getAttribute('data-more') || 'Weitere anzeigen';
+    const less = btn.getAttribute('data-less') || 'Weniger anzeigen';
+    btn.addEventListener('click', () => {
+      const collapsed = grid.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      if (label) label.textContent = collapsed ? more : less;
+    });
+  });
+</script>
+
+<style>
+  .tile-grid {
+    /* Fallback-Werte -> funktioniert auch ohne global.css. */
+    --tg-accent: var(--p, #7ec4db);
+    --tg-term: var(--navy, #10243d);
+    --tg-desc: var(--g600, #57534e);
+    --tg-border: var(--g200, #e5e7eb);
+    --tg-bg-hover: var(--bg2, #f5f5f4);
+    --tg-cols: 4;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--tg-cols), 1fr);
+  }
+
+  /* Zellen gleich hoch (Inner füllt die Rasterzeile). */
+  .tile-grid__item {
+    display: flex;
+  }
+  .tile-grid__inner {
+    position: relative;
+    flex: 1;
+    background: #fff;
+    padding: 20px 22px 18px; /* Padding-System Medium (war 30×22×20, Mobile-v3-Korrektur) */
+    text-decoration: none;
+    transition: background 0.2s var(--ease, ease);
+  }
+  .tile-grid__inner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 2px;
+    background: var(--tg-accent);
+    transition: width 0.25s var(--ease, ease);
+  }
+  .tile-grid__item:hover .tile-grid__inner::before {
+    width: 64px;
+  }
+
+  .tile-grid__term {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-size: 1.0625rem; /* 17px — Typografie 55+ (war 0.95rem) */
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--tg-term);
+  }
+  .tile-grid__badge {
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fff;
+    background: var(--tg-accent);
+    border-radius: 9999px;
+    padding: 2px 8px;
+  }
+  .tile-grid__desc {
+    margin: 0;
+    font-size: 0.9375rem; /* 15px — Typografie 55+ (war 0.8125rem) */
+    line-height: 1.6;
+    color: var(--tg-desc);
+  }
+
+  /* ── Variante: einzelne gerundete Karten ── */
+  .tile-grid--cards {
+    gap: 16px;
+  }
+  .tile-grid--cards .tile-grid__inner {
+    border: 1px solid var(--tg-border);
+    border-radius: 14px;
+  }
+  .tile-grid--cards a.tile-grid__inner:hover {
+    background: var(--tg-bg-hover);
+  }
+
+  /* ── Variante: zusammenhängendes Panel (geteilte 1px-Linien) ── */
+  .tile-grid--panel {
+    gap: 1px;
+    background: var(--tg-border);
+    border: 1px solid var(--tg-border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .tile-grid--panel .tile-grid__inner:hover {
+    background: var(--tg-bg-hover);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .tile-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .tile-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  /* Mobile-v3: keine Gleichhöhen-Streckung + knapperes Padding */
+  @media (max-width: 767px) {
+    .tile-grid { grid-auto-rows: min-content; }
+    .tile-grid__inner { padding: 16px 18px 14px; }
+  }
+
+  /* ── Mobile-v3: progressive Reveal für lange Mobil-Listen (opt-in) ──
+     Desktop/Crawler sehen alle Kacheln (voller DOM); nur ≤767px werden die
+     .is-extra-Kacheln eingeklappt, bis „Weitere anzeigen" sie aufdeckt. */
+  .tile-grid__reveal-wrap { display: none; }
+  @media (max-width: 767px) {
+    .tile-grid.is-collapsed .tile-grid__item.is-extra { display: none; }
+    .tile-grid__reveal-wrap { display: block; margin-top: 18px; text-align: center; }
+  }
+  .tile-grid__reveal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--g200, #e5e7eb);
+    color: var(--navy, #10243d);
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 11px 20px;
+    border-radius: 9999px;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: -0.01em;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .tile-grid__reveal-btn:hover { background: var(--g50, #fafaf9); border-color: var(--g300, #d6d3d1); }
+  .tile-grid__reveal-btn i { font-size: 0.72rem; transition: transform 0.2s ease; }
+  .tile-grid__reveal-btn[aria-expanded='true'] i { transform: rotate(180deg); }
+</style>

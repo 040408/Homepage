@@ -1,0 +1,272 @@
+---
+import '../styles/global.css';
+import SiteFooter from '../components/SiteFooter.astro';
+import TopBar from '../components/TopBar.astro';
+import UrlaubsNotiz from '../components/UrlaubsNotiz.astro';
+import RezeptionLauncher from '../components/RezeptionLauncher.astro';
+import { CONTACT } from '../data/practice-data';
+import { readFileSync } from 'node:fs';
+
+// FontAwesome-Subset (11 KB) zur Build-Zeit inline einbetten -> kein
+// render-blocking Request, Icons sofort bemessen (site-weit über BaseLayout).
+const faCss = readFileSync('public/css/fontawesome.min.css', 'utf-8');
+
+interface Props {
+  title: string;
+  description?: string;
+  breadcrumbLabel?: string;
+}
+
+const { title, description = "Urologische Praxis Dr. med. Sandra Kurbin in Wolfratshausen", breadcrumbLabel } = Astro.props;
+// Einzige URL-Quelle: astro.config `site` (env-abhängig) via Astro.site.
+const siteUrl = (Astro.site?.href ?? "https://www.urologie-wor.de/").replace(/\/$/, "");
+// Nur Produktion wird indexiert; Dev/Staging bleibt noindex. DEPLOY_ENV setzt
+// die CI je Branch (master=production, sonst staging); lokal unbelegt →
+// Default production (verhindert versehentliches noindex auf der Live-Seite).
+const seoRobots = (process.env.DEPLOY_ENV ?? "production") === "production"
+  ? "index, follow"
+  : "noindex, nofollow";
+
+const BREADCRUMB_LABELS: Record<string, string> = {
+  'leistungsangebot': 'Leistungsangebot',
+  'die-praxis': 'Die Praxis',
+  'sprechzeiten': 'Sprechzeiten',
+  'kontakt': 'Kontakt',
+  'kontaktdaten-wolfratshausen': 'Kontakt Wolfratshausen',
+  'urologie-starnberg': 'Urologie Starnberg',
+  'termine-online': 'Termine Online',
+  'faq-termine-online': 'FAQ & Termine',
+  'diagnostik': 'Diagnostik',
+  'vorsorge': 'Vorsorge',
+  'ambulantes-operieren': 'Ambulantes Operieren',
+  'stationaere-eingriffe': 'Stationäre Eingriffe',
+  'emsella': 'EMSella®',
+  'therapie-der-blase-mit-botox': 'Botox-Therapie',
+  'akupunktur': 'Akupunktur',
+  'psychosomatik': 'Psychosomatik',
+  'fuer-experten': 'Für Experten',
+  'impressum': 'Impressum',
+  'datenschutz': 'Datenschutz',
+};
+
+const pathname = Astro.url.pathname;
+const isHomePage = pathname === '/';
+const slug = pathname.replace(/^\/|\/$/g, '');
+const pageLabel = breadcrumbLabel ?? BREADCRUMB_LABELS[slug] ?? slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+
+const breadcrumbs = isHomePage ? [] : [
+  { name: 'Urologe Wolfratshausen', url: siteUrl + '/' },
+  { name: pageLabel, url: siteUrl + pathname },
+];
+
+const NAV_GROUP = {
+  leistungsangebot: 'leistungsangebot', diagnostik: 'leistungsangebot', vorsorge: 'leistungsangebot',
+  'ambulantes-operieren': 'leistungsangebot', 'stationaere-eingriffe': 'leistungsangebot',
+  'therapie-der-blase-mit-botox': 'leistungsangebot', akupunktur: 'leistungsangebot',
+  psychosomatik: 'leistungsangebot', 'fuer-experten': 'leistungsangebot',
+  emsella: 'emsella', sprechzeiten: 'sprechzeiten',
+  kontakt: 'kontakt', 'die-praxis': 'kontakt', 'kontaktdaten-wolfratshausen': 'kontakt', 'urologie-starnberg': 'kontakt'
+};
+const activeNav = NAV_GROUP[slug] ?? '';
+---
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="robots" content={seoRobots}>
+  <link rel="canonical" href={siteUrl + pathname}>
+
+  <!-- Open Graph (Subpages; Landing setzt eigene, vollständigere OG-Tags) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Urologie Wolfratshausen – Dr. Kurbin">
+  <meta property="og:url" content={siteUrl + pathname}>
+  <meta property="og:image" content={siteUrl + "/og-default.jpg"}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Urologie Wolfratshausen · Dr. med. Sandra Kurbin">
+
+  <!-- Favicons: SK-Monogramm auf Navy-Seal-Tile. ?v=<hash> wird automatisch
+       von scripts/version-assets.cjs gesetzt (Content-Hash) und bricht Chromes
+       zähen Favicon-Cache bei jeder Icon-Änderung — niemals von Hand bearbeiten. -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5347c3a4">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=227b6439">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=b17245cd">
+  <link rel="icon" href="/favicon.ico?v=afd9b83d" sizes="any">
+  <meta name="theme-color" content="#0a1729">
+  <meta name="msapplication-TileColor" content="#0a1729">
+
+  <!-- Font Awesome 6 (lokales 11-KB-Subset) inline -> kein render-blocking
+       Request; woff2 vorgeladen für frühes Glyphen-Rendering. -->
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/fa-solid-900.woff2?v=cf7e13ab" crossorigin>
+  <style is:inline set:html={faCss}></style>
+
+  <!-- Optimized H1 Typography -->
+  <style>
+    /* Scrollbar-Platz reservieren, verhindert Layout-Shift beim Laden */
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    /* Optimierte H1-Überschriften: Sans-Serif mit maximaler Seriosität */
+    h1 {
+      font-weight: 800; /* Extrabold für mehr Präsenz */
+      letter-spacing: -0.025em; /* Tighter tracking für professionellen Look */
+      line-height: 1.1; /* Optimale Lesbarkeit */
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Optional: Subtile Text-Shadow für mehr Tiefe (kann entfernt werden falls zu viel) */
+    h1 {
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Serif-Alternative (auskommentiert):
+       Falls Serifen gewünscht, diese Zeilen aktivieren und obige h1-Regeln ersetzen
+
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+    }
+    */
+
+    /* ========================================
+       APPLE GLASS EFFECT für Header
+       ======================================== */
+    .glass-header {
+      background-color: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      transition: background-color 0.3s cubic-bezier(0.4, 0.0, 0.2, 1),
+                  backdrop-filter 0.3s cubic-bezier(0.4, 0.0, 0.2, 1),
+                  -webkit-backdrop-filter 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+
+    /* Mobile Drawer */
+    #mobile-menu.drawer-open {
+      transform: translateX(0);
+    }
+    #mobile-menu-overlay.drawer-open {
+      opacity: 1;
+    }
+    body.menu-open {
+      overflow: hidden;
+    }
+  </style>
+  {!isHomePage && (
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": breadcrumbs.map((crumb, i) => ({
+        "@type": "ListItem",
+        "position": i + 1,
+        "name": crumb.name,
+        "item": crumb.url
+      }))
+    })} />
+  )}
+  <!-- Seiten-spezifische Head-Ergänzungen (z. B. JSON-LD, Font-Preloads) -->
+  <slot name="head" />
+</head>
+<body class="font-sans text-gray-800 text-sm sm:text-base">
+
+  <!-- Skip Link für Barrierefreiheit -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-navy-apobank focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:font-bold">
+    Zum Hauptinhalt springen
+  </a>
+
+  <!-- Header/Navigation -->
+  <TopBar active={activeNav} />
+
+  <!-- Sticky Mobile CTA Bar (nur Mobile) - iOS Safe Area optimiert mit Apple Glass Effect.
+       v3-Hierarchie (= CTA-Closer): Termin (amber) links · Anrufen (getintet --ps) rechts. -->
+  <div id="mobile-cta-bar" class="md:hidden sticky z-40 glass-cta-bar border-b-2 border-gray-200 shadow-md" style="top: calc(72px + var(--safe-area-inset-top, 0px));">
+    <div class="container mx-auto px-4 py-2" style="padding-left: max(1rem, var(--safe-area-inset-left, 1rem)); padding-right: max(1rem, var(--safe-area-inset-right, 1rem));">
+      <div class="mcta-grid">
+        <!-- Termin (Primary, amber, links) -->
+        <a href="/termine-online/" class="mcta-btn mcta-btn--primary">
+          <i class="fas fa-calendar-check"></i>Termin
+        </a>
+        <!-- Anrufen (Secondary, getintet, rechts) -->
+        <a href="tel:+498171999499" class="mcta-btn mcta-btn--secondary">
+          <i class="fas fa-phone"></i>Anrufen
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Urlaubsnotiz (server-seitig; rendert nur innerhalb des Zeitraums).
+       Nächster Urlaub: start/end anpassen. -->
+  <UrlaubsNotiz start="2026-05-26" end="2026-05-28" />
+
+  <!-- Main Content -->
+  <main id="main-content">
+    {!isHomePage && (
+      <nav aria-label="Breadcrumb" class="container mx-auto px-4 pt-4 pb-1">
+        <ol class="flex items-center gap-1.5 text-sm text-gray-400">
+          <li>
+            <a href="/" class="hover:text-primary transition-colors">Urologe Wolfratshausen</a>
+          </li>
+          <li aria-hidden="true" class="text-gray-300">›</li>
+          <li aria-current="page" class="text-navy-apobank font-medium truncate">{pageLabel}</li>
+        </ol>
+      </nav>
+    )}
+    <slot />
+  </main>
+
+  <!-- Footer - Professional & Clean - iOS Safe Area optimiert -->
+  <SiteFooter />
+
+  <!-- Online-Rezeption — Sticky-Launcher (Termin · Telefon/KI · Nachricht),
+       site-weit nach dem Footer. Stammdaten aus practice-data.ts. -->
+  <RezeptionLauncher
+    phone={CONTACT.phone}
+    tel={CONTACT.tel}
+    terminUrl="/termine-online/"
+    kontaktUrl="/kontakt/"
+  />
+
+  <!-- Matomo Analytics -->
+  <script is:inline>
+    var _paq=window._paq=window._paq||[];_paq.push(['trackPageView']);_paq.push(['enableLinkTracking']);(function(){var u="https://urologiewor.matomo.cloud/";_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setSiteId','1']);_paq.push(['addTracker',u+'matomo.php','3']);var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=!0;g.src='https://cdn.matomo.cloud/urologiewor.matomo.cloud/matomo.js';s.parentNode.insertBefore(g,s)})();
+  </script>
+
+  <!-- Back to Top Button - iOS Safe Area optimiert -->
+  <button
+    onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+    class="fixed bg-gray-600 hover:bg-gray-700 text-white w-12 h-12 rounded-full shadow-lg transition flex items-center justify-center z-50"
+    style="bottom: calc(2rem + var(--safe-area-inset-bottom, 0px)); left: calc(2rem + var(--safe-area-inset-left, 0px));"
+    aria-label="Nach oben scrollen"
+  >
+    ↑
+  </button>
+
+  <!-- CTA-Bar: top-Wert dynamisch an tatsächliche Header-Höhe anpassen -->
+  <script>
+    (function() {
+      const header = document.querySelector('.tb-root');
+      const ctaBar = document.getElementById('mobile-cta-bar');
+      if (!header || !ctaBar) return;
+
+      // ResizeObserver fires async (no forced reflow) and covers resize + font-load changes
+      new ResizeObserver(function(entries) {
+        ctaBar.style.top = entries[0].contentRect.height + 'px';
+      }).observe(header);
+    })();
+  </script>
+
+
+</body>
+</html>

@@ -1,0 +1,268 @@
+---
+/**
+ * SiteFooter — globaler Footer (Astro-Komponente).
+ *
+ * Sprechzeiten, Notfallzeiten, Telefon und Adresse kommen aus
+ * practice-data.ts (Single Source of Truth) — nicht mehr hartcodiert.
+ * Ersetzt den früheren Web-Component <site-footer>.
+ *
+ * Beispielaufruf:
+ *   ---
+ *   import SiteFooter from '../components/SiteFooter.astro';
+ *   ---
+ *   <SiteFooter />
+ *
+ * Voraussetzung: Font Awesome global geladen (Icons).
+ */
+import { formattedSprechzeiten, NOTFALL, PRIVAT_NOTE, CONTACT } from '../data/practice-data';
+
+const sz = formattedSprechzeiten();
+const year = new Date().getFullYear();
+const logo = '/components/logo-footer.svg?v=3d28158f';
+const NEW_TAB = '(öffnet in neuem Tab)';
+
+// Footer-spezifische Listen (kein Praxis-Stammdatum).
+const UNTERLAGEN: [string, string][] = [
+  ['Broschüre für Frauen', '/downloads/Emsella-Broschuere-Frauen.pdf'],
+  ['Broschüre für Männer', '/downloads/Emsella-Broschuere-Maenner.pdf'],
+  ['Kurzinfo für Frauen', '/downloads/Emsella-Kurzinfo-Frauen.pdf'],
+  ['Kurzinfo für Patienten', '/downloads/Emsella-Kurzinfo.pdf'],
+  ['Bin ich geeignet?', '/downloads/Emsella-Bin-ich-geeignet.pdf'],
+];
+const ANFAHRT: [string, string][] = [
+  ['Praxis Wolfratshausen', 'https://www.google.com/maps/search/?api=1&query=Moosbauerweg+5,+82515+Wolfratshausen'],
+  ['Klinikum Starnberg', 'https://www.google.com/maps/search/?api=1&query=Klinikum+Starnberg'],
+];
+---
+
+<footer class="sf-root">
+  <div class="sf-wrap">
+    <div class="sf-grid">
+      <!-- Spalte 1: Logo + Adresse + Kontakt -->
+      <div>
+        <a href="/" class="sf-logo-link" aria-label="Zur Startseite">
+          <img class="sf-logo" src={logo} alt="Urologie Dr. med. Sandra Kurbin – Praxis Wolfratshausen" width="180" height="34" />
+        </a>
+        <p class="sf-addr">{CONTACT.address.lines.map((l, i) => (<>{i > 0 && <br />}{l}</>))}</p>
+        <div class="sf-contact">
+          <a class="sf-phone" href={`tel:${CONTACT.tel}`}><i class="fas fa-phone" aria-hidden="true"></i>{CONTACT.phoneDisplay}</a>
+          <p class="sf-note">KI-Telefonsystem: Wir rufen kurzfristig zurück.</p>
+          <a href="/kontakt/"><i class="fas fa-comment-dots" aria-hidden="true"></i>Kontaktformular</a>
+        </div>
+      </div>
+
+      <!-- Spalte 2: Sprechzeiten + Notfall -->
+      <div>
+        <h3>Sprechzeiten</h3>
+        <table class="sf-sz">
+          <tbody>
+            {sz.map((r) => (
+              <tr>
+                <td>{r.day}</td>
+                <td class={r.isNote ? 'sf-note-cell' : ''}>{r.isNote ? r.hours : `${r.hours} Uhr`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="sf-notfall">
+          <b>{NOTFALL.title}</b>
+          <span>{NOTFALL.rows.map((l, i) => (<>{i > 0 && <br />}{l}</>))}</span>
+        </div>
+        <span class="sf-privat">{PRIVAT_NOTE}</span>
+      </div>
+
+      <!-- Spalte 3: Unterlagen + Anfahrt -->
+      <div>
+        <h4>Unterlagen EMSELLA®</h4>
+        <div>
+          {UNTERLAGEN.map(([label, href]) => (
+            <a class="sf-doc" href={href} target="_blank" rel="noopener" aria-label={`${label} ${NEW_TAB}`}>
+              <i class="fas fa-file-pdf" aria-hidden="true"></i><span>{label}</span>
+            </a>
+          ))}
+        </div>
+        <div class="sf-sub2">
+          <h4>Anfahrt</h4>
+          <div class="sf-anfahrt">
+            {ANFAHRT.map(([label, href]) => (
+              <a href={href} target="_blank" rel="noopener" aria-label={`${label} ${NEW_TAB}`}>
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>{label}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sf-bottom">
+      <span>© {year} Urologische Praxis Dr. med. Sandra Kurbin · Alle Rechte vorbehalten</span>
+      <span class="sf-legal"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .sf-root {
+    background: var(--navy, #10243d);
+    color: rgba(255, 255, 255, 0.78);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 48px var(--px, clamp(16px, 5vw, 40px)) 28px;
+  }
+  .sf-root * {
+    box-sizing: border-box;
+  }
+  .sf-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .sf-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 2fr 1fr;
+    gap: 48px;
+    margin-bottom: 36px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .sf-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+  .sf-logo-link {
+    display: inline-block;
+  }
+  .sf-logo {
+    height: 34px;
+    width: auto;
+    display: block;
+  }
+  .sf-addr {
+    font-size: 0.9375rem; /* 15px — Typografie 55+ (war 0.875rem) */
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 14px;
+    line-height: 1.7;
+  }
+  .sf-root a {
+    color: var(--p, #7ec4db);
+    text-decoration: none;
+  }
+  .sf-root a:hover {
+    color: #fff;
+  }
+  .sf-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .sf-contact a,
+  .sf-doc,
+  .sf-anfahrt a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9375rem; /* 15px — Typografie 55+ (war 0.875rem) */
+  }
+  .sf-phone {
+    font-weight: 600;
+  }
+  /* Kleingedrucktes: Kontrast angehoben (0.55 -> 0.65) */
+  .sf-note {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.5;
+    margin: 0 0 0 22px;
+  }
+  .sf-root h3,
+  .sf-root h4 {
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 700;
+  }
+  .sf-root h3 {
+    font-size: 0.8125rem; /* 13px — Typografie 55+ (war 0.75rem) */
+    margin: 0 0 14px;
+  }
+  .sf-root h4 {
+    font-size: 0.8125rem; /* 13px — Typografie 55+ (war 0.6875rem) */
+    margin: 0 0 10px;
+  }
+  .sf-sz {
+    font-size: 0.9375rem; /* 15px — Typografie 55+ (war 0.8125rem) */
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .sf-sz td {
+    padding: 4px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .sf-sz tr:first-child td {
+    border-top: 0;
+  }
+  .sf-sz td:first-child {
+    color: rgba(255, 255, 255, 0.92);
+    font-weight: 600;
+  }
+  .sf-sz td:last-child {
+    color: rgba(255, 255, 255, 0.78);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .sf-sz td.sf-note-cell {
+    color: rgba(255, 255, 255, 0.65);
+  }
+  .sf-notfall {
+    margin-top: 14px;
+  }
+  .sf-notfall b {
+    display: block;
+    color: #fff;
+    font-size: 0.8125rem; /* 13px — Typografie 55+ (war 0.6875rem) */
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 6px;
+  }
+  .sf-notfall span {
+    font-size: 0.9375rem; /* 15px — Typografie 55+ (war 0.8125rem) */
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.6;
+  }
+  .sf-privat {
+    display: block;
+    margin-top: 14px;
+    font-size: 0.8125rem; /* 13px — Typografie 55+ (war 0.75rem) */
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.5;
+  }
+  .sf-doc,
+  .sf-anfahrt a {
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .sf-doc i,
+  .sf-anfahrt i {
+    color: var(--p, #7ec4db);
+    font-size: 0.85rem;
+    width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .sf-sub2 {
+    margin-top: 22px;
+  }
+  .sf-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.875rem; /* 14px — Typografie 55+ (war 0.8125rem) */
+  }
+  .sf-bottom .sf-legal {
+    display: flex;
+    gap: 24px;
+  }
+</style>

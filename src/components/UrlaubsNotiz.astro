@@ -1,0 +1,56 @@
+---
+/**
+ * UrlaubsNotiz — diskrete, server-seitig gerenderte Urlaubsnotiz.
+ *
+ * Sitzt im BaseLayout zwischen <top-bar> und <main>, oberhalb des Heros.
+ * Nutzt die Soft-Blue-Familie (var(--ps) + Hairline) wie Hinweis-Boxen/Pills.
+ * Kein Icon (CLAUDE.md: Hint-Box-Icons verboten), kein Dismiss (scrollt weg).
+ *
+ * Rendert NICHTS, wenn der Zeitraum abgelaufen ist (heute > end) — d. h. für
+ * vergangene Urlaube einfach stehen lassen; kein Cleanup nötig. Nächster
+ * Urlaub: nur start/end ändern.
+ *
+ * Props:
+ *   start  ISO-Datum, z. B. "2026-12-23"
+ *   end    ISO-Datum, z. B. "2027-01-02"
+ *   label  optional: "Praxisurlaub", "Fortbildung", … (Default "Praxisurlaub")
+ */
+interface Props {
+  start: string;
+  end: string;
+  label?: string;
+}
+const { start, end, label = 'Praxisurlaub' } = Astro.props;
+
+const today = new Date();
+const endDate = new Date(end);
+endDate.setHours(23, 59, 59);
+const isActive = today <= endDate;
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+const startDate = new Date(start);
+const yr = endDate.getFullYear();
+const range = `${fmt(startDate)} bis ${fmt(endDate)} ${yr}`;
+---
+{isActive && (
+  <aside class="urlaub-notice" role="status" aria-live="polite">
+    Die Praxis ist vom <strong>{range}</strong>, wegen {label.toLowerCase()} geschlossen.
+  </aside>
+)}
+
+<style>
+  .urlaub-notice {
+    background: var(--ps, #eff8fb);
+    border-bottom: 1px solid rgba(126, 196, 219, 0.32);
+    padding: 14px clamp(16px, 5vw, 40px);
+    font-size: 0.9375rem;
+    color: var(--navy, #10243d);
+    line-height: 1.5;
+    text-align: center;
+    letter-spacing: -0.005em;
+  }
+  .urlaub-notice strong {
+    font-weight: 700;
+  }
+</style>

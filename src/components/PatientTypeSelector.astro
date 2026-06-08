@@ -1,0 +1,53 @@
+---
+interface Props {
+  /** Unique prefix for IDs to allow multiple instances on a page */
+  prefix?: string;
+}
+
+const { prefix = 'pts' } = Astro.props;
+---
+
+<div class="flex flex-col sm:flex-row justify-center gap-4" id={`${prefix}-selector`}>
+  <label class={`${prefix}-option flex items-center gap-3 bg-gray-50 border-2 border-gray-200 rounded-lg px-6 py-4 cursor-pointer transition hover:border-primary-dark`}>
+    <input type="radio" name={`${prefix}-patientType`} value="bestandspatient" class="w-5 h-5 accent-[#0E7C8C]" />
+    <div>
+      <span class="font-bold text-navy-apobank text-sm sm:text-base">Bestandspatient/in</span>
+      <span class="block text-xs sm:text-sm text-gray-500">Ich war bereits in der Praxis</span>
+    </div>
+  </label>
+  <label class={`${prefix}-option flex items-center gap-3 bg-gray-50 border-2 border-gray-200 rounded-lg px-6 py-4 cursor-pointer transition hover:border-primary-dark`}>
+    <input type="radio" name={`${prefix}-patientType`} value="neupatient" class="w-5 h-5 accent-[#0E7C8C]" />
+    <div>
+      <span class="font-bold text-navy-apobank text-sm sm:text-base">Neupatient/in</span>
+      <span class="block text-xs sm:text-sm text-gray-500">Ich war noch nicht in der Praxis</span>
+    </div>
+  </label>
+</div>
+
+<script define:vars={{ prefix }}>
+  document.addEventListener('DOMContentLoaded', function() {
+    const radios = document.querySelectorAll(`input[name="${prefix}-patientType"]`);
+    const bestandsContent = document.getElementById(`${prefix}-bestandspatientContent`);
+    const neuContent = document.getElementById(`${prefix}-neupatientContent`);
+    const labels = document.querySelectorAll(`.${prefix}-option`);
+
+    radios.forEach(function(radio) {
+      radio.addEventListener('change', function() {
+        labels.forEach(function(label) {
+          label.classList.remove('border-primary-dark', 'bg-blue-50');
+          label.classList.add('border-gray-200');
+        });
+        this.closest(`.${prefix}-option`).classList.remove('border-gray-200');
+        this.closest(`.${prefix}-option`).classList.add('border-primary-dark', 'bg-blue-50');
+
+        if (this.value === 'bestandspatient') {
+          bestandsContent.classList.remove('hidden');
+          neuContent.classList.add('hidden');
+        } else {
+          neuContent.classList.remove('hidden');
+          bestandsContent.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>

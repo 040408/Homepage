@@ -1,0 +1,93 @@
+---
+/**
+ * SubpageHero — Hero-Kopf für Subpages (Breadcrumb-Eyebrow + Titelblock,
+ * optional mit Bild im 50/50-Split).
+ *
+ * Bisher hatte jede Subpage ihr Hero-Markup inline; diese Komponente bündelt
+ * das Muster. Nutzt die bestehenden Klassen aus src/styles/subpage.css
+ * (subpage-hero, subpage-eyebrow*, subpage-hero-body--split/-no-image,
+ * subpage-hero-image-frame). Eingeführt mit dem EMSELLA-Redesign
+ * (Handover-2026-06-01); zunächst dort verwendet.
+ *
+ * layout:
+ *   "center"  zentrierter, bildloser Hero (Default — wie die übrigen Subpages)
+ *   "split"   50/50: Textspalte links, gerahmtes Bild rechts
+ *
+ * Breadcrumb: parentLabel/parentHref (Eltern-Link) + current (aktuelle Seite).
+ * Bild (nur layout="split"): `image` ist ein importiertes Asset (astro:assets),
+ * `imageAlt` Pflicht, `caption` optional. Slot = Titelblock (h1 + Sub/Meta).
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  parentLabel: string;
+  parentHref: string;
+  current: string;
+  layout?: 'center' | 'split';
+  image?: ImageMetadata;
+  imageAlt?: string;
+  caption?: string;
+  /** Seiteneigenes Seitenverhältnis des Bild-Rahmens (z. B. "3/2", "745/690").
+   *  Als Inline-Style gesetzt → kein globaler Konflikt zwischen Seiten. */
+  frameRatio?: string;
+  /** Spaltenaufteilung des Split-Heros (Default "1fr 1fr"; Porträts "1.5fr 1fr"). */
+  splitCols?: string;
+}
+
+const {
+  parentLabel,
+  parentHref,
+  current,
+  layout = 'center',
+  image,
+  imageAlt = '',
+  caption,
+  frameRatio,
+  splitCols,
+} = Astro.props;
+
+const hasImage = layout === 'split' && image;
+---
+
+<section class:list={['subpage-hero', { 'subpage-hero--center': layout === 'center' }]}>
+  <div class="subpage-hero-inner">
+    <div class="subpage-hero-head">
+      <nav aria-label="Brotkrumen-Navigation" class="subpage-eyebrow">
+        <span class="subpage-eyebrow-line" aria-hidden="true"></span>
+        <ol class="subpage-eyebrow-list">
+          <li><a href={parentHref}>{parentLabel}</a></li>
+          <li aria-current="page">{current}</li>
+        </ol>
+      </nav>
+    </div>
+
+    <div
+      class:list={[
+        'subpage-hero-body',
+        hasImage ? 'subpage-hero-body--split' : 'subpage-hero-body--no-image',
+      ]}
+      style={hasImage && splitCols ? `--split-cols:${splitCols}` : undefined}
+    >
+      <div class="subpage-hero-text">
+        <slot />
+      </div>
+
+      {hasImage && (
+        <div class="subpage-hero-image">
+          <div class="subpage-hero-image-frame" style={frameRatio ? `aspect-ratio:${frameRatio};min-height:auto` : undefined}>
+            <Image
+              src={image}
+              alt={imageAlt}
+              widths={[480, 760, 1040]}
+              sizes="(max-width: 900px) 90vw, 540px"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          {caption && <p class="caption">{caption}</p>}
+        </div>
+      )}
+    </div>
+  </div>
+</section>

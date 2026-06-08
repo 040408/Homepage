@@ -1,0 +1,165 @@
+---
+/**
+ * BEISPIEL: Wie man optimierte Bilder in der Hero Section verwendet
+ *
+ * Sobald Sie professionelle Fotos haben:
+ * 1. Speichern Sie dr-kurbin.jpg in src/images/
+ * 2. Uncomment die Zeilen unten
+ * 3. Ersetzen Sie das alte <img> Tag
+ */
+
+// SCHRITT 1: Image Component importieren
+import { Image } from 'astro:assets';
+
+// SCHRITT 2: Bild importieren
+// Uncomment wenn Bild vorhanden:
+// import drKurbinImage from '../images/dr-kurbin.jpg';
+---
+
+<!-- Hero Section -->
+<section class="bg-gradient-to-br from-blue-50 to-white py-20">
+  <div class="container mx-auto px-4">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+      <!-- Left Side - Text Content -->
+      <div class="space-y-6">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-navy-apobank leading-tight">
+          Ihr Urologe in Wolfratshausen
+        </h1>
+        <!-- ... rest of content ... -->
+      </div>
+
+      <!-- Right Side - Image -->
+      <div class="relative">
+        <div class="relative z-10">
+          <div class="bg-gradient-to-br from-navy-apobank to-primary p-2 rounded-2xl shadow-2xl">
+
+            <!-- ========================================
+                 ALTE VERSION (Aktuell im Einsatz)
+                 ======================================== -->
+            <img
+              src="/placeholder-doctor.jpg"
+              alt="Urologe Wolfratshausen - Dr. med. Sandra Kurbin Fachärztin für Urologie"
+              class="w-full h-auto rounded-xl object-cover"
+              style="aspect-ratio: 4/5;"
+            />
+
+            <!-- ========================================
+                 NEUE VERSION (Uncomment wenn Foto vorhanden)
+                 ======================================== -->
+            <!--
+            <Image
+              src={drKurbinImage}
+              alt="Urologe Wolfratshausen - Dr. med. Sandra Kurbin Fachärztin für Urologie"
+              width={800}
+              height={1000}
+              format="webp"
+              quality={85}
+              class="w-full h-auto rounded-xl object-cover"
+              loading="eager"
+            />
+            -->
+
+            <!--
+            Vorteile der neuen Version:
+            ✅ Automatische WebP-Konvertierung
+            ✅ JPEG Fallback für ältere Browser
+            ✅ Responsive srcset
+            ✅ 60-80% kleinere Dateigrößen
+            ✅ Bessere Performance
+            ✅ Besseres SEO-Ranking
+            -->
+
+          </div>
+        </div>
+
+        <!-- Decorative Circle -->
+        <div class="absolute -top-8 -right-8 w-32 h-32 bg-accent rounded-full opacity-20 z-0"></div>
+        <div class="absolute -bottom-8 -left-8 w-40 h-40 bg-primary rounded-full opacity-10 z-0"></div>
+
+        <!-- Trust Badge -->
+        <div class="absolute bottom-8 left-8 bg-white p-4 rounded-lg shadow-xl z-20">
+          <div class="flex items-center gap-3">
+            <div class="bg-accent text-white w-12 h-12 rounded-full flex items-center justify-center">
+              <i class="fas fa-award text-2xl"></i>
+            </div>
+            <div>
+              <div class="font-bold text-navy-apobank">Facharzt</div>
+              <div class="text-sm text-gray-600">für Urologie</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     WEITERE BEISPIELE
+     ======================================== -->
+
+<!-- Dr. Dudek Profil-Bild -->
+<!--
+---
+import drDudekImage from '../images/dr-dudek.jpg';
+---
+
+<Image
+  src={drDudekImage}
+  alt="Dr. med. Carsten Dudek - Chefarzt Urologie Klinikum Starnberg"
+  width={400}
+  height={400}
+  format="webp"
+  quality={80}
+  class="rounded-full w-full h-auto"
+  loading="lazy"
+/>
+-->
+
+<!-- EMSella Service Box -->
+<!--
+---
+import emsellaImage from '../images/emsella-behandlung.jpg';
+---
+
+<Image
+  src={emsellaImage}
+  alt="EMSella Beckenboden-Therapie München"
+  width={600}
+  height={400}
+  format="webp"
+  quality={80}
+  loading="lazy"
+  class="rounded-lg w-full h-auto object-cover"
+/>
+-->
+
+<!--
+MIGRATION WORKFLOW:
+
+1. Professionelle Fotos erstellen lassen:
+   - Dr. Kurbin Portrait (4:5 ratio, hochauflösend)
+   - Dr. Dudek Portrait (quadratisch)
+   - Praxis-Außenansicht
+   - Behandlungsräume
+   - EMSella-Gerät
+
+2. Bilder speichern in src/images/:
+   src/images/
+   ├── dr-kurbin.jpg
+   ├── dr-dudek.jpg
+   ├── praxis-aussen.jpg
+   ├── behandlungsraum.jpg
+   └── emsella.jpg
+
+3. Import-Statements hinzufügen (siehe oben)
+
+4. Alte <img> Tags durch <Image> Components ersetzen
+
+5. Build testen:
+   npm run build
+   npm run preview
+
+6. Performance prüfen mit Lighthouse
+-->

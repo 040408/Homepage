@@ -1,0 +1,1 @@
+const e=document.querySelector(".tb-root .tb-burger"),r=document.querySelector(".tb-root .tb-drawer");e&&r&&e.addEventListener("click",()=>{const t=r.classList.toggle("is-open");e.setAttribute("aria-expanded",t?"true":"false"),e.innerHTML=t?'<i class="fas fa-xmark"></i>':'<i class="fas fa-bars"></i>'});

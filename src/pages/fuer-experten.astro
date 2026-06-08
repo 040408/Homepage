@@ -1,0 +1,311 @@
+---
+// Für Fachpersonal & Überweiser — Redesign nach
+// handover_2026-06-01_Leistungs-Subpages (Quelle: quellen/Fuer-Fachpersonal.html).
+// B2B/Evidenz: Text-only-Hero, Sprung-Nav, HIFEM + Spec-Tabelle, Studien-PDFs,
+// Behandlungsprotokoll (Stats), Kontraindikationen, Kollegen-CTA (kein
+// Patienten-CTA). Kein Dudek/Starnberg. Studien-Kennzahlen = Belege, nicht Werbung.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import '../styles/subpage.css';
+
+const siteUrl = (Astro.site?.href ?? 'https://www.urologie-wor.de/').replace(/\/$/, '');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': siteUrl + '/#praxis',
+  name: 'Urologische Praxis Dr. med. Sandra Kurbin',
+  alternateName: 'Urologie Wolfratshausen – Dr. Kurbin',
+  description:
+    'Fachinformation für Überweiser zur EMSELLA®-Beckenbodentherapie (HIFEM-Technologie): klinische Evidenz, Indikationen, Behandlungsprotokoll und Kontraindikationen. Praxis Dr. Kurbin in Wolfratshausen.',
+  url: siteUrl + '/fuer-experten/',
+  telephone: '+49-8171-999499',
+  email: 'urologie@kurbin.de',
+  medicalSpecialty: 'Urology',
+  address: { '@type': 'PostalAddress', streetAddress: 'Moosbauerweg 5', addressLocality: 'Wolfratshausen', postalCode: '82515', addressRegion: 'BY', addressCountry: 'DE' },
+  areaServed: ['Wolfratshausen', 'Geretsried', 'Bad Tölz', 'Starnberg', 'Penzberg', 'Holzkirchen', 'München Süd'],
+  availableService: {
+    '@type': 'MedicalDevice',
+    name: 'BTL EMSELLA® (HIFEM-Technologie)',
+    procedureType: 'https://schema.org/NoninvasiveProcedure',
+  },
+};
+
+const STUDIEN = '/Studien';
+---
+
+<BaseLayout
+  title="Für Fachpersonal & Überweiser — EMSELLA® Evidenz | Urologie Wolfratshausen · Dr. med. Sandra Kurbin"
+  description="Fachinformation zur EMSELLA®-Beckenbodentherapie (HIFEM): klinische Studien, Indikationen, Behandlungsprotokoll und Kontraindikationen — für überweisende Ärztinnen, Ärzte und medizinisches Fachpersonal. Praxis Dr. Kurbin, Wolfratshausen."
+  breadcrumbLabel="Für Fachpersonal"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <SubpageHero parentLabel="Leistungen" parentHref="/leistungsangebot/" current="Für Fachpersonal">
+    <h1>Für Fachpersonal &amp; Überweiser</h1>
+    <p class="subpage-hero-sub">
+      Wissenschaftliche Evidenz, klinische Studien und technische Informationen zur EMSELLA®-Beckenbodentherapie — für überweisende Ärztinnen, Ärzte und medizinisches Fachpersonal.
+    </p>
+    <p class="subpage-hero-meta">HIFEM-Technologie · Peer-reviewed Studien · BTL EMSELLA®</p>
+  </SubpageHero>
+
+  <!-- ═══ JUMP-NAV (native Anker) ═══ -->
+  <nav class="jump-nav" aria-label="Abschnitts-Navigation">
+    <div class="jump-nav-inner">
+      <a href="#technologie">Technologie</a>
+      <a href="#studien">Studien</a>
+      <a href="#indikationen">Indikationen</a>
+      <a href="#protokoll">Behandlungsprotokoll</a>
+      <a href="#kontraindikationen">Kontraindikationen</a>
+    </div>
+  </nav>
+
+  <!-- ═══ TECHNOLOGIE ═══ -->
+  <section class="fx-section" id="technologie">
+    <div class="fx-inner">
+      <div class="fx-head">
+        <h2>HIFEM-Technologie<br /><span style="color:var(--g600);font-weight:500;">High-Intensity Focused Electromagnetic</span></h2>
+        <p>Nicht-invasive elektromagnetische Muskelstimulation für die Rehabilitation des Beckenbodens.</p>
+      </div>
+      <div class="fx-2col">
+        <article class="feat-card">
+          <h3>Wirkprinzip</h3>
+          <ul class="list-check">
+            <li><i class="fas fa-check"></i>Elektromagnetische Felder hoher Intensität (bis 2,5 Tesla)</li>
+            <li><i class="fas fa-check"></i>Supramaximale Muskelkontraktionen — stärker als willkürlich möglich</li>
+            <li><i class="fas fa-check"></i>Rund 11.000 Kontraktionen pro 28-minütiger Sitzung</li>
+            <li><i class="fas fa-check"></i>Penetrationstiefe bis 10 cm — erreicht den gesamten Beckenboden</li>
+            <li><i class="fas fa-check"></i>Nicht-invasiv — vollständig bekleidet, keine Elektroden oder Sonden</li>
+          </ul>
+        </article>
+        <article class="feat-card">
+          <h3>Physiologische Effekte</h3>
+          <ul class="list-check">
+            <li><i class="fas fa-check"></i><strong>Muskelhypertrophie</strong> — Zunahme der Muskelfaserdichte</li>
+            <li><i class="fas fa-check"></i><strong>Neurale Adaptation</strong> — bessere neuromuskuläre Kontrolle</li>
+            <li><i class="fas fa-check"></i><strong>Faszikuläre Remodellierung</strong> — strukturelle Verbesserung der Muskulatur</li>
+            <li><i class="fas fa-check"></i><strong>Kollagen-Stimulation</strong> — Straffung des Bindegewebes</li>
+            <li><i class="fas fa-check"></i><strong>Durchblutungsförderung</strong> — verbesserter Stoffwechsel im Beckenboden</li>
+          </ul>
+        </article>
+      </div>
+      <dl class="spec-wrap">
+        <div class="spec-cap">Technische Spezifikationen · BTL EMSELLA®</div>
+        <div class="spec-row"><dt>Magnetfeld-Stärke</dt><dd>2,5 Tesla</dd></div>
+        <div class="spec-row"><dt>Frequenzbereich</dt><dd>10 – 50 Hz</dd></div>
+        <div class="spec-row"><dt>Kontraktionen pro Sitzung</dt><dd>~ 11.000</dd></div>
+        <div class="spec-row"><dt>Sitzungsdauer</dt><dd>28 Min.</dd></div>
+        <div class="spec-row"><dt>Zertifizierung</dt><dd>FDA · CE · TÜV</dd></div>
+        <div class="spec-row"><dt>Hersteller</dt><dd>BTL Industries</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ═══ STUDIEN ═══ -->
+  <section class="fx-section" id="studien">
+    <div class="fx-inner">
+      <div class="fx-head">
+        <h2>Klinische Evidenz</h2>
+        <p>Peer-reviewed Studien zur Wirksamkeit der EMSELLA®-Therapie bei verschiedenen Indikationen.</p>
+      </div>
+      <div class="study-grid">
+        <article class="study-card">
+          <h3>Stress Urinary Incontinence in Females</h3>
+          <p class="study-meta">Alinsod et al. · Frauen mit Belastungsinkontinenz · 6 Behandlungen über 3 Wochen · Follow-up 3 Monate</p>
+          <ul>
+            <li><i class="fas fa-check"></i><strong>95 % Patientenzufriedenheit</strong> nach Behandlungsende</li>
+            <li><i class="fas fa-check"></i>Signifikante Reduktion der Inkontinenz-Episoden</li>
+            <li><i class="fas fa-check"></i>Verbesserung der Lebensqualität (QoL-Scores)</li>
+            <li><i class="fas fa-check"></i>Keine Nebenwirkungen berichtet</li>
+          </ul>
+          <a class="study-dl" href={`${STUDIEN}/Emsella_CLIN_Stress-urinary-incontinence_Alinsod_EN100.pdf`} target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i><span>Volltext-PDF herunterladen</span></a>
+        </article>
+
+        <article class="study-card">
+          <h3>Male Urinary Incontinence</h3>
+          <p class="study-meta">Azparren et al. · Männer (post-Prostatektomie, altersbedingt) · 6 Sitzungen · Follow-up 6 Monate</p>
+          <ul>
+            <li><i class="fas fa-check"></i>Signifikante Verbesserung bei männlicher Inkontinenz</li>
+            <li><i class="fas fa-check"></i>Reduktion der Pad-Nutzung nach Prostata-OP</li>
+            <li><i class="fas fa-check"></i>Nicht-invasive Alternative zu chirurgischen Eingriffen</li>
+            <li><i class="fas fa-check"></i>Anhaltende Effekte nach 6 Monaten</li>
+          </ul>
+          <a class="study-dl" href={`${STUDIEN}/Emsella_CLIN_Male-incontinence_Azparren_EN100.pdf`} target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i><span>Volltext-PDF herunterladen</span></a>
+        </article>
+
+        <article class="study-card">
+          <h3>Quality of Life in Incontinence</h3>
+          <p class="study-meta">Berenholz et al. · Einfluss auf Lebensqualität und Patientenzufriedenheit</p>
+          <ul>
+            <li><i class="fas fa-check"></i>Deutliche Verbesserung der Lebensqualität</li>
+            <li><i class="fas fa-check"></i>Mehr Selbstvertrauen und soziale Aktivität</li>
+            <li><i class="fas fa-check"></i>Reduktion von Scham und psychischer Belastung</li>
+          </ul>
+          <a class="study-dl" href={`${STUDIEN}/Emsella_CLIN_Quality-of-life-incontinence_Berenholz_EN100.pdf`} target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i><span>Volltext-PDF herunterladen</span></a>
+        </article>
+
+        <article class="study-card">
+          <h3>Long-term Efficacy</h3>
+          <p class="study-meta">Samuels et al. · Anhaltende Verbesserung der Inkontinenz-Symptome</p>
+          <ul>
+            <li><i class="fas fa-check"></i>Langfristige Wirkung wissenschaftlich nachgewiesen</li>
+            <li><i class="fas fa-check"></i>Anhaltende Verbesserung auch Monate nach Behandlung</li>
+            <li><i class="fas fa-check"></i>Hohe Compliance durch schmerzfreie Anwendung</li>
+          </ul>
+          <a class="study-dl" href={`${STUDIEN}/Emsella_CLIN_LSM_Incontinence-quality-of-life_Samuels_EN100.pdf`} target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i><span>Volltext-PDF herunterladen</span></a>
+        </article>
+      </div>
+
+      <div class="study-more">
+        <a href={`${STUDIEN}/Emsella_CLIN_JWHC_Female-sexual-dysfunction_Hlavinka_EN100.pdf`} target="_blank" rel="noopener">
+          <i class="fas fa-file-pdf"></i>
+          <span><b>Female Sexual Dysfunction · Hlavinka et al.</b>Positive Effekte auf die sexuelle Funktion bei Frauen</span>
+        </a>
+        <a href={`${STUDIEN}/Emsella_CLIN_SM_Electromyography-pelvic-muscles_Silantyeva_EN100.pdf`} target="_blank" rel="noopener">
+          <i class="fas fa-file-pdf"></i>
+          <span><b>Electromyography of Pelvic Muscles · Silantyeva et al.</b>Muskelaktivität messbar verstärkt (EMG-Daten)</span>
+        </a>
+        <a href={`${STUDIEN}/Emsella_CLIN_FPMRS_Comparative-study-HIFEM_Silantyeva_EN100.pdf`} target="_blank" rel="noopener">
+          <i class="fas fa-file-pdf"></i>
+          <span><b>Comparative Study HIFEM · Silantyeva et al.</b>HIFEM im Vergleich zu anderen Behandlungsmethoden</span>
+        </a>
+        <a href={`${STUDIEN}/Emsella_CLIN_Urinary-incontinence_Samuels_EN100.pdf`} target="_blank" rel="noopener">
+          <i class="fas fa-file-pdf"></i>
+          <span><b>Urinary Incontinence Treatment · Samuels et al.</b>Klinische Wirksamkeit bestätigt</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ INDIKATIONEN ═══ -->
+  <section class="fx-section" id="indikationen">
+    <div class="fx-inner">
+      <div class="fx-head">
+        <h2>Indikationen</h2>
+        <p>Differenziert nach Indikationsspektrum bei Frauen und Männern.</p>
+      </div>
+      <div class="fx-2col">
+        <article class="feat-card">
+          <h3>Frauen</h3>
+          <ul class="list-check">
+            <li><i class="fas fa-check"></i>Belastungsinkontinenz (Stress Urinary Incontinence, SUI)</li>
+            <li><i class="fas fa-check"></i>Dranginkontinenz (Urge Urinary Incontinence, UUI)</li>
+            <li><i class="fas fa-check"></i>Mischinkontinenz (Mixed Urinary Incontinence, MUI)</li>
+            <li><i class="fas fa-check"></i>Postpartale Beckenbodenschwäche</li>
+            <li><i class="fas fa-check"></i>Menopausale Beckenbodendysfunktion</li>
+            <li><i class="fas fa-check"></i>Sexuelle Dysfunktion (verminderte Orgasmusfähigkeit)</li>
+            <li><i class="fas fa-check"></i>Prophylaxe bei Risikofaktoren (Adipositas, familiäre Disposition)</li>
+          </ul>
+        </article>
+        <article class="feat-card">
+          <h3>Männer</h3>
+          <ul class="list-check">
+            <li><i class="fas fa-check"></i>Post-Prostatektomie-Inkontinenz (nach radikaler Prostatektomie)</li>
+            <li><i class="fas fa-check"></i>Post-TURP-Inkontinenz (nach transurethraler Resektion)</li>
+            <li><i class="fas fa-check"></i>Altersbedingte Beckenbodenschwäche</li>
+            <li><i class="fas fa-check"></i>Dranginkontinenz bei BPH (benigne Prostatahyperplasie)</li>
+            <li><i class="fas fa-check"></i>Erektile Dysfunktion (begleitend, off-label)</li>
+            <li><i class="fas fa-check"></i>Prophylaxe vor geplanter Prostata-OP</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BEHANDLUNGSPROTOKOLL ═══ -->
+  <section class="fx-section" id="protokoll">
+    <div class="fx-inner">
+      <div class="fx-head">
+        <h2>Behandlungsprotokoll</h2>
+        <p>Standard-Behandlungszyklus, individuell an die Patientin oder den Patienten angepasst.</p>
+      </div>
+      <div class="proto-stats">
+        <div class="proto-stat"><div class="num">6</div><div class="lab">Sitzungen im Standardzyklus</div></div>
+        <div class="proto-stat"><div class="num">28</div><div class="lab">Minuten pro Sitzung</div></div>
+        <div class="proto-stat"><div class="num">2×</div><div class="lab">pro Woche (empfohlene Frequenz)</div></div>
+      </div>
+      <div class="fx-2col">
+        <article class="feat-card">
+          <h3>Rahmen &amp; Patientenvorbereitung</h3>
+          <ul class="list-check">
+            <li><i class="fas fa-check"></i>Gesamtdauer ca. 3 Wochen für einen vollständigen Zyklus</li>
+            <li><i class="fas fa-check"></i>Auffrischung optional nach 6 – 12 Monaten (1 – 2 Sitzungen)</li>
+            <li><i class="fas fa-check"></i>Intensität individuell angepasst (50 – 100 % der Maximalleistung)</li>
+            <li><i class="fas fa-check"></i>Vollständig bekleidet — keine Umkleide nötig</li>
+            <li><i class="fas fa-check"></i>Entleerung der Blase vor der Behandlung empfohlen</li>
+            <li><i class="fas fa-check"></i>Kein Gel, keine Elektroden, keine Sonden</li>
+          </ul>
+        </article>
+        <article class="feat-card">
+          <h3>Behandlungsablauf</h3>
+          <ul class="list-check">
+            <li><i class="fas fa-check"></i><strong>Phase 1 (10 Min.)</strong> — Aufwärmung, niedrige Frequenz</li>
+            <li><i class="fas fa-check"></i><strong>Phase 2 (15 Min.)</strong> — maximale Intensität, supramaximale Kontraktionen</li>
+            <li><i class="fas fa-check"></i><strong>Phase 3 (3 Min.)</strong> — Cool-down, niedrige Frequenz</li>
+            <li><i class="fas fa-check"></i>Patient sitzt entspannt und angezogen auf dem Stuhl — Lesen währenddessen möglich</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ KONTRAINDIKATIONEN ═══ -->
+  <section class="fx-section" id="kontraindikationen">
+    <div class="fx-inner">
+      <div class="fx-head">
+        <h2>Kontraindikationen</h2>
+        <p>Absolute und relative Kontraindikationen für die EMSELLA®-Therapie.</p>
+      </div>
+      <div class="fx-2col">
+        <article class="feat-card">
+          <h3>Absolute Kontraindikationen</h3>
+          <ul class="list-dash">
+            <li>Schwangerschaft (alle Trimester)</li>
+            <li>Herzschrittmacher, ICD, implantierte Defibrillatoren</li>
+            <li>Metallimplantate im Beckenbereich (Hüft-TEP, Osteosynthese-Material)</li>
+            <li>Intrauterinpessar (IUP) aus Kupfer oder Metall</li>
+            <li>Aktive maligne Tumoren im Beckenbereich</li>
+            <li>Nicht kontrollierte Epilepsie</li>
+            <li>Aktive Blutungen, Menstruation (Behandlung verschieben)</li>
+          </ul>
+        </article>
+        <article class="feat-card">
+          <h3>Relative Kontraindikationen</h3>
+          <ul class="list-dash">
+            <li>Beckenboden-Prolaps &gt; Grad 2 (vorher Gynäkologie konsultieren)</li>
+            <li>Akute Harnwegsinfektionen (erst nach Ausheilung)</li>
+            <li>TVT/TVT-O-Bänder (individuelle Prüfung, meist kein Problem)</li>
+            <li>Adipositas permagna (BMI &gt; 40 — Wirkung ggf. reduziert)</li>
+            <li>Z. n. Strahlentherapie im Becken (innerhalb 6 Monate)</li>
+            <li>Neurologische Erkrankungen mit Beckenbodenaffektion (MS, Parkinson)</li>
+          </ul>
+        </article>
+      </div>
+      <article class="feat-card" style="margin-top:20px;">
+        <h3>Wichtige Hinweise</h3>
+        <ul class="list-check">
+          <li><i class="fas fa-check"></i><strong>Hormonspirale (Mirena):</strong> in der Regel kein Problem (kein Metall)</li>
+          <li><i class="fas fa-check"></i><strong>Zahn- und Brustimplantate:</strong> keine Kontraindikation (zu weit vom Behandlungsfeld entfernt)</li>
+          <li><i class="fas fa-check"></i><strong>Medikamente:</strong> keine bekannten Interaktionen, keine Anpassung nötig</li>
+          <li><i class="fas fa-check"></i><strong>Post-OP:</strong> mindestens 6 Wochen Abstand nach Beckenboden-Operationen empfohlen</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══ KOLLEGEN-CTA (kein Patienten-Termin-CTA) ═══ -->
+  <section class="colleague-cta">
+    <div class="colleague-inner">
+      <div class="colleague-text">
+        <p class="lead">Für Kolleginnen und Kollegen</p>
+        <h2>Fragen zur Therapie oder zur Patientenüberweisung?</h2>
+        <p class="body">Gerne stehe ich für Rückfragen zu Indikationen, Behandlungsverläufen und Kombinationstherapien zur Verfügung.</p>
+        <p class="sig">Dr. med. Sandra Kurbin · Fachärztin für Urologie · Wolfratshausen</p>
+      </div>
+      <div class="colleague-buttons">
+        <a href="tel:+498171999499" class="btn btn-primary"><i class="fas fa-phone"></i><span class="phone-num">+49 (0) 8171 999 499</span><span class="phone-action">Anrufen</span></a>
+        <a href="mailto:urologie@kurbin.de" class="btn btn-outline"><i class="fas fa-envelope"></i>E-Mail senden</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

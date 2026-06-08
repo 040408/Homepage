@@ -1,0 +1,492 @@
+---
+/**
+ * RezeptionLauncher — globaler Sticky-Launcher unten rechts (Astro-Komponente).
+ *
+ * Bündelt alle Kontaktwege an einer Stelle: Termin · Telefon/KI-Assistent ·
+ * Nachricht. Der KI-Telefonassistent ist der Hauptkanal; der Launcher führt
+ * ihn prominent, statt als konkurrierender vierter Kanal aufzutreten.
+ *
+ * Stammdaten kommen als Props (aus practice-data.ts gespeist) — nicht
+ * hartcodiert. Mounten nach <SiteFooter /> (site-weit via BaseLayout).
+ *
+ * Migriert vom früheren <rezeption-launcher>-Web-Component
+ * (public/components/rezeption-launcher.js); Markup + Styles sind jetzt
+ * statisch, nur die Toggle-Logik läuft als schlankes <script>.
+ *
+ * Beispielaufruf:
+ *   ---
+ *   import RezeptionLauncher from '../components/RezeptionLauncher.astro';
+ *   ---
+ *   <RezeptionLauncher phone={CONTACT.phone} tel={CONTACT.tel} />
+ *
+ * Setzt FontAwesome (global geladen) voraus.
+ */
+import { CONTACT } from '../data/practice-data';
+import PraxisChat from './PraxisChat.astro';
+
+interface Props {
+  phone?: string;      // sichtbare Rufnummer (z. B. "08171 999 499")
+  tel?: string;        // tel:-Ziel          (z. B. "+498171999499")
+  terminUrl?: string;  // Termin-Route       (Default "/termine-online/")
+  kontaktUrl?: string; // Nachricht-Route    (Default "/kontakt/")
+}
+
+const {
+  phone = CONTACT.phone,
+  tel = CONTACT.tel,
+  terminUrl = '/termine-online/',
+  kontaktUrl = '/kontakt/',
+} = Astro.props;
+---
+
+<div class="rez-fab" data-rez-launcher>
+  <div class="rez-panel" role="dialog" aria-label="Online-Rezeption" hidden>
+    <div class="rez-head">
+      <div>
+        <strong>Online-Rezeption</strong>
+        <span>Wie dürfen wir Ihnen helfen?</span>
+      </div>
+      <button class="rez-x" type="button" aria-label="Schließen">
+        <i class="fas fa-xmark"></i>
+      </button>
+    </div>
+    <div class="rez-body">
+      <button class="rez-act prim" type="button" data-rez-clickdoc>
+        <span class="rez-ic"><i class="fas fa-comments"></i></span>
+        <span class="rez-tx"><b>Praxis-Chat</b><small>Direkt im Browser chatten</small></span>
+      </button>
+      <a class="rez-act" data-rez-dup href={terminUrl}>
+        <span class="rez-ic"><i class="fas fa-calendar-check"></i></span>
+        <span class="rez-tx"><b>Termin</b><small>Online · jederzeit</small></span>
+      </a>
+      <a class="rez-act" data-rez-dup href={`tel:${tel}`}>
+        <span class="rez-ic"><i class="fas fa-headset"></i></span>
+        <span class="rez-tx"><b>{phone}</b><small>Telefonassistent nimmt sofort an</small></span>
+      </a>
+    </div>
+  </div>
+  <button class="rez-btn" type="button" aria-expanded="false" aria-label="Online-Rezeption öffnen">
+    <i class="fas fa-headset"></i><span class="rez-label">Online-Rezeption</span>
+  </button>
+</div>
+
+<!-- Consent-Dialog: ClickDoc-Online-Assistent erst nach Einwilligung laden (DSGVO). -->
+<div class="rez-consent" data-rez-consent hidden role="dialog" aria-modal="true" aria-labelledby="rez-consent-title">
+  <div class="rez-consent-card">
+    <button class="rez-consent-x" type="button" data-rez-consent-cancel aria-label="Schließen">
+      <i class="fas fa-xmark"></i>
+    </button>
+    <div class="rez-consent-ic"><i class="fas fa-comments"></i></div>
+    <h2 id="rez-consent-title">Praxis-Chat starten?</h2>
+    <p>
+      Der Online-Assistent wird von <strong>ClickDoc</strong> (assistant.clickdoc.de)
+      bereitgestellt. Beim Laden werden Ihre <strong>IP-Adresse</strong> und weitere
+      technische Daten an diesen Dienst übertragen. Weitere Informationen finden Sie in
+      unserer <a href="/datenschutz/">Datenschutzerklärung</a>.
+    </p>
+    <div class="rez-consent-btns">
+      <button class="rez-consent-accept" type="button" data-rez-consent-accept>
+        <i class="fas fa-check"></i> Zustimmen &amp; laden
+      </button>
+      <button class="rez-consent-cancel" type="button" data-rez-consent-cancel>Abbrechen</button>
+    </div>
+  </div>
+</div>
+
+<!-- In-Page-Chat-Fenster: öffnet nach Consent (kein fremder Tab). -->
+<PraxisChat />
+
+<script>
+  (function () {
+    var fab = document.querySelector('[data-rez-launcher]');
+    if (!fab || fab.dataset.rezReady) return;
+    fab.dataset.rezReady = '1';
+
+    var panel = fab.querySelector('.rez-panel');
+    var toggle = fab.querySelector('.rez-btn');
+    var toggleIcon = toggle.querySelector('i');
+    var toggleLabel = toggle.querySelector('.rez-label');
+    var closeX = fab.querySelector('.rez-x');
+    var open = false;
+
+    function setOpen(next) {
+      open = next;
+      panel.hidden = !next;
+      toggle.setAttribute('aria-expanded', String(next));
+      toggle.setAttribute('aria-label', next ? 'Online-Rezeption schließen' : 'Online-Rezeption öffnen');
+      toggleIcon.className = next ? 'fas fa-xmark' : 'fas fa-headset';
+      toggleLabel.textContent = next ? 'Schließen' : 'Online-Rezeption';
+    }
+
+    toggle.addEventListener('click', function () { setOpen(!open); });
+    closeX.addEventListener('click', function () { setOpen(false); });
+    // Termin-/Telefon-Klick (data-rez-dup) schließt das Panel; der Praxis-Chat
+    // steuert das Panel selbst über den Consent-Dialog.
+    panel.querySelectorAll('.rez-act[data-rez-dup]').forEach(function (a) {
+      a.addEventListener('click', function () { setOpen(false); });
+    });
+
+    // --- Praxis-Chat: Consent-Gate → In-Page-Chat-Fenster (statt window.open) ---
+    var consent = document.querySelector('[data-rez-consent]');
+    var clickdocBtn = panel.querySelector('[data-rez-clickdoc]');
+    var loaded = false;       // ClickDoc-Embed schon nachgeladen?
+    var consented = false;    // DSGVO-Einwilligung in dieser Session erteilt?
+
+    function openConsent() {
+      setOpen(false);          // Launcher-Panel schließen
+      consent.hidden = false;
+    }
+    function closeConsent() {
+      consent.hidden = true;
+    }
+    // Praxis-Chat-Fenster (PraxisChat.astro) öffnen — entkoppelt per Event.
+    function openChat() {
+      setOpen(false);
+      closeConsent();
+      document.dispatchEvent(new CustomEvent('praxischat:open'));
+    }
+    // Klick auf „Praxis-Chat": ohne Einwilligung Consent zeigen, sonst direkt
+    // das Fenster öffnen (Consent gilt die Session fort).
+    function startChat() {
+      if (consented) openChat();
+      else openConsent();
+    }
+    // „Zustimmen & laden": Einwilligung merken und das Fenster öffnen.
+    function acceptConsent() {
+      consented = true;
+      openChat();
+    }
+    function loadClickDoc() {
+      closeConsent();
+      if (loaded) return;
+      loaded = true;
+
+      var s = document.createElement('script');
+      s.src = 'https://assistant.clickdoc.de/embed/online-assistant-embed.min.js?identifier=f4c3faec-a57d-47a7-ad6f-f5786308895c&context=EXTERNAL_IDENTIFIER&color=FFB366&preventClose=true';
+      s.async = true;
+
+      // Sobald der native ClickDoc-Button (#or-open-assistant) im DOM erscheint,
+      // ausblenden und programmatisch öffnen, damit das Widget direkt aufgeht.
+      var observer = new MutationObserver(function (mutations, obs) {
+        var btn = document.getElementById('or-open-assistant');
+        if (btn) {
+          obs.disconnect();
+          btn.style.display = 'none';
+          btn.click();
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+
+      document.body.appendChild(s);
+    }
+
+    clickdocBtn.addEventListener('click', startChat);
+    consent.querySelector('[data-rez-consent-accept]').addEventListener('click', acceptConsent);
+    consent.querySelectorAll('[data-rez-consent-cancel]').forEach(function (el) {
+      el.addEventListener('click', closeConsent);
+    });
+    // Klick auf den Backdrop schließt.
+    consent.addEventListener('click', function (e) {
+      if (e.target === consent) closeConsent();
+    });
+
+    // Übergabe an den live ClickDoc-Assistenten: Wählt der Nutzer im Fenster ein
+    // Anliegen (oder sendet), wird der Embed consent-gated nachgeladen und die
+    // Branded Shell geschlossen — der ClickDoc-Assistent übernimmt den Dialog.
+    document.addEventListener('praxischat:engage', function () {
+      document.dispatchEvent(new CustomEvent('praxischat:close'));
+      loadClickDoc();
+    });
+
+    // Klick außerhalb schließt das Launcher-Panel.
+    document.addEventListener('click', function (e) {
+      if (open && !fab.contains(e.target)) setOpen(false);
+    });
+    // Escape schließt Panel bzw. Consent-Dialog.
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!consent.hidden) closeConsent();
+      else if (open) setOpen(false);
+    });
+  })();
+</script>
+
+<style>
+  .rez-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 60;
+  }
+  @media (max-width: 767px) {
+    /* über der Mobile-CTA-Bar */
+    .rez-fab {
+      right: 16px;
+      bottom: 74px;
+    }
+  }
+  /* Mobile = nur Praxis-Chat: Termin/Telefon sind über die .mobile-cta-Leiste
+     bereits dauerpräsent, daher im Launcher entdoppeln. html.mob ist die
+     Breakpoint-Klasse; die Media-Query als Fallback (beide für Robustheit). */
+  :global(html.mob) .rez-act[data-rez-dup] {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .rez-act[data-rez-dup] {
+      display: none;
+    }
+  }
+  .rez-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--navy, #10243d);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    padding: 13px 20px;
+    border-radius: 980px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    box-shadow: 0 10px 30px rgba(0, 40, 75, 0.28);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .rez-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 38px rgba(0, 40, 75, 0.34);
+  }
+  .rez-btn i {
+    color: var(--a, #d97706);
+    font-size: 1rem;
+  }
+  .rez-panel {
+    position: absolute;
+    right: 0;
+    bottom: 64px;
+    width: 300px;
+    max-width: calc(100vw - 32px);
+    background: #fff;
+    border: 1px solid var(--g200, #e5e7eb);
+    border-radius: 18px;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    animation: rezIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes rezIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .rez-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    background: var(--navy, #10243d);
+    color: #fff;
+  }
+  .rez-head strong {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .rez-head span {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0.82;
+    margin-top: 2px;
+  }
+  .rez-x {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 4px;
+    line-height: 1;
+  }
+  .rez-x:hover {
+    color: #fff;
+  }
+  .rez-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .rez-act {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    text-align: left;
+    text-decoration: none;
+    border: 1px solid var(--g200, #e5e7eb);
+    background: #fff;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .rez-act:hover {
+    background: var(--g50, #f5f5f4);
+    border-color: #d3d3d6;
+  }
+  .rez-act.prim {
+    background: var(--a, #d97706);
+    border-color: var(--a, #d97706);
+  }
+  .rez-act.prim:hover {
+    filter: brightness(0.96);
+  }
+  .rez-ic {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    background: rgba(16, 36, 61, 0.08);
+    color: var(--navy, #10243d);
+    font-size: 0.95rem;
+  }
+  .rez-act.prim .rez-ic {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+  .rez-tx {
+    min-width: 0;
+  }
+  .rez-tx b {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--navy, #10243d);
+    letter-spacing: -0.01em;
+  }
+  .rez-act.prim .rez-tx b {
+    color: #fff;
+  }
+  .rez-tx small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--g500, #86868b);
+    margin-top: 1px;
+  }
+  .rez-act.prim .rez-tx small {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* --- Consent-Dialog (ClickDoc) --- */
+  .rez-consent {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  .rez-consent[hidden] {
+    display: none;
+  }
+  .rez-consent-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.28);
+    padding: 32px 28px 28px;
+    text-align: center;
+    animation: rezIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .rez-consent-x {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: none;
+    border: none;
+    color: var(--g500, #86868b);
+    cursor: pointer;
+    font-size: 1.15rem;
+    padding: 4px;
+    line-height: 1;
+  }
+  .rez-consent-x:hover {
+    color: var(--navy, #10243d);
+  }
+  .rez-consent-ic {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 980px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(217, 119, 6, 0.12);
+    color: var(--a, #d97706);
+    font-size: 1.5rem;
+  }
+  .rez-consent-card h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--navy, #10243d);
+    letter-spacing: -0.01em;
+    margin: 0 0 10px;
+  }
+  .rez-consent-card p {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--g600, #4b5563);
+    margin: 0 0 20px;
+  }
+  .rez-consent-card a {
+    color: var(--navy, #10243d);
+    text-decoration: underline;
+  }
+  /* Gestapelt: die Karte ist max. 420px breit — zwei Pills nebeneinander sind
+     für das lange Label „Zustimmen & laden" zu schmal (Umbruch/ungleiche Höhen).
+     Primär (Accept) oben, volle Breite; keine row-Umschaltung. */
+  .rez-consent-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rez-consent-cancel,
+  .rez-consent-accept {
+    flex: 1;
+    padding: 13px 16px;
+    border-radius: 980px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+  }
+  .rez-consent-cancel {
+    background: #fff;
+    border: 1px solid var(--g200, #e5e7eb);
+    color: var(--g600, #4b5563);
+  }
+  .rez-consent-cancel:hover {
+    background: var(--g50, #f5f5f4);
+    border-color: #d3d3d6;
+  }
+  .rez-consent-accept {
+    background: var(--a, #d97706);
+    border: 1px solid var(--a, #d97706);
+    color: #fff;
+  }
+  .rez-consent-accept:hover {
+    filter: brightness(0.96);
+  }
+</style>

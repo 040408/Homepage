@@ -1,0 +1,136 @@
+
+---
+/**
+ * PhoneCta — Telefon-CTA-Button (Astro-Komponente).
+ *
+ * Zeigt „Jetzt anrufen" nur, wenn das Gerät tatsächlich wählen kann UND der
+ * Viewport schmal ist (<768px) — sonst die Rufnummer. Telefon-Icon wie gehabt.
+ * Stil pixelgleich zu <primary-cta-button> bzw. dem blauen Hero-Sekundärbutton
+ * (gleiche Höhe, 41px; Border als inset box-shadow, zählt nicht zur Höhe).
+ *
+ * variant:
+ *   "secondary" (Default)  blau — wie der Sekundärbutton im Hero
+ *   "primary"              bernstein/amber — wie <primary-cta-button>
+ *
+ * Die Label-Umschaltung läuft per CSS:
+ *   - Viewport-Teil:  @media (max-width: 767px)
+ *   - Geräte-Teil:    html.can-call  (gesetzt von /js/device.js bzw. unten)
+ * Beide Bedingungen müssen erfüllt sein. Standard (kein can-call / breit) =
+ * Rufnummer — universell gültig, auf Telefonen ebenfalls wählbar.
+ *
+ * Beispielaufruf:
+ *   ---
+ *   import PhoneCta from '../components/PhoneCta.astro';
+ *   ---
+ *   <PhoneCta />                       <!-- sekundär (blau), Default -->
+ *   <PhoneCta variant="primary" />     <!-- bernstein/amber -->
+ */
+import { CONTACT } from '../data/practice-data';
+
+interface Props {
+  variant?: 'primary' | 'secondary';
+  number?: string;   // sichtbare Rufnummer
+  tel?: string;      // tel:-Ziel
+  label?: string;    // Mobil-Label
+  class?: string;
+}
+
+const {
+  variant = 'secondary',
+  number = CONTACT.phoneDisplay,
+  tel = `tel:${CONTACT.tel}`,
+  label = 'Anrufen',
+  class: className,
+} = Astro.props;
+---
+
+<a
+  class:list={['pcta', `pcta--${variant}`, className]}
+  href={tel}
+  aria-label={`Anrufen: ${number}`}
+>
+  <i class="fas fa-phone" aria-hidden="true"></i>
+  <span class="pcta__num">{number}</span>
+  <span class="pcta__action">{label}</span>
+</a>
+
+<script>
+  // Setzt html.can-call / html.no-call (idempotent; nutzt window.canCallPhone
+  // aus /js/device.js, falls geladen, sonst ein schlanker Fallback). Damit
+  // funktioniert der Label-Wechsel auch ohne separat eingebundenes device.js.
+  (function () {
+    var de = document.documentElement;
+    if (de.classList.contains('can-call') || de.classList.contains('no-call')) return;
+    var fn = (window as any).canCallPhone;
+    var canCall = typeof fn === 'function'
+      ? fn()
+      : /Android.*Mobile|iPhone|iPod|Windows Phone|webOS|BlackBerry|BB10|Opera Mini|IEMobile/i.test(navigator.userAgent);
+    de.classList.toggle('can-call', canCall);
+    de.classList.toggle('no-call', !canCall);
+  })();
+</script>
+
+<style>
+  .pcta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1;
+    padding: 13px 26px;
+    border-radius: 9999px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .pcta i {
+    font-size: 0.85em;
+  }
+
+  /* primär (amber) — wie <primary-cta-button> / .btn-primary */
+  .pcta--primary {
+    background: var(--a, #d97706);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(217, 119, 6, 0.2);
+  }
+  .pcta--primary:hover {
+    background: var(--ad, #b85800);
+    box-shadow: 0 10px 24px rgba(217, 119, 6, 0.32);
+    transform: translateY(-1px);
+  }
+
+  /* sekundär (blau) — Tinted Soft-Blue-Familie: --ps Fill + Hairline, kein Schatten.
+     padding 12×25 (statt 13×26) kompensiert den 1px-Border -> gleiche Höhe wie primär. */
+  .pcta--secondary {
+    background: var(--ps, #eff8fb);
+    color: var(--navy, #10243d);
+    border: 1px solid rgba(126, 196, 219, 0.32);
+    padding: 12px 25px;
+    box-shadow: none;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+  .pcta--secondary:hover {
+    background: #dbeef5;
+    border-color: rgba(126, 196, 219, 0.55);
+    transform: translateY(-1px);
+  }
+  .pcta--secondary i {
+    color: var(--pd, #0e7c8c);
+  }
+
+  /* Label-Wechsel: Standard = Nummer; „Jetzt anrufen" nur bei can-call UND schmal */
+  .pcta__action {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    :global(html.can-call) .pcta__action {
+      display: inline;
+    }
+    :global(html.can-call) .pcta__num {
+      display: none;
+    }
+  }
+</style>

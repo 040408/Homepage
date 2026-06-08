@@ -1,0 +1,610 @@
+/* ============================================================
+   Subpage-Komponenten-CSS — portiert aus dem Handover
+   (Subpage Template.html). Tokens/Glass liegen in global.css.
+   Section-Rhythmus: main > *:nth-child(odd|even).
+   ============================================================ */
+/* ────────────────────────────────────────────────────────────
+   AUTOMATISCHER SECTION-RHYTHMUS — weiß / grau alternierend
+   Sections lesen --section-bg, das per nth-child gesetzt wird.
+   Funktioniert auch durch Custom Elements (display:contents).
+──────────────────────────────────────────────────────────── */
+/* In Astro liegt der Content in BaseLayouts <main id="main-content">, dessen
+   erstes Kind die Breadcrumb-<nav> ist. Darum nth-of-type(section) statt
+   nth-child — zählt nur die Sektionen, Hero = Section 1 = weiß. */
+#main-content > section:nth-of-type(odd)  { --section-bg: var(--bg); }
+#main-content > section:nth-of-type(even) { --section-bg: var(--g50); }
+
+/* ────────────────────────────────────────────────────────────
+   2. SUBPAGE HERO — kompakt, ruhig, editorial
+──────────────────────────────────────────────────────────── */
+.subpage-hero{background:var(--section-bg,#fff);padding:clamp(28px,4vw,56px) var(--px) clamp(32px,5vw,56px);border-bottom:1px solid var(--g100);}
+.subpage-hero-inner{max-width:1100px;margin:0 auto;}
+.subpage-hero-head{margin-bottom:clamp(24px,3vw,36px);}
+/* Breadcrumb-Eyebrow im Template-Stil (— LEISTUNGEN › AKTUELL) */
+.subpage-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:0.78125rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.1em;}
+.subpage-eyebrow-line{display:inline-block;width:28px;height:2px;background:var(--pd);border-radius:1px;}
+.subpage-eyebrow-list{display:flex;align-items:center;gap:10px;list-style:none;margin:0;padding:0;}
+.subpage-eyebrow-list li{display:flex;align-items:center;gap:10px;}
+.subpage-eyebrow-list li + li::before{content:"\203a";color:var(--g300);font-weight:400;}
+.subpage-eyebrow a{color:var(--g500);font-weight:600;transition:color .15s;}
+.subpage-eyebrow a:hover{color:var(--pd);}
+.subpage-eyebrow [aria-current="page"]{color:var(--pd);}
+/* Template-Seiten nutzen den Hero-Eyebrow statt der BaseLayout-Breadcrumb */
+#main-content > nav[aria-label="Breadcrumb"]{display:none;}
+.subpage-hero-body{display:grid;grid-template-columns:1.6fr 1fr;gap:64px;align-items:stretch;}
+.subpage-hero-text{min-width:0;display:flex;flex-direction:column;justify-content:center;}
+.subpage-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:0.78125rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.1em;}
+.subpage-eyebrow-line{display:inline-block;width:28px;height:2px;background:var(--pd);border-radius:1px;}
+.subpage-eyebrow-list{display:flex;align-items:center;gap:10px;list-style:none;margin:0;padding:0;}
+.subpage-eyebrow-list li{display:flex;align-items:center;gap:10px;}
+.subpage-eyebrow-list li + li::before{content:"›";color:var(--g300);font-weight:400;}
+.subpage-eyebrow a{color:var(--g500);font-weight:600;transition:color .15s;}
+.subpage-eyebrow a:hover{color:var(--pd);}
+.subpage-eyebrow [aria-current="page"]{color:var(--pd);}
+.subpage-hero h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:600;color:var(--navy);letter-spacing:-0.025em;line-height:1.08;margin-bottom:18px;}
+.subpage-hero-sub{font-size:clamp(1.0625rem,1.4vw,1.25rem);color:#1d1d1f;line-height:1.55;margin-bottom:18px;max-width:520px;font-weight:400;letter-spacing:-0.005em;}/* 55+-Typo-Baseline: Lead 17–18px (Handover-2026-06-01 Feinschliff) */
+.subpage-hero-meta{font-size:0.8125rem;color:var(--g500);line-height:1.7;}
+.subpage-hero-image{display:grid;grid-template-rows:1fr auto;gap:12px;min-height:0;}
+.subpage-hero-image-frame{position:relative;min-height:0;border-radius:8px;overflow:hidden;border:1px solid rgba(0,0,0,0.06);box-shadow:0 1px 2px rgba(0,0,0,0.04);}/* Framed Print */
+.subpage-hero-image-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.subpage-hero-image .caption{font-size:0.75rem;color:var(--g500);letter-spacing:-0.005em;margin:0;}
+
+@media(max-width:900px){
+  .subpage-hero-body{grid-template-columns:1fr;gap:36px;}
+  .subpage-hero-image{max-width:480px;margin:0 auto;}
+  .subpage-hero-image-frame{aspect-ratio:4/3;}
+}
+
+/* Custom element wrapper — kein eigener Layout-Beitrag */
+subpage-hero{display:contents;}
+/* Variante ohne Bild: Text-Spalte voll */
+.subpage-hero-body--no-image{grid-template-columns:1fr;}
+.subpage-hero-body--no-image .subpage-hero-text{max-width:780px;}
+/* Einspaltige Lead-Section (Fließtext ohne Seiten-Aside) */
+.lead-section--single .lead-inner{grid-template-columns:1fr;max-width:820px;}
+/* Generische Inhalts-Sektion (Formular-/Karten-Seiten: Rhythmus + Padding,
+   bestehender Block bleibt funktional unverändert darin) */
+.subpage-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,#fff);}
+.subpage-inner{max-width:1100px;margin:0 auto;}
+/* Tabellen im Fließtext (z. B. Tech-Specs auf fuer-experten) */
+.lead-text table{width:100%;border-collapse:collapse;font-size:0.9375rem;margin:8px 0;}
+.lead-text th,.lead-text td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--g200);color:var(--g700);}
+.lead-text th{font-weight:700;color:var(--navy);}
+/* Zentrierter, bildloser Hero (wie Terminvereinbarung im Handover).
+   Breadcrumb-Eyebrow bleibt bewusst linksbündig. */
+.subpage-hero--center .subpage-hero-text{max-width:780px;margin:0 auto;text-align:center;}
+.subpage-hero--center .subpage-hero-sub{margin-left:auto;margin-right:auto;}
+/* Variante 50/50: Bild nimmt halbe Seite. Spalten via Custom-Property, damit
+   ein optionaler Inline-Wert (SubpageHero splitCols -> --split-cols) nur die
+   Variable setzt und die Mobil-Kollaps-Regel unten (echte grid-template-columns)
+   ihn nicht aushebelt. */
+.subpage-hero-body--split{grid-template-columns:var(--split-cols, 1fr 1fr);}
+/* Mobil stapeln — Regel MUSS nach der --split-Deklaration stehen, sonst gewinnt
+   --split (gleiche Spezifität) und der Hero bleibt 2-spaltig. grid-template-columns
+   (nicht --split-cols), damit auch Inline-splitCols-Heros kollabieren. */
+@media(max-width:900px){.subpage-hero-body--split{grid-template-columns:1fr;}}
+
+
+/* ────────────────────────────────────────────────────────────
+   3. LEAD SECTION — 2 Spalten: Lead-Text + Side-Card
+──────────────────────────────────────────────────────────── */
+.lead-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,#fff);}
+.lead-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr;gap:64px;align-items:start;}
+.lead-text h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:var(--navy);letter-spacing:-0.022em;line-height:1.2;margin-bottom:20px;max-width:560px;}
+.lead-text p{font-size:1rem;color:var(--g700);line-height:1.75;margin-bottom:16px;}
+.lead-text p:last-child{margin-bottom:0;}
+.lead-text strong{color:var(--navy);}
+.lead-side{background:var(--ps);border:1px solid rgba(126,196,219,0.2);border-radius:12px;padding:20px 22px;}
+.lead-side h4{font-size:0.78125rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;}
+.lead-side ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.lead-side li{display:flex;gap:10px;font-size:0.875rem;color:var(--g700);line-height:1.55;}
+.lead-side li i{color:var(--p);font-size:0.7rem;margin-top:6px;flex-shrink:0;font-weight:700;}
+
+@media(max-width:900px){
+  .lead-inner{grid-template-columns:1fr;gap:32px;}
+}
+
+/* ────────────────────────────────────────────────────────────
+   4. IMAGE + TEXT ALTERNIEREND — editorialer Rhythmus
+──────────────────────────────────────────────────────────── */
+.alt-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,var(--g50));}
+.alt-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:64px;}
+.alt-block{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.alt-block.reverse{direction:rtl;}
+.alt-block.reverse > *{direction:ltr;}
+.alt-block h3{font-size:1.25rem;font-weight:700;color:var(--navy);margin-bottom:12px;letter-spacing:-0.015em;}
+.alt-block p{font-size:0.9375rem;color:var(--g600);line-height:1.75;margin-bottom:12px;}
+.alt-block p:last-child{margin-bottom:0;}
+.alt-block strong{color:var(--navy);}
+.alt-block img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 1px 2px rgba(0,0,0,0.04);display:block;}/* Framed Print */
+
+@media(max-width:900px){
+  .alt-block, .alt-block.reverse{grid-template-columns:1fr;gap:24px;direction:ltr;}
+}
+
+/* Tile-Grid styling lives in accent-tiles.js (Custom Element + CSS injection) */
+
+
+/* ────────────────────────────────────────────────────────────
+   6. HINT-BOX — var(--ps) für semantische Hinweise
+──────────────────────────────────────────────────────────── */
+.hint{background:var(--ps);border:1px solid rgba(126,196,219,0.22);border-radius:14px;padding:24px 28px;display:flex;gap:18px;align-items:flex-start;font-size:0.9375rem;color:var(--navy);line-height:1.7;}
+.hint i{color:var(--pd);font-size:1.05rem;margin-top:2px;flex-shrink:0;}
+.hint strong{color:var(--navy);font-weight:700;}
+.tiles-hint{margin-top:32px;max-width:800px;margin-left:auto;margin-right:auto;}
+
+/* ────────────────────────────────────────────────────────────
+   7. FAQ — native <details>, kein JS
+──────────────────────────────────────────────────────────── */
+.faq-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,#fff);}
+.faq-inner{max-width:800px;margin:0 auto;}
+.faq-header{margin-bottom:28px;}
+.faq-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.faq-eyebrow-line{display:inline-block;width:28px;height:2px;background:var(--pd);border-radius:1px;}
+.faq-eyebrow span{font-size:0.78125rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.1em;}
+.faq-header h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:var(--navy);letter-spacing:-0.022em;line-height:1.15;}
+.faq-list{display:flex;flex-direction:column;}
+.faq-item{border-top:1px solid rgba(17,24,39,0.1);}
+.faq-item:first-child{border-top:none;}
+.faq-item summary{padding:18px 0;font-size:1rem;font-weight:600;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;list-style:none;letter-spacing:-0.005em;line-height:1.5;}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary::after{content:"\f067";font-family:"Font Awesome 6 Free";font-weight:300;color:var(--navy);font-size:0.95rem;flex-shrink:0;margin-top:4px;width:24px;text-align:center;}
+.faq-item[open] summary::after{content:"\f068";}
+.faq-item-body{padding:0 48px 18px 0;font-size:1rem;color:var(--g600);line-height:1.75;}
+.faq-item-body p{margin-bottom:10px;}
+.faq-item-body p:last-child{margin-bottom:0;}
+
+/* ────────────────────────────────────────────────────────────
+   8. CTA CLOSER — kompakte Schluss-CTA-Box (kein Navy-Vollbild)
+──────────────────────────────────────────────────────────── */
+.cta-closer{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,var(--g50));}
+.cta-closer-inner{max-width:900px;margin:0 auto;background:#fff;border:1px solid var(--g200);border-radius:18px;padding:24px 28px;display:flex;gap:32px;align-items:center;flex-wrap:wrap;justify-content:space-between;}
+.cta-closer-text{flex:1 1 320px;min-width:0;}
+.cta-closer-text p.lead{font-size:0.78125rem;font-weight:700;color:var(--pd);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;}
+.cta-closer-text h2{font-size:1.25rem;font-weight:600;color:var(--navy);letter-spacing:-0.015em;line-height:1.3;margin-bottom:4px;}
+.cta-closer-text p.body{font-size:0.875rem;color:var(--g600);line-height:1.55;}
+.cta-buttons{display:flex;gap:10px;flex-wrap:wrap;}
+/* Mobile-v3: CTA-Paar 2 gleiche Spalten, volle Breite (kein Stapeln) */
+@media(max-width:767px){
+  .cta-buttons{width:100%;}
+  .cta-buttons > a{width:100%;order:2;}
+  /* Hierarchie: Termin (primary) links, Anrufen (.pcta/.btn-outline) rechts */
+  .cta-buttons > a.btn-primary{order:1;}
+  /* 2-Spalten nur bei ≥2 Buttons; einzelner Button bleibt volle Breite */
+  .cta-buttons:has(> a + a){display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+}
+/* Kollegen-CTA (fuer-experten) analog */
+@media(max-width:767px){
+  .colleague-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;}
+  .colleague-buttons > a{width:100%;}
+}
+
+/* ── Buttons (gleiches System wie Landing Page) ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;border-radius:9999px;border:none;cursor:pointer;transition:all .25s;font-size:0.9375rem;padding:13px 26px;font-family:inherit;text-decoration:none;}
+.btn-primary{background:var(--a);color:#fff;box-shadow:0 4px 14px rgba(217,119,6,0.2);}
+.btn-primary:hover{background:var(--ad);box-shadow:0 10px 24px rgba(217,119,6,0.32);transform:translateY(-1px);}
+/* Tinted Sekundär-CTA (Soft-Blue-Familie): --ps Fill + Hairline, kein Schatten.
+   padding 12px 25px kompensiert den 1px-Border -> gleiche Außenmaße wie .btn-primary. */
+.btn-outline{background:var(--ps);color:var(--navy);border:1px solid rgba(126,196,219,0.32);box-shadow:none;padding:12px 25px;transition:background .18s ease,border-color .18s ease,transform .18s ease;}
+.btn-outline:hover{background:#dbeef5;border-color:rgba(126,196,219,0.55);transform:translateY(-1px);}
+.btn i{font-size:0.85em;}
+.btn-outline i{color:var(--pd);}
+
+/* Phone CTA: Number on desktop, "Jetzt Anrufen" on mobile */
+.phone-num{display:inline;}
+.phone-action{display:none;}
+@media(max-width:767px){.phone-num{display:none;} .phone-action{display:inline;}}
+
+/* Accent-Tiles (im Mockup von accent-tiles.js injiziert) */
+.accent-tiles-head{text-align:center;margin-bottom:36px;}
+/* Section-Headings, die im Template auf Basis-h2 bauten (Navy, apple-Stil) */
+.accent-tiles-head h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:var(--navy);letter-spacing:-0.022em;line-height:1.2;margin:0;}
+.accent-tiles-intro{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--g600);line-height:1.5;max-width:680px;margin:14px auto 0;}
+.tiles-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,var(--g50));}
+.tiles-inner{max-width:1100px;margin:0 auto;}
+.tiles-section .hint{margin-top:24px;}
+/* 2-Spalten-Grid (z. B. EMSELLA Vorher/Nachher); war zuvor nur in landing.css */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:560px){.grid-2{grid-template-columns:1fr;}}
+.tiles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.tiles-grid .tile{background:#fff;border:1px solid var(--g200);border-radius:14px;padding:20px 22px;position:relative;}
+.tiles-grid .tile::before{content:"";position:absolute;top:0;left:0;width:36px;height:2px;background:var(--p);transition:width .25s var(--ease);}
+.tiles-grid .tile:hover::before{width:64px;}
+.tiles-grid .tile h3{font-size:1.0625rem;line-height:1.35;font-weight:700;color:var(--navy);margin:6px 0 6px;letter-spacing:-0.01em;}/* 17px — Typografie 55+ */
+.tiles-grid .tile p{font-size:0.9375rem;color:var(--g600);line-height:1.6;}/* 15px — Typografie 55+ */
+/* Keyword-Pills in Verfahren-Tiles (Diagnostik) — markenkonform: --pd auf --ps,
+   Hairline. <li>-basiert. (Die alte graue span-Variante war ungenutzt.) */
+.tile-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;}
+.tile-tags li{font-size:0.8125rem;font-weight:600;color:var(--pd);background:var(--ps);border:1px solid rgba(126,196,219,0.32);border-radius:9999px;padding:5px 13px;letter-spacing:-0.005em;line-height:1.3;}
+/* 3-Spalten-Variante des Tile-Grids (Diagnostik: 6 Verfahren) */
+.tiles-grid--3{grid-template-columns:repeat(3,1fr);}
+@media(max-width:900px){.tiles-grid--3{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.tiles-grid--3{grid-template-columns:1fr;}}
+@media(max-width:900px){.tiles-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.tiles-grid{grid-template-columns:1fr;}}
+
+/* ════════════════════════════════════════════════════════════
+   Legal/Doc-Template (Datenschutz, Impressum) — portiert aus
+   handover_2026-05-25/reference/Datenschutzerklaerung.html.
+   Rechtstext bleibt weiß (lesen statt scannen).
+   ════════════════════════════════════════════════════════════ */
+.doc-body{background:var(--bg);padding:clamp(40px,6vw,72px) var(--px);}
+.doc-inner{max-width:820px;margin:0 auto;}
+.doc-meta{display:flex;align-items:center;gap:10px;font-size:0.75rem;color:var(--g500);margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--g200);letter-spacing:.005em;}
+.doc-meta strong{color:var(--g700);font-weight:600;}
+.doc-meta i{color:var(--p);font-size:0.85em;}
+.doc-meta .sep{color:var(--g300);}
+.doc-controller{background:var(--ps);border:1px solid rgba(126,196,219,0.22);border-radius:14px;padding:20px 22px;margin-bottom:40px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;}
+.doc-controller-icon{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--pd);font-size:0.95rem;flex-shrink:0;border:1px solid rgba(126,196,219,0.3);}
+.doc-controller-body h4{font-size:0.78125rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;}
+.doc-controller-body .name{font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:6px;letter-spacing:-0.005em;}
+.doc-controller-body address{font-style:normal;font-size:0.875rem;color:var(--g700);line-height:1.65;}
+.doc-controller-body address a{color:var(--pd);transition:color .15s;}
+.doc-controller-body address a:hover{color:var(--navy);}
+.doc-toc{background:#fff;border:1px solid var(--g200);border-radius:14px;padding:20px 22px;margin-bottom:56px;}
+.doc-toc h4{font-size:0.78125rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;}
+.doc-toc ol{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 24px;counter-reset:toc;}
+.doc-toc ol > li{counter-increment:toc;font-size:0.875rem;line-height:1.5;}
+.doc-toc ol > li::before{content:counter(toc,decimal-leading-zero);color:var(--g300);font-weight:600;font-variant-numeric:tabular-nums;margin-right:10px;font-size:0.75rem;}
+.doc-toc a{color:var(--g700);transition:color .15s;border-bottom:1px solid transparent;}
+.doc-toc a:hover{color:var(--pd);border-bottom-color:var(--pd);}
+.doc-section{margin-top:48px;scroll-margin-top:80px;}
+.doc-section:first-of-type{margin-top:0;}
+.doc-section-num{display:inline-block;font-size:0.78125rem;font-weight:700;color:var(--pd);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;font-variant-numeric:tabular-nums;}
+.doc-section > h2{font-size:clamp(1.25rem,2.2vw,1.5rem);font-weight:600;color:var(--navy);letter-spacing:-0.018em;line-height:1.25;margin-bottom:18px;max-width:680px;}
+.doc-section > h3{font-size:1rem;font-weight:600;color:var(--navy);margin-top:24px;margin-bottom:10px;letter-spacing:-0.005em;}
+.doc-section p{font-size:0.9375rem;color:var(--g700);line-height:1.75;margin-bottom:14px;max-width:680px;}
+.doc-section p:last-child{margin-bottom:0;}
+.doc-section strong{color:var(--navy);font-weight:600;}
+.doc-section ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin:8px 0 14px;max-width:680px;}
+.doc-section ul li{position:relative;padding-left:18px;font-size:0.9375rem;color:var(--g700);line-height:1.7;}
+.doc-section ul li::before{content:"";position:absolute;left:0;top:0.65em;width:6px;height:2px;background:var(--p);border-radius:1px;}
+.doc-section a{color:var(--pd);border-bottom:1px solid rgba(14,124,140,0.25);transition:border-color .15s,color .15s;}
+.doc-section a:hover{color:var(--navy);border-bottom-color:var(--navy);}
+.doc-hint{background:var(--ps);border:1px solid rgba(126,196,219,0.22);border-radius:14px;padding:20px 22px;margin:16px 0 0;font-size:0.9375rem;color:var(--navy);line-height:1.7;display:flex;gap:14px;align-items:flex-start;max-width:680px;}
+.doc-hint i{color:var(--pd);font-size:1rem;margin-top:3px;flex-shrink:0;}
+.doc-hint strong{color:var(--navy);font-weight:700;}
+.doc-hint p{margin:0 0 8px;color:var(--navy);max-width:none;font-size:0.9375rem;line-height:1.7;}
+.doc-hint p:last-child{margin-bottom:0;}
+@media(max-width:560px){.doc-toc ol{grid-template-columns:1fr;}.doc-controller{grid-template-columns:1fr;}}
+
+/* ════════════════════════════════════════════════════════════════════
+   LEISTUNGSANGEBOT-/Directory-Subpage — neue kanonische Bausteine
+   (portiert aus handover_2026-05-29 Leistungsangebot.html). Tokens aus
+   global.css. Foto-Sprache = Framed Print (radius 8, Hairline, 0 1px 2px).
+   ════════════════════════════════════════════════════════════════════ */
+
+/* Zentrierter Section-Header (Pattern A) + Eyebrow */
+.head-c{text-align:center;}
+.sec-label{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.head-c .sec-label{justify-content:center;}
+.sec-label .rule{display:inline-block;width:28px;height:2px;background:var(--pd);border-radius:1px;flex-shrink:0;}
+.sec-label .txt{font-size:0.78125rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.1em;}/* 12.5px — Typografie 55+ */
+
+/* Foto-Band — ruhiger Editorial-Banner zwischen Hero und Lead (3:1) */
+.photo-band{padding:clamp(8px,2vw,20px) var(--px) clamp(18px,2.5vw,28px);background:var(--bg);}
+.photo-band-inner{max-width:1100px;margin:0 auto;}
+.photo-band img{width:100%;aspect-ratio:3/1;object-fit:cover;object-position:center 42%;border-radius:8px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 1px 2px rgba(0,0,0,0.04);display:block;}
+.photo-band figcaption{margin-top:10px;font-size:0.8125rem;color:var(--g500);letter-spacing:-0.005em;}
+@media(max-width:760px){.photo-band img{aspect-ratio:16/9;}}
+
+/* Lead-Intro (einspaltig, zentriert) + Cormorant-Italic-Pull-Quote */
+.lead-section--single .lead-text{max-width:820px;margin:0 auto;text-align:center;}
+.lead-section--single .lead-text p{font-size:1.0625rem;color:var(--g700);line-height:1.75;margin-bottom:16px;}
+.lead-section--single .lead-text p:last-child{margin-bottom:0;}
+.lead-section--single .lead-text strong{color:var(--navy);font-weight:600;}
+.lead-section--single .lead-text a{color:var(--pd);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:rgba(14,124,140,0.32);transition:text-decoration-color .15s;}
+.lead-section--single .lead-text a:hover{text-decoration-color:var(--pd);}
+.lead-accent{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.625rem,2.6vw,2.0625rem);line-height:1.3;color:var(--navy);letter-spacing:0;max-width:760px;margin:40px auto 8px;hyphens:manual;}
+
+/* Service-Card-Grid — Sprung-Nav + tile-grid--rich */
+.svc-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,var(--g50));}
+.svc-inner{max-width:1100px;margin:0 auto;}
+.svc-header{margin-bottom:clamp(32px,4vw,44px);}
+.svc-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px;}
+.svc-jump a{font-size:0.8125rem;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--g200);border-radius:9999px;padding:7px 15px;letter-spacing:-0.005em;transition:background .18s ease,border-color .18s ease,color .18s ease;}
+.svc-jump a:hover{background:var(--ps);border-color:rgba(126,196,219,0.55);color:var(--pd);}
+.tile-grid__item[id]{scroll-margin-top:96px;}
+
+/* tile-grid (kanonisch) + --rich-Variante (Navigations-Modus) */
+.tile-grid{--tg-accent:var(--p);--tg-term:var(--navy);--tg-desc:var(--g600);--tg-border:var(--g200);--tg-bg-hover:var(--bg2);--tg-cols:4;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--tg-cols),1fr);}
+.tile-grid__item{display:flex;}
+.tile-grid__inner{position:relative;flex:1;background:#fff;padding:30px 22px 20px;text-decoration:none;transition:background .2s var(--ease,ease);}
+.tile-grid__inner::before{content:"";position:absolute;top:0;left:0;width:36px;height:2px;background:var(--tg-accent);transition:width .25s var(--ease,ease);}
+.tile-grid__item:hover .tile-grid__inner::before{width:64px;}
+.tile-grid__term{margin:0 0 6px;font-size:1.0625rem;line-height:1.35;font-weight:700;letter-spacing:-0.01em;color:var(--tg-term);}
+.tile-grid__desc{margin:0;font-size:0.9375rem;line-height:1.6;color:var(--tg-desc);}
+.tile-grid--cards{gap:16px;}
+.tile-grid--cards .tile-grid__inner{border:1px solid var(--tg-border);border-radius:14px;}
+.tile-grid--cards a.tile-grid__inner:hover{background:var(--tg-bg-hover);}
+.tile-grid--rich .tile-grid__inner{display:flex;flex-direction:column;padding:24px 28px;box-shadow:0 1px 2px rgba(0,0,0,0.04);}
+.tile-grid--rich .tile-grid__term{font-size:1.1875rem;line-height:1.3;margin-bottom:8px;letter-spacing:-0.015em;}
+.tile-grid__pitch{font-size:0.9375rem;color:var(--navy);font-weight:600;line-height:1.5;margin:0 0 12px;}
+.tile-grid--rich .tile-grid__desc{margin-bottom:16px;line-height:1.7;}
+.tile-grid__tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;}
+.tile-grid__tag{font-size:0.8125rem;font-weight:600;color:var(--pd);background:var(--ps);border:1px solid rgba(126,196,219,0.32);border-radius:9999px;padding:5px 13px;letter-spacing:-0.005em;}
+.tile-grid__more{margin-top:auto;display:inline-flex;align-items:center;gap:7px;font-size:0.875rem;font-weight:700;color:var(--pd);letter-spacing:-0.005em;transition:gap .2s var(--ease,ease);}
+.tile-grid__more i{font-size:0.75em;transition:transform .2s var(--ease,ease);}
+.tile-grid__item:hover .tile-grid__more{gap:11px;}
+.tile-grid__item:hover .tile-grid__more i{transform:translateX(2px);}
+/* Mobil 1-spaltig direkt über grid-template-columns — NICHT über --tg-cols,
+   da der Inline-Wert style="--tg-cols:2" am <ul> die Variable aushebelt. */
+@media(max-width:760px){.tile-grid--rich{grid-template-columns:1fr;}}
+
+/* Abrechnung & Versicherung — 3 Info-Karten (Akzentlinie-Familie) */
+.billing-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,#fff);}
+.billing-inner{max-width:1100px;margin:0 auto;}
+.billing-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.billing-card{position:relative;background:#fff;border:1px solid var(--g200);border-radius:14px;padding:24px 28px;box-shadow:0 1px 2px rgba(0,0,0,0.04);}
+.billing-card::before{content:"";position:absolute;top:0;left:0;width:36px;height:2px;background:var(--p);}
+.billing-card__title{font-size:1.0625rem;font-weight:700;color:var(--navy);letter-spacing:-0.01em;margin-bottom:8px;}
+.billing-card__body{font-size:0.9375rem;color:var(--g600);line-height:1.7;}
+@media(max-width:760px){.billing-grid{grid-template-columns:1fr;}}
+
+/* FAQ — Abschluss-Hairline unten + Inline-Link-Stil in Antworten */
+.faq-list{border-bottom:1px solid rgba(17,24,39,0.1);}
+.faq-item-body a{color:var(--pd);font-weight:600;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;text-decoration-color:rgba(14,124,140,0.32);}
+.faq-item-body a:hover{text-decoration-color:var(--pd);}
+
+/* Notfall-Hinweis — zentrierte Hint-Box (var(--ps)) */
+.notfall-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,#fff);}
+.notfall-inner{max-width:1100px;margin:0 auto;}
+.notfall-box{background:var(--ps);border:1px solid rgba(126,196,219,0.22);border-radius:14px;padding:24px 28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center;}
+.notfall-text h3{font-size:1.0625rem;font-weight:700;color:var(--navy);margin-bottom:4px;letter-spacing:-0.01em;}
+.notfall-text p{font-size:0.9375rem;color:var(--g700);line-height:1.6;}
+
+/* ═══════════════════════════════════════════════════════════════════
+   EMSELLA-Redesign (Handover-2026-06-01) — Sektionen, die im bisherigen
+   Subpage-Template fehlten. 1:1 aus reference/EMSELLA.html portiert.
+   Bestehende Klassen (lead-section, alt-section, faq-section, cta-closer,
+   hint, subpage-hero-*) werden wiederverwendet, nicht dupliziert.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Split-Hero mit Bild: oben ausrichten, Gerät vollständig zeigen. Das konkrete
+   Seitenverhältnis kommt pro Seite über die SubpageHero-Prop `frameRatio`
+   (Inline-Style) — kein globaler Ratio-Zwang, da Seiten unterschiedliche Crops
+   brauchen (EMSELLA 3/2, Diagnostik 745/690). */
+.subpage-hero .subpage-hero-body--split{align-items:start;}
+
+/* Kicker (Strich + Versalien) über zentrierten Sektions-Headern */
+.howto-kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;}
+.howto-kicker span.line{display:inline-block;width:28px;height:2px;background:var(--pd);border-radius:1px;}
+.howto-kicker span.txt{font-size:0.78125rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.1em;}
+
+/* alt-block: Listen + Ganzkörper-Figur-Variante (Kopf+Füße, kein Crop) */
+.alt-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:4px;}
+.alt-list li{display:flex;gap:10px;font-size:0.9375rem;color:var(--g700);line-height:1.55;}
+.alt-list li i{color:var(--p);font-size:0.7rem;margin-top:6px;flex-shrink:0;font-weight:700;}
+.alt-block.figure{align-items:center;}
+.alt-block.figure img{width:auto;max-width:100%;height:auto;max-height:420px;aspect-ratio:auto;margin:0 auto;object-fit:contain;background:transparent;box-shadow:none;border:none;}
+
+/* HIFEM-Sektion: Text + Stat-Zeilen + Ultraschall-Vergleich */
+.howto-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,#fff);}
+.howto-inner{max-width:1100px;margin:0 auto;}
+.howto-head{text-align:center;margin-bottom:clamp(32px,4vw,44px);}
+.howto-head h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:var(--navy);letter-spacing:-0.022em;line-height:1.15;}
+.howto-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:clamp(36px,4vw,48px);}
+.howto-text p{font-size:1rem;color:var(--g700);line-height:1.75;margin-bottom:14px;}
+.howto-text p:last-child{margin-bottom:0;}
+.howto-text strong{color:var(--navy);}
+.stat-rows{display:flex;flex-direction:column;}
+.stat-row{display:flex;gap:24px;align-items:baseline;padding:16px 0;}
+.stat-row + .stat-row{border-top:1px solid rgba(17,24,39,0.1);}
+.stat-num{flex-shrink:0;min-width:104px;display:flex;align-items:baseline;gap:5px;}
+.stat-num b{font-size:1.85rem;font-weight:700;color:var(--navy);letter-spacing:-0.025em;line-height:1;}
+.stat-num span{font-size:0.75rem;font-weight:600;color:var(--p);letter-spacing:.04em;}
+.stat-body p.t{font-weight:600;color:var(--navy);font-size:1.0625rem;margin-bottom:4px;letter-spacing:-0.005em;line-height:1.4;}
+.stat-body p.d{font-size:0.9375rem;color:var(--g600);line-height:1.65;}
+.ultra-card{background:#fff;border:1px solid var(--g200);border-radius:14px;padding:24px 28px;}
+.ultra-card h3{font-weight:700;color:var(--navy);font-size:1.0625rem;margin-bottom:18px;text-align:center;}
+.ultra-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:560px;margin:0 auto;}
+.ultra-grid figure{text-align:center;margin:0;}
+.ultra-grid img{max-width:200px;width:100%;margin:0 auto 10px;display:block;}
+.ultra-grid figcaption{font-size:0.8125rem;font-weight:600;color:var(--g600);}
+.ultra-grid figure.after figcaption{color:var(--pd);}
+@media(max-width:900px){.howto-grid{grid-template-columns:1fr;gap:32px;}}
+
+/* Anatomie-3er (vorher/während/nachher) */
+.anatomy-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,var(--g50));}
+.anatomy-inner{max-width:1100px;margin:0 auto;}
+.anatomy-head{text-align:center;margin-bottom:clamp(32px,4vw,44px);}
+.anatomy-head h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:var(--navy);letter-spacing:-0.022em;line-height:1.15;}
+.anatomy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.anatomy-step{background:#fff;border:1px solid var(--g200);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;}
+.anatomy-step .img-wrap{background:#fff;border-radius:12px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;margin-bottom:16px;overflow:hidden;}
+.anatomy-step img{width:100%;height:100%;object-fit:contain;display:block;}
+.anatomy-step .badge{font-size:0.78125rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;}
+.anatomy-step h3{font-size:1.0625rem;font-weight:700;color:var(--navy);margin-bottom:8px;letter-spacing:-0.01em;}
+.anatomy-step p{font-size:0.9375rem;color:var(--g600);line-height:1.65;}
+@media(max-width:760px){.anatomy-grid{grid-template-columns:1fr;}}
+
+/* Selbsttest */
+.selfcheck-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,var(--g50));}
+.selfcheck-inner{max-width:760px;margin:0 auto;text-align:center;}
+.selfcheck-inner h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:var(--navy);letter-spacing:-0.022em;line-height:1.15;margin-bottom:12px;}
+.selfcheck-intro{font-size:1rem;color:var(--g600);line-height:1.65;margin-bottom:28px;}
+.selfcheck-list{list-style:none;display:flex;flex-direction:column;gap:12px;text-align:left;margin-bottom:24px;}
+.selfcheck-list li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--g200);border-left:3px solid var(--p);border-radius:10px;padding:14px 16px;font-size:1rem;color:var(--navy);line-height:1.5;}
+.selfcheck-note{font-size:0.9375rem;color:var(--g700);line-height:1.65;}
+.selfcheck-note strong{color:var(--navy);}
+
+/* Ablauf — nummerierte Schritte + Phasen/Vorbereitung */
+.steps-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,#fff);}
+.steps-inner{max-width:1100px;margin:0 auto;}
+.steps-head{text-align:center;margin-bottom:clamp(32px,4vw,44px);}
+.steps-head h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:var(--navy);letter-spacing:-0.022em;line-height:1.15;}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border:1px solid var(--g200);border-radius:12px;overflow:hidden;background:var(--g200);}
+.step-card{background:#fff;padding:20px 22px;display:flex;flex-direction:column;gap:8px;}
+.step-num{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.6rem;font-weight:500;color:var(--p);line-height:1;letter-spacing:-0.01em;}
+.step-card h3{font-size:1.0625rem;font-weight:700;color:var(--navy);letter-spacing:-0.01em;line-height:1.35;}
+.step-card p{font-size:0.9375rem;color:var(--g600);line-height:1.6;}
+@media(max-width:900px){.steps-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.steps-grid{grid-template-columns:1fr;}}
+.phases{margin-top:clamp(28px,3vw,36px);display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start;}
+.phases h3,.prep h3{font-size:1.0625rem;font-weight:700;color:var(--navy);margin-bottom:14px;letter-spacing:-0.01em;}
+.phase-row{display:flex;gap:16px;align-items:baseline;padding:12px 0;}
+.phase-row + .phase-row{border-top:1px solid rgba(17,24,39,0.1);}
+.phase-time{flex-shrink:0;min-width:64px;font-weight:700;color:var(--navy);font-size:0.9375rem;font-variant-numeric:tabular-nums;}
+.phase-row p{font-size:0.9375rem;color:var(--g600);line-height:1.55;}
+.prep{background:var(--ps);border:1px solid rgba(126,196,219,0.2);border-radius:12px;padding:20px 22px;}
+.prep ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin:0;padding:0;}
+.prep li{display:flex;gap:10px;font-size:0.9375rem;color:var(--g700);line-height:1.5;}
+.prep li i{color:var(--p);font-size:0.75rem;margin-top:6px;flex-shrink:0;font-weight:700;}
+@media(max-width:760px){.phases{grid-template-columns:1fr;gap:24px;}}
+
+/* Dezenter Link zur Fachpersonal-Seite (unter FAQ) */
+.expert-link{max-width:800px;margin:28px auto 0;text-align:center;font-size:0.9375rem;color:var(--g600);line-height:1.6;}
+.expert-link a{color:var(--pd);font-weight:600;border-bottom:1px solid rgba(14,124,140,0.3);}
+.expert-link a:hover{border-color:var(--pd);}
+
+/* ── Diagnostik-Redesign (Handover-2026-06-01 / Task 03) ── */
+/* Schonende Blasenspiegelung — eigene 2-Spalten-Sektion (Differentiator) */
+.scope-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,var(--g50));}
+.scope-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
+.scope-kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;}
+.scope-kicker .line{display:inline-block;width:28px;height:2px;background:var(--pd);border-radius:1px;}
+.scope-kicker .txt{font-size:0.78125rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.1em;}
+.scope-text h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:var(--navy);letter-spacing:-0.022em;line-height:1.2;margin-bottom:18px;}
+.scope-text p{font-size:1.0625rem;color:var(--g700);line-height:1.75;margin-bottom:18px;}
+.scope-text p:last-of-type{margin-bottom:20px;}
+.scope-text strong{color:var(--navy);}
+.scope-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.scope-list li{display:flex;gap:10px;font-size:0.9375rem;color:var(--g700);line-height:1.5;}
+.scope-list li i{color:var(--p);font-size:0.75rem;margin-top:6px;flex-shrink:0;font-weight:700;}
+.scope-media img{width:100%;border-radius:16px;background:#fff;border:1px solid var(--g200);box-shadow:0 16px 36px rgba(0,0,0,0.08);display:block;}
+.scope-cap{font-size:0.8125rem;color:var(--g500);line-height:1.5;margin-top:10px;}
+@media(max-width:900px){.scope-inner{grid-template-columns:1fr;gap:28px;}.scope-media{max-width:480px;}}
+
+/* Abschluss-Hinweis (Diagnostik-Fazit + Psychosomatik-Brücke; auch Vorsorge
+   Frauen-Brücke) — Hint-Box ohne Icon */
+.closing-note{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,#fff);}
+.closing-note-inner{max-width:800px;margin:0 auto;background:var(--ps);border:1px solid rgba(126,196,219,0.22);border-radius:14px;padding:24px 28px;font-size:0.9375rem;color:var(--navy);line-height:1.7;}
+.closing-note-inner strong{color:var(--navy);font-weight:700;}
+.closing-note-inner a{color:var(--pd);font-weight:600;border-bottom:1px solid rgba(14,124,140,0.3);}
+.closing-note-inner a:hover{border-color:var(--pd);}
+
+/* ── Vorsorge-Pakete (Handover-2026-06-01 / Vorsorge) — 3 IGeL-Karten mit
+   Akzentlinie, „Komplett" = featured. Seiteneigenes Pricing-/Paket-Muster. ── */
+.pakete-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,#fff);}
+.pakete-inner{max-width:1100px;margin:0 auto;}
+.pakete-head{text-align:center;margin-bottom:36px;}
+.pakete-head h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:var(--navy);letter-spacing:-0.022em;line-height:1.15;margin-bottom:10px;}
+.pakete-head p{font-size:0.9375rem;color:var(--g600);max-width:640px;margin:0 auto;line-height:1.6;}
+.pakete-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;}
+.paket{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--g200);border-radius:14px;padding:20px 22px;overflow:hidden;transition:box-shadow .25s var(--ease),transform .25s var(--ease);}
+.paket::before{content:"";position:absolute;top:0;left:0;width:36px;height:2px;background:var(--p);transition:width .25s var(--ease);}
+.paket:hover{box-shadow:0 12px 28px rgba(0,61,107,0.08);transform:translateY(-2px);}
+.paket:hover::before{width:64px;}
+.paket--featured{border:1.5px solid var(--pd);box-shadow:0 8px 24px rgba(14,124,140,0.1);}
+.paket--featured::before{background:var(--a);}
+.paket-badge{position:absolute;top:16px;right:16px;font-size:0.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--pd);border-radius:9999px;padding:5px 11px;}
+.paket h3{font-size:1.0625rem;font-weight:700;color:var(--navy);letter-spacing:-0.01em;line-height:1.3;margin-bottom:4px;}
+.paket-desc{font-size:0.8125rem;color:var(--g500);line-height:1.5;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line2,rgba(0,0,0,0.04));}
+.paket ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin:0;padding:0;}
+.paket li{display:flex;gap:10px;font-size:0.9375rem;color:var(--g700);line-height:1.45;}
+.paket li i{color:var(--p);font-size:0.75rem;margin-top:5px;flex-shrink:0;font-weight:700;}
+.paket--featured li i{color:var(--pd);}
+@media(max-width:900px){.pakete-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto;}}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Leistungs-Subpages (handover_2026-06-01_Leistungs-Subpages) — seiten-
+   eigene Blöcke. SubpageHero (frameRatio/splitCols), KeyFacts, .btn,
+   FAQ, .closing-note, .tiles-grid werden wiederverwendet.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* 2-Spalten-Variante des Tile-Grids (Botox, Psychosomatik accent-tiles) */
+.tiles-grid--2{grid-template-columns:repeat(2,1fr);}
+@media(max-width:760px){.tiles-grid--2{grid-template-columns:1fr;}}
+
+/* Akupunktur — mehrspaltige Indikationen-Checkliste */
+.indik-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,#fff);}
+.indik-inner{max-width:1100px;margin:0 auto;}
+.indik-head{text-align:center;margin-bottom:32px;}
+.indik-head h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:var(--navy);letter-spacing:-0.022em;line-height:1.15;margin-bottom:10px;}
+.indik-head p{font-size:0.9375rem;color:var(--g600);max-width:640px;margin:0 auto;line-height:1.6;}
+.indik-grid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;max-width:900px;margin:0 auto;padding:0;}
+.indik-grid li{display:flex;gap:10px;font-size:0.9375rem;color:var(--g700);line-height:1.4;padding:11px 0;border-bottom:1px solid var(--line2,rgba(0,0,0,0.04));}
+.indik-grid li i{color:var(--p);font-size:0.75rem;margin-top:5px;flex-shrink:0;font-weight:700;}
+@media(max-width:760px){.indik-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.indik-grid{grid-template-columns:1fr;}}
+
+/* Psychosomatik — Cormorant-Pull-Quote (sparsam) + Beschwerdebilder-Karten */
+.pullquote-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,#fff);}
+.pullquote{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.6rem,3.4vw,2.4rem);color:var(--navy);text-align:center;line-height:1.32;letter-spacing:-0.005em;max-width:820px;margin:0 auto;text-wrap:balance;}
+.bw-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,#fff);}
+.bw-inner{max-width:1100px;margin:0 auto;}
+.bw-head{text-align:center;margin-bottom:36px;}
+.bw-head h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:var(--navy);letter-spacing:-0.022em;line-height:1.15;margin-bottom:10px;}
+.bw-head p{font-size:0.9375rem;color:var(--g600);max-width:660px;margin:0 auto;line-height:1.6;}
+.bw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
+.bw-card{position:relative;background:#fff;border:1px solid var(--g200);border-radius:14px;padding:20px 22px;overflow:hidden;}
+.bw-card::before{content:"";position:absolute;top:0;left:0;width:36px;height:2px;background:var(--p);transition:width .25s var(--ease);}
+.bw-card:hover::before{width:64px;}
+.bw-card h3{font-size:1.0625rem;font-weight:700;color:var(--navy);letter-spacing:-0.01em;line-height:1.3;margin-bottom:14px;}
+.bw-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin:0;padding:0;}
+.bw-card li{display:flex;gap:10px;font-size:0.9375rem;color:var(--g700);line-height:1.45;}
+.bw-card li i{color:var(--p);font-size:0.75rem;margin-top:5px;flex-shrink:0;font-weight:700;}
+@media(max-width:760px){.bw-grid{grid-template-columns:1fr;}}
+
+/* Für Fachpersonal (B2B) — Sprung-Nav, FX-Sektionen, Spec-Tabelle, Studien,
+   Protokoll-Stats, Kollegen-CTA */
+.fx-section section[id],section[id]{scroll-margin-top:88px;}
+.jump-nav{background:#fff;border-bottom:1px solid var(--line,rgba(0,0,0,0.08));padding:0 var(--px);}
+.jump-nav-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 4px;justify-content:center;}
+.jump-nav a{display:inline-flex;align-items:center;padding:14px 16px;font-size:0.8125rem;font-weight:600;color:var(--g600);letter-spacing:-0.005em;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;}
+.jump-nav a:hover{color:var(--pd);border-bottom-color:var(--pd);}
+.fx-section{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,#fff);}
+.fx-inner{max-width:1100px;margin:0 auto;}
+.fx-head{text-align:center;margin-bottom:36px;}
+.fx-head h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:600;color:var(--navy);letter-spacing:-0.022em;line-height:1.15;margin-bottom:10px;}
+.fx-head p{font-size:0.9375rem;color:var(--g600);max-width:680px;margin:0 auto;line-height:1.6;}
+.fx-2col{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
+@media(max-width:760px){.fx-2col{grid-template-columns:1fr;}}
+.feat-card{position:relative;background:#fff;border:1px solid var(--g200);border-radius:14px;padding:20px 22px;overflow:hidden;}
+.feat-card::before{content:"";position:absolute;top:0;left:0;width:36px;height:2px;background:var(--p);transition:width .25s var(--ease);}
+.feat-card:hover::before{width:64px;}
+.feat-card h3{font-size:1.0625rem;font-weight:700;color:var(--navy);letter-spacing:-0.01em;line-height:1.3;margin-bottom:14px;}
+.feat-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin:0;padding:0;}
+.feat-card li{display:flex;gap:10px;font-size:0.9375rem;color:var(--g700);line-height:1.45;}
+.list-check li i{color:var(--p);font-size:0.75rem;margin-top:5px;flex-shrink:0;font-weight:700;}
+.list-dash li::before{content:"–";color:var(--g500);font-weight:700;flex-shrink:0;}
+.feat-card li strong{color:var(--navy);font-weight:600;}
+.spec-wrap{margin-top:24px;background:#fff;border:1px solid var(--g200);border-radius:14px;overflow:hidden;}
+.spec-cap{padding:14px 22px;font-size:0.78125rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid var(--line,rgba(0,0,0,0.08));}
+.spec-row{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 22px;border-top:1px solid var(--line2,rgba(0,0,0,0.04));font-size:0.9375rem;}
+.spec-row:first-of-type{border-top:none;}
+.spec-row dt{color:var(--g600);}
+.spec-row dd{color:var(--navy);font-weight:700;text-align:right;}
+.study-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
+.study-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--g200);border-radius:14px;padding:20px 22px;overflow:hidden;}
+.study-card::before{content:"";position:absolute;top:0;left:0;width:36px;height:2px;background:var(--p);}
+.study-card h3{font-size:1rem;font-weight:700;color:var(--navy);letter-spacing:-0.01em;line-height:1.35;margin-bottom:4px;}
+.study-meta{font-size:0.8125rem;color:var(--g500);line-height:1.5;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line2,rgba(0,0,0,0.04));}
+.study-card ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin:0 0 16px;padding:0;}
+.study-card li{display:flex;gap:10px;font-size:0.9375rem;color:var(--g700);line-height:1.4;}
+.study-card li i{color:var(--p);font-size:0.75rem;margin-top:5px;flex-shrink:0;font-weight:700;}
+.study-card li strong{color:var(--navy);font-weight:700;}
+.study-dl{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:0.875rem;font-weight:600;color:var(--pd);}
+.study-dl i{font-size:0.95em;}
+.study-dl:hover{color:var(--ad);}
+.study-dl:hover span{border-bottom:1px solid var(--ad);}
+.study-more{margin-top:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--g200);border:1px solid var(--g200);border-radius:12px;overflow:hidden;}
+.study-more a{display:flex;gap:12px;background:#fff;padding:16px 18px;transition:background .2s;}
+.study-more a:hover{background:var(--g50);}
+.study-more i{color:var(--pd);font-size:1rem;margin-top:2px;flex-shrink:0;}
+.study-more b{display:block;font-size:0.9375rem;font-weight:600;color:var(--navy);line-height:1.35;margin-bottom:3px;}
+.study-more span{font-size:0.8125rem;color:var(--g600);line-height:1.45;}
+@media(max-width:760px){.study-grid,.study-more{grid-template-columns:1fr;}}
+.proto-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--g200);border:1px solid var(--g200);border-radius:14px;overflow:hidden;margin-bottom:24px;}
+.proto-stat{background:#fff;padding:24px 22px;text-align:center;}
+.proto-stat .num{font-size:2rem;font-weight:700;color:var(--navy);letter-spacing:-0.03em;line-height:1;}
+.proto-stat .lab{font-size:0.8125rem;color:var(--g600);margin-top:8px;line-height:1.4;}
+@media(max-width:560px){.proto-stats{grid-template-columns:1fr;}}
+.colleague-cta{padding:clamp(40px,6vw,72px) var(--px);background:var(--section-bg,var(--g50));}
+.colleague-inner{max-width:900px;margin:0 auto;background:#fff;border:1px solid var(--g200);border-radius:18px;padding:24px 28px;display:flex;gap:32px;align-items:center;flex-wrap:wrap;justify-content:space-between;}
+.colleague-text{flex:1 1 340px;min-width:0;}
+.colleague-text p.lead{font-size:0.78125rem;font-weight:700;color:var(--pd);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;}
+.colleague-text h2{font-size:1.25rem;font-weight:600;color:var(--navy);letter-spacing:-0.015em;line-height:1.3;margin-bottom:6px;}
+.colleague-text p.body{font-size:0.9375rem;color:var(--g600);line-height:1.55;margin-bottom:8px;}
+.colleague-text p.sig{font-size:0.8125rem;color:var(--g500);line-height:1.5;}
+.colleague-buttons{display:flex;gap:10px;flex-wrap:wrap;}

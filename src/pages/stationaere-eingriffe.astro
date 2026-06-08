@@ -1,0 +1,160 @@
+---
+// Stationäre Eingriffe — Redesign nach handover_2026-06-01_Leistungs-Subpages
+// (Quelle: quellen/Stationaere-Eingriffe.html). Split-Hero (Dudek 1/1), 10
+// Verfahren (2-Spalter), Standort-Klarstellung, 3 FAQ.
+// DUDEK/STANDORTE strikt (siehe Ambulant): Starnberg = OP-Ort; Beratung/
+// Voruntersuchung/Nachsorge mittwochs in Wolfratshausen.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import KeyFacts from '../components/KeyFacts.astro';
+import '../styles/subpage.css';
+import drDudek from '../images/landing/leistungen/dr-dudek.jpg';
+
+const siteUrl = (Astro.site?.href ?? 'https://www.urologie-wor.de/').replace(/\/$/, '');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': siteUrl + '/#praxis',
+  name: 'Urologische Praxis Dr. med. Sandra Kurbin',
+  alternateName: 'Urologie Wolfratshausen – Dr. Kurbin',
+  description:
+    'Stationäre urologische Operationen, durchgeführt von Dr. Dudek am Klinikum Starnberg; Beratung, Voruntersuchung und Nachsorge in der Praxis Dr. Kurbin in Wolfratshausen. Für Kassen- und Privatpatienten.',
+  url: siteUrl + '/stationaere-eingriffe/',
+  telephone: '+49-8171-999499',
+  email: 'anmeldung@urologie-wor.de',
+  medicalSpecialty: 'Urology',
+  address: { '@type': 'PostalAddress', streetAddress: 'Moosbauerweg 5', addressLocality: 'Wolfratshausen', postalCode: '82515', addressRegion: 'BY', addressCountry: 'DE' },
+  areaServed: ['Wolfratshausen', 'Geretsried', 'Bad Tölz', 'Starnberg', 'Penzberg', 'Holzkirchen', 'München Süd'],
+  availableService: {
+    '@type': 'MedicalProcedure',
+    name: 'Stationäre urologische Operationen',
+    procedureType: 'https://schema.org/SurgicalProcedure',
+    howPerformed: 'Stationäre endoskopische und offene urologische Operationen an Genitale, Harnblase, Prostata, Harnleiter, Nierenbecken und Niere, durchgeführt von Dr. Dudek am Klinikum Starnberg; Beratung und Nachsorge in der Praxis in Wolfratshausen.',
+  },
+};
+
+const verfahren = [
+  { term: 'Eingriffe am Genitale', description: 'Hydrozelen- und Spermatozelenoperation, radikale Orchiektomie, Hodenprothesenversorgung, Penisbegradigung nach NESBIT.' },
+  { term: 'Hernienchirurgie', description: 'Narben-, Nabel- und Leistenhernien in offener Technik.' },
+  { term: 'Eingriffe an der Harnblase', description: 'TUR-B mit Fluoreszenzdiagnostik und Frühinstillation, Blasenteilresektion mit Harnleiterreimplantation, radikale Entfernung der Harnblase mit Ersatzbildung aus Dünndarm.' },
+  { term: 'Eingriffe an der Prostata', description: 'Transurethrale Blasenhalskerbung, transurethrale Resektion der Prostata bis 80 g (TUR-P), offene Adenomenukleation bei großen Adenomen.' },
+  { term: 'Eingriffe am Harnleiter', description: 'Endoskopische Diagnostik durch URS mit Biopsie, Harnleiterbougierung und DJ-Einlage, DJ-Wechsel, Teilresektion mit Psoasblase oder Boariplastik, Rekonstruktion.' },
+  { term: 'Eingriffe am Nierenbecken', description: 'Endoskopische Diagnostik mit flexibler URS und Biopsie, Nierenbeckenplastik bei Ureterabgangsstenose, perkutane Nierenfistelanlage.' },
+  { term: 'Eingriffe an der Niere', description: 'Organerhaltende Tumorexzision, radikale Nephrektomie bei Tumorerkrankung mit Adrenalektomie und Lymphadenektomie, einfache Nephrektomie bei gutartigen Erkrankungen.' },
+  { term: 'Steintherapie', description: 'Am gesamten Harntrakt — vom Nierenkelch über den Harnleiter bis zur Blase, vorrangig endoskopisch (URS) mit Laserlithotripsie.' },
+  { term: 'Inkontinenz der Frau', description: 'Kolposuspensionsplastik nach BURCH, bei Bedarf mit Korrektur eines vaginalen Descensus einschließlich Hysterektomie.' },
+  { term: 'Inkontinenz des Mannes', description: 'Paraurethrale Injektion zur Unterfütterung des Schließmuskels, Implantation der AMS-Sphinkterprothese.' },
+];
+
+const faqs = [
+  { q: 'Worin unterscheiden sich stationäre von ambulanten Eingriffen?', a: 'Stationäre Eingriffe erfordern einen Klinikaufenthalt mit Überwachung über eine oder mehrere Nächte — etwa bei größeren Operationen an Blase, Prostata oder Niere. Kleinere Eingriffe führen wir ambulant durch, Sie sind dann noch am selben Tag wieder zuhause.' },
+  { q: 'Wer operiert und wo findet der Eingriff statt?', a: 'Alle stationären Eingriffe führt Dr. Dudek, Chefarzt am Klinikum Starnberg, persönlich am Klinikum durch. Beratung, Voruntersuchung und Nachsorge erfolgen in unserer Praxis in Wolfratshausen — dafür ist Dr. Dudek mittwochs bei uns.' },
+  { q: 'Übernimmt die Krankenkasse die Kosten?', a: 'Medizinisch notwendige stationäre Operationen werden von den gesetzlichen Kassen und privaten Versicherungen übernommen. Den Ablauf und mögliche Wahlleistungen besprechen wir im Vorfeld transparent mit Ihnen.' },
+];
+
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+
+<BaseLayout
+  title="Stationäre urologische Eingriffe | Dr. med. Sandra Kurbin Wolfratshausen"
+  description="Stationäres urologisches OP-Spektrum — von Blase und Prostata bis Niere und Steintherapie. Durchgeführt von Dr. Dudek am Klinikum Starnberg, Beratung und Nachsorge in der Praxis Dr. Kurbin in Wolfratshausen. Termine: 08171 999 499."
+  breadcrumbLabel="Stationäre Eingriffe"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <SubpageHero
+    parentLabel="Leistungen"
+    parentHref="/leistungsangebot/"
+    current="Stationäre Eingriffe"
+    layout="split"
+    image={drDudek}
+    imageAlt="Urologe Dr. med. Carsten Dudek, Chefarzt am Klinikum Starnberg, führt die stationären urologischen Operationen für die Praxis Dr. Kurbin in Wolfratshausen durch"
+    caption="Dr. Dudek, Chefarzt am Klinikum Starnberg — mittwochs in unserer Praxis in Wolfratshausen"
+    frameRatio="1/1"
+    splitCols="1.5fr 1fr"
+  >
+    <h1>Stationäre Eingriffe</h1>
+    <p class="subpage-hero-sub">
+      Über die ambulanten Eingriffe hinaus deckt unsere Praxis ein breites Spektrum stationärer urologischer Operationen ab. Alle Eingriffe führt Dr. Dudek, Chefarzt am Klinikum Starnberg, persönlich durch.
+    </p>
+    <p class="subpage-hero-meta">Stationäre Operationen · Dr. Dudek · Klinikum Starnberg</p>
+  </SubpageHero>
+
+  <!-- ═══ LEAD + KeyFacts ═══ -->
+  <section class="lead-section">
+    <div class="lead-inner">
+      <div class="lead-text">
+        <h2>Operative Versorgung<br /><span style="color:var(--g600);font-weight:500;">Das volle Spektrum bei Dr. Dudek</span></h2>
+        <p>Größere urologische Operationen erfordern einen Klinikaufenthalt mit Überwachung. Diese <strong>stationären Eingriffe führt Dr. Dudek, Chefarzt am Klinikum Starnberg, persönlich durch</strong> — mit langjähriger operativer Erfahrung, endoskopisch wie offen.</p>
+        <p><strong>Beratung, Voruntersuchung und Nachsorge</strong> finden in unserer Praxis in Wolfratshausen statt, die Operation selbst am Klinikum Starnberg. Für die operative Sprechstunde ist Dr. Dudek mittwochs bei uns.</p>
+        <p>Für Patienten aus Wolfratshausen, Geretsried, Bad Tölz, Penzberg und dem Münchner Süden.</p>
+      </div>
+      <KeyFacts title="Auf einen Blick" items={[
+        'Alle Eingriffe von Dr. Dudek persönlich',
+        'Operation am Klinikum Starnberg',
+        'Beratung und Nachsorge in Wolfratshausen',
+        'Endoskopische und offene Verfahren',
+      ]} />
+    </div>
+  </section>
+
+  <!-- ═══ VERFAHREN (10 accent-tiles, col2) ═══ -->
+  <section class="tiles-section">
+    <div class="tiles-inner">
+      <div class="accent-tiles-head">
+        <h2>Stationäres Operationsspektrum</h2>
+        <p class="accent-tiles-intro">Vom Genitale über Blase und Prostata bis zur Niere — ein breites Spektrum, endoskopisch wie offen.</p>
+      </div>
+      <div class="tiles-grid tiles-grid--2">
+        {verfahren.map((v) => (
+          <article class="tile"><h3>{v.term}</h3><p>{v.description}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STANDORT-KLARSTELLUNG + QUERVERWEISE ═══ -->
+  <section class="closing-note">
+    <div class="closing-note-inner">
+      <p><strong>Operiert wird am Klinikum Starnberg, beraten in Wolfratshausen.</strong> Dr. Dudek führt die Operationen am Klinikum Starnberg durch; Beratung, Voruntersuchung und Nachsorge übernimmt er mittwochs in unserer Praxis. Kleinere Eingriffe finden Sie unter <a href="/ambulantes-operieren/">ambulantes Operieren</a>; zur Abklärung im Vorfeld siehe <a href="/diagnostik/">Diagnostik</a>.</p>
+      <div id="anfahrt" style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(126,196,219,0.32);scroll-margin-top:88px;">
+        <p style="font-size:0.7rem;font-weight:700;color:var(--pd);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;">Anfahrt zum OP-Ort</p>
+        <p>Operative Eingriffe finden an kooperierenden Kliniken statt — u. a. in Bad Tölz und Starnberg. Dr. Dudek operiert am <strong>Klinikum Starnberg</strong>:</p>
+        <p style="margin-top:6px;">Klinikum Starnberg · Oßwaldstr. 1 · 82319 Starnberg</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Klinikum+Starnberg,+O%C3%9Fwaldstr.+1,+82319+Starnberg" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:12px;"><i class="fas fa-diamond-turn-right"></i>Route zum Klinikum Starnberg planen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ═══ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <div class="faq-eyebrow"><span class="faq-eyebrow-line"></span><span>Häufige Fragen</span></div>
+        <h2>Fragen zu stationären Eingriffen</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="faq-item"><summary>{f.q}</summary><div class="faq-item-body"><p>{f.a}</p></div></details>
+        ))}
+      </div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </section>
+
+  <!-- ═══ CTA-CLOSER ═══ -->
+  <section class="cta-closer">
+    <div class="cta-closer-inner">
+      <div class="cta-closer-text">
+        <p class="lead">Operative Beratung</p>
+        <h2>Fragen zu einer Operation?</h2>
+        <p class="body">Wir besprechen Diagnose, Eingriff und Ablauf persönlich mit Ihnen — für Kassen- und Privatpatienten sowie Selbstzahler.</p>
+      </div>
+      <div class="cta-buttons">
+        <a href="/termine-online/" class="btn btn-primary"><i class="fas fa-calendar-check"></i>Termin</a>
+        <a href="tel:+498171999499" class="btn btn-outline"><i class="fas fa-phone"></i><span class="phone-num">+49 (0) 8171 999 499</span><span class="phone-action">Anrufen</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

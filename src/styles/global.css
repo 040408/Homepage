@@ -1,0 +1,156 @@
+/* ============================================================
+   Globale Design-Tokens & Apple-Stil Typo-Helfer
+   Quelle: Design-Handover 2026-05-25 (src/pages/index.html :root).
+   Eingebunden über BaseLayout.astro -> gilt für alle Astro-Seiten.
+   Die Farbwerte sind identisch zu tailwind.config.mjs
+   (primary / accent / navy), d. h. Utility-Klassen und diese
+   CSS-Variablen lösen auf dieselbe Palette auf.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Selbst-gehostete Fonts — KEINE externen CDNs (Google Fonts o.ä.).
+   Cormorant Garamond (OFL, github.com/CatharsisFonts/Cormorant) wird
+   für dekorative Italic-Pull-Quotes & Zähl-Ziffern genutzt. Nur die
+   tatsächlich verwendeten Schnitte (Italic 500 + 600), Subsets latin
+   + latin-ext (deutsch). Dateien liegen in public/fonts/.
+   ------------------------------------------------------------ */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-italic-latin.woff2?v=e6d6d1d7') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-italic-latin-ext.woff2?v=06bc9a8c') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-italic-latin.woff2?v=e6d6d1d7') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-italic-latin-ext.woff2?v=06bc9a8c') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Marke */
+  --p: #7EC4DB;  --pl: #A8D8E8; --pd: #0E7C8C; --ps: #EFF8FB;
+  --a: #D97706;  --ad: #B85800; --navy: #10243d; /* Warm-Palette: Deep Navy (war #003d6b) */
+
+  /* Apple-Glass */
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg-strong: rgba(255, 255, 255, 0.96);
+  --glass-blur: saturate(200%) blur(30px);
+
+  /* Neutrale Töne */
+  --text: #1c1917;  /* Warm-Palette (war #1d1d1f) */
+  --text2: #57534e; /* Warm-Palette (war #6e6e73) */
+  --text3: #86868b;
+  --bg: #fafaf9;    /* Warm-Palette: stone-50 (war #ffffff) */
+  --bg2: #f5f5f4; /* Warm-Palette: stone-100 (war #f5f5f7) */
+  --line: rgba(0, 0, 0, 0.08);
+  --line2: rgba(0, 0, 0, 0.04);
+  --apple-blue: #0071e3;
+
+  /* Graustufen (Aliase für Komponenten-Code) */
+  --g50: #f5f5f4;  --g100: #f2f2f4; --g200: #e5e7eb; --g300: #d1d5db; /* Warm-Palette: g50 stone-100 */
+  --g500: #86868b; --g600: #57534e; --g700: #4b5563; --g800: #1c1917; /* Warm-Palette: g600/g800 */
+
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --px: clamp(16px, 5vw, 40px);
+}
+
+/* ── Deutsche Trennregeln ───────────────────────────────────────────
+   CSS-Schicht: Browser bricht lange Komposita nach DE-Trennmustern
+   (Voraussetzung: <html lang="de"> — in BaseLayout + index gesetzt).
+   Headlines brechen NICHT automatisch (hyphens:manual), damit das
+   Hero-/Section-Layout nicht zerbricht. Punktuelle Override-Trennstellen
+   via shy() aus src/lib/hyphenate.ts (&shy; / ­).
+   ─────────────────────────────────────────────────────────────────── */
+body {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+  hyphenate-limit-chars: 8 4 3;
+}
+h1, h2, h3, h4, h5, h6 {
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+/* Apple-Stil Display-Typografie — klassenbasiert, konfliktarm mit Tailwind.
+   Werte gespiegelt aus dem Handover; Farben über die Tokens oben. */
+.apple-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--g600);
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 8px;
+}
+.apple-h2,
+.apple-h2-blue {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 600;
+  color: var(--g800);
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+}
+.apple-sub {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: var(--g600);
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.apple-card {
+  background: #fff;
+  border-radius: 22px;
+  border: none;
+  box-shadow: none;
+}
+.apple-section {
+  padding: clamp(56px, 8vw, 96px) var(--px);
+}
+.apple-section-off {
+  background: var(--g50);
+  padding: clamp(56px, 8vw, 96px) var(--px);
+}
+.apple-narrow {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* ── Mobile Sticky-CTA-Bar (Mobile-v3, 02.06.2026) ──
+   Site-weit via BaseLayout. Hierarchie wie CTA-Closer: Termin (amber) links,
+   Anrufen (getintet --ps) rechts. Reihenfolge per `order`, kein !important. */
+.mcta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mcta-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 0; border-radius: 980px; font-weight: 700; font-size: 0.8125rem;
+  letter-spacing: -0.01em; text-decoration: none; transition: all 0.2s;
+}
+.mcta-btn i { font-size: 0.85em; }
+.mcta-btn--primary { order: 1; background: var(--a, #d97706); color: #fff; }
+.mcta-btn--primary:hover { background: var(--ad, #b85800); }
+.mcta-btn--secondary {
+  order: 2; background: var(--ps, #eff8fb); color: var(--navy, #10243d);
+  border: 1px solid rgba(126, 196, 219, 0.32);
+}
+.mcta-btn--secondary i { color: var(--pd, #0e7c8c); }
+.mcta-btn--secondary:hover { background: #dbeef5; border-color: rgba(126, 196, 219, 0.55); }

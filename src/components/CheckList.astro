@@ -1,0 +1,136 @@
+---
+/**
+ * CheckList — Häkchen-Liste im Subpage-Template-Stil.
+ *
+ * Eine Aufzählung aus Begriff (fett, Navy) + optionaler Beschreibung (grau),
+ * je mit Primary-Häkchen. Semantisch eine <ul> — passend für medizinische
+ * „Indikationen / Anwendungsgebiete". Nutzt die Design-Tokens aus global.css;
+ * Fallback-Werte sind eingebaut, die Komponente funktioniert also auch isoliert.
+ *
+ * ════════════════════════════════════════════════════════════════════
+ *  ENTSCHEIDUNGSHILFE (für Claude Code) — CheckList ODER <TileGrid>?
+ *  (Gegenstück zur Doku in TileGrid.astro — beide aktuell halten.)
+ * ════════════════════════════════════════════════════════════════════
+ *
+ *  -> CheckList wählen, wenn die MEHRHEIT zutrifft:
+ *     • Der Block wird als LISTE gelesen (Aufzählung von Fakten, Indikationen,
+ *       Erkrankungen, Leistungen, Kontraindikationen, Vorbereitungs-Schritten).
+ *     • Einträge sind nur ein Begriff ODER Begriff + EIN kurzer Zusatz/Satz.
+ *     • Phrasen sind teils lang → volle Breite liest sich besser als enge Box.
+ *     • Keine optische „Karten"-Gewichtung nötig; wirkt fließtext-nah, ruhig.
+ *     • Kein Link/Badge je Eintrag nötig.
+ *     Typische Treffer: Botox-Indikationen, Diagnostik-Verfahren, akupunktur-
+ *     Beschwerden, fuer-experten-Listen.
+ *
+ *  -> stattdessen <TileGrid> wählen, wenn die MEHRHEIT zutrifft:
+ *     • „Schaufenster / Übersicht": parallele Angebote, Features oder Pakete,
+ *       die der Leser ÜBERFLIEGT.
+ *     • Jeder Eintrag = Überschrift + eigener beschreibender Kurztext mit
+ *       Mehrwert; optische Gewichtung / Raster-Rhythmus erwünscht.
+ *     • Einträge etwa gleich lang; Karten-Optik passt zum Kontext (Startseite,
+ *       Leistungs-Übersichten).
+ *     • Eintrag braucht ggf. einen Link (href) oder ein Badge („Empfohlen").
+ *     Typische Treffer: Leistungs-Übersicht, EMSELLA-Vorteile, Beschwerde-
+ *     Übersicht der Startseite, Vorsorge-Pakete.
+ *
+ *  Faustregel: reine Aufzählung -> CheckList; überfliegbare Karten-Übersicht
+ *  mit Beschreibungs-Mehrwert -> TileGrid (variant "cards", Default).
+ *
+ *  ICON je nach Bedeutung der Liste:
+ *     • positive Aufzählung / Indikationen / Vorteile -> Default "fas fa-check".
+ *     • Kontraindikationen / Ausschlüsse / Warnungen   -> icon="fas fa-ban"
+ *       (ein Häkchen neben einer Kontraindikation liest sich falsch!).
+ *
+ * ────────────────────────────────────────────────────────────────────
+ * Props:
+ *   items     {term, description?}[]   die Listenpunkte (Pflicht)
+ *   columns   1 | 2                     Spalten auf Desktop (Default 1)
+ *   icon      string                    Font-Awesome-Klasse (Default "fas fa-check")
+ *   class     string                    zusätzliche CSS-Klassen
+ *
+ * Beispielaufruf:
+ *   ---
+ *   import CheckList from '../components/CheckList.astro';
+ *   ---
+ *   <CheckList
+ *     columns={2}
+ *     items={[
+ *       { term: 'Überaktive Blase', description: 'Reduktion unkontrollierter Muskelkontraktionen …' },
+ *       { term: 'Chronische Blasenschmerzen', description: 'Entspannung der Blasenwand …' },
+ *     ]}
+ *   />
+ *   <!-- Kontraindikationen: <CheckList icon="fas fa-ban" items={…} /> -->
+ */
+interface Item {
+  term: string;
+  description?: string;
+}
+interface Props {
+  items: Item[];
+  columns?: 1 | 2;
+  icon?: string;
+  class?: string;
+}
+
+const { items, columns = 1, icon = 'fas fa-check', class: className } = Astro.props;
+---
+
+<ul class:list={['check-list', `check-list--cols-${columns}`, className]}>
+  {items.map((item) => (
+    <li class="check-list__item">
+      <i class={`${icon} check-list__icon`} aria-hidden="true"></i>
+      <div class="check-list__body">
+        <span class="check-list__term">{item.term}</span>
+        {item.description && <p class="check-list__desc">{item.description}</p>}
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .check-list {
+    /* Fallback-Werte -> funktioniert auch ohne global.css. */
+    --cl-accent: var(--pd, #0e7c8c);
+    --cl-term: var(--navy, #10243d);
+    --cl-desc: var(--g600, #57534e);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px 40px;
+  }
+  .check-list--cols-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 640px) {
+    .check-list--cols-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .check-list__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .check-list__icon {
+    flex-shrink: 0;
+    margin-top: 3px;
+    font-size: 0.9rem;
+    color: var(--cl-accent);
+  }
+  .check-list__term {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--cl-term);
+  }
+  .check-list__desc {
+    margin: 4px 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--cl-desc);
+  }
+</style>

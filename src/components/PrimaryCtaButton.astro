@@ -1,0 +1,66 @@
+---
+/**
+ * PrimaryCtaButton — Primär-CTA (amber Pill). Astro-Port von
+ * public/components/primary-cta-button.js: build-time statisch, kein Client-JS,
+ * kein Custom-Element-Upgrade-Flash. Größe = Hero-/Section-CTA (13×26,
+ * 0.9375rem, 700) gemäß Design-Regeln.
+ *
+ * Beispiel:
+ *   <PrimaryCtaButton />                                         (Default)
+ *   <PrimaryCtaButton text="Beratungstermin" href="/emsella/" />
+ *   <PrimaryCtaButton text="Jetzt anrufen" href="tel:+498171999499" icon="fa-phone" />
+ *   <PrimaryCtaButton text="Mehr erfahren" icon="none" />        (ohne Icon)
+ *
+ * Props:
+ *   text   Beschriftung         (Default "Termin vereinbaren")
+ *   href   Linkziel             (Default "/termine-online/")
+ *   icon   Font-Awesome-Klasse  (Default "fa-calendar-check"; "" oder "none" = kein Icon)
+ *   class  zusätzliche Klassen
+ *
+ * Voraussetzung: Font Awesome global geladen.
+ */
+interface Props {
+  text?: string;
+  href?: string;
+  icon?: string;
+  class?: string;
+}
+const {
+  text = 'Termin',
+  href = '/termine-online/',
+  icon = 'fa-calendar-check',
+  class: className,
+} = Astro.props;
+const showIcon = !!icon && icon !== 'none';
+---
+
+<a class:list={['pct', className]} href={href}>
+  {showIcon && <i class={`fas ${icon}`} aria-hidden="true"></i>}
+  <span>{text}</span>
+</a>
+
+<style>
+  .pct {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1;
+    padding: 13px 26px;
+    border-radius: 9999px;
+    border: 0;
+    background: var(--a, #d97706);
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.25s, box-shadow 0.25s;
+    box-shadow: 0 4px 14px rgba(217, 119, 6, 0.2);
+  }
+  .pct:hover {
+    background: var(--ad, #b85800);
+    box-shadow: 0 6px 20px rgba(217, 119, 6, 0.28);
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+/**
+ * KeyFacts — getönte „Auf einen Blick"-Fakten-Card (Side-Card der Lead-Section).
+ *
+ * Astro-Port der Mockup-Web-Component key-facts.js (Handover-2026-06-01).
+ * Ersetzt das früher pro Seite kopierte .lead-side-Markup. CSS reist scoped mit.
+ *
+ * Props:
+ *   title  Versal-Überschrift          (Default „Auf einen Blick")
+ *   icon   FontAwesome-Klasse je Punkt (Default „fas fa-check" — Status „enthalten")
+ *
+ * items: Array der Fakten-Zeilen (Plain-Text).
+ *
+ *   <KeyFacts title="Auf einen Blick" items={[
+ *     'Ohne Eingriff, ohne Medikamente, ohne Nadeln',
+ *     '28 Minuten pro Sitzung, vollständig bekleidet',
+ *   ]} />
+ */
+interface Props {
+  title?: string;
+  icon?: string;
+  items: string[];
+}
+
+const { title = 'Auf einen Blick', icon = 'fas fa-check', items } = Astro.props;
+---
+
+<aside class="key-facts">
+  <h4>{title}</h4>
+  <ul>
+    {items.map((item) => (
+      <li><i class={`key-facts__icon ${icon}`} aria-hidden="true"></i>{item}</li>
+    ))}
+  </ul>
+</aside>
+
+<style>
+  .key-facts {
+    background: var(--ps, #eff8fb);
+    border: 1px solid rgba(126, 196, 219, 0.2);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .key-facts h4 {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--pd, #0e7c8c);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  .key-facts ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+  }
+  .key-facts li {
+    display: flex;
+    gap: 10px;
+    font-size: 0.9375rem;
+    color: var(--g700, #4b5563);
+    line-height: 1.55;
+  }
+  .key-facts li i.key-facts__icon {
+    color: var(--p, #7ec4db);
+    font-size: 0.75rem;
+    margin-top: 6px;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+</style>

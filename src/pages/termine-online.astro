@@ -1,0 +1,292 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PatientTypeSelector from '../components/PatientTypeSelector.astro';
+import { SPRECHZEITEN_SHORT } from '../data/practice-data';
+import '../styles/subpage.css';
+---
+
+<BaseLayout
+  title="Termin online vereinbaren | Urologie Wolfratshausen – Dr. med. Sandra Kurbin"
+  description="Online-Termin beim Urologen in Wolfratshausen: bequem über CGM LIFE eServices einen Termin in der Praxis Dr. med. Sandra Kurbin buchen – oder telefonisch unter 08171 999 499."
+>
+
+  <!-- ═══ HERO (zentriert, ohne Bild) ═══ -->
+  <section class="subpage-hero subpage-hero--center">
+    <div class="subpage-hero-inner">
+      <div class="subpage-hero-head">
+        <nav aria-label="Brotkrumen-Navigation" class="subpage-eyebrow">
+          <span class="subpage-eyebrow-line" aria-hidden="true"></span>
+          <ol class="subpage-eyebrow-list">
+            <li aria-current="page">Termine online</li>
+          </ol>
+        </nav>
+      </div>
+      <div class="subpage-hero-body subpage-hero-body--no-image">
+        <div class="subpage-hero-text">
+          <h1>Online Terminvereinbarung</h1>
+          <p class="subpage-hero-sub">
+            Urologie Wolfratshausen
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PATIENTENTYP-AUSWAHL ═══ -->
+  <section class="subpage-section">
+    <div class="subpage-inner">
+
+      <!-- Patient Type Selection -->
+      <div class="bg-gray-50 rounded-xl p-8 mb-10">
+        <SectionHeading background="none" size="md" align="center" title="Sind Sie bereits Patient/in bei uns?" />
+        <p class="text-sm sm:text-base text-gray-600 text-center mb-6">Bitte wählen Sie eine Option, damit wir Ihnen den passenden Buchungsweg anzeigen können.</p>
+        <PatientTypeSelector prefix="to" />Die Tracking opt-out Funktion benötigt aktivierte Cookies.
+      </div>
+
+      <!-- BESTANDSPATIENT: Online-Terminbuchung -->
+      <div id="to-bestandspatientContent" class="hidden">
+
+        <!-- Introduction -->
+        <div class="mb-8">
+          <p class="text-sm sm:text-base text-gray-700 mb-4">
+            Buchen Sie Ihren Termin bequem online über den <strong>CGM LIFE eServices</strong>. Alternativ können Sie auch <a href="https://www.clickdoc.de" target="_blank" rel="noopener noreferrer" class="text-primary-dark hover:text-primary font-semibold">Clickdoc.de</a> verwenden.
+          </p>
+        </div>
+
+        <!-- Important Notes -->
+        <div class="p-6 rounded-lg mb-8" style="background:var(--ps);border:1px solid rgba(126,196,219,0.2);">
+          <h3 class="text-xl font-bold text-navy-apobank mb-4">
+            Wichtige Hinweise
+          </h3>
+          <ul class="space-y-3 text-gray-700 text-sm sm:text-base">
+            <li class="flex items-start gap-4">
+              <i class="fas fa-check text-primary-dark mt-1 mr-3 flex-shrink-0"></i>
+              <span>Bitte geben Sie <strong>unbedingt den Grund Ihres Terminwunsches</strong> an. Wir benötigen diese Informationen, damit die benötigte Zeit und der Umfang der Untersuchungen geplant werden kann.</span>
+            </li>
+            <li class="flex items-start gap-4">
+              <i class="fas fa-check text-primary-dark mt-1 mr-3 flex-shrink-0"></i>
+              <span>Bedenken Sie auch, dass wir <strong>zwei Urologen mit unterschiedlichen Schwerpunkten</strong> sind.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- eServices iframe Section -->
+        <div class="mb-8">
+          <SectionHeading background="none" size="md" align="left" title="Terminvereinbarung mit dem CGM LIFE eServices" />
+          <p class="text-sm sm:text-base text-gray-700 mb-6">
+            Bitte klicken Sie auf das blaue Feld <strong>eTERMINE</strong>, um einen Termin zu vereinbaren.
+          </p>
+
+          <!-- iframe Container -->
+          <div class="bg-gray-100 p-4 rounded-lg shadow-inner">
+
+            <!-- Consent overlay – shown until user clicks -->
+            <div id="eServiceConsent" class="flex flex-col items-center justify-center gap-5 py-16 px-6 text-center">
+              <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
+                <i class="fas fa-calendar-check text-primary-dark text-2xl"></i>
+              </div>
+              <p class="text-gray-700 text-sm sm:text-base max-w-xl">
+                Das Buchungsformular wird von <strong>CGM LIFE eServices</strong> (home.cgm-life.de) bereitgestellt.
+                Beim Laden werden Ihre IP-Adresse und weitere technische Daten an diesen Dienst übertragen.
+                Bitte klicken Sie auf die Schaltfläche, um das Formular zu laden und dieser Datenübertragung zuzustimmen.
+              </p>
+              <button
+                id="eServiceLoadBtn"
+                class="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white font-bold py-3 px-8 rounded-full transition shadow-md"
+              >
+                <i class="fas fa-calendar-alt"></i>
+                Terminbuchung laden
+              </button>
+            </div>
+
+            <!-- iframe – src set only after user consent -->
+            <iframe
+              id="eServiceIFrame"
+              class="w-full h-[800px] border-0 rounded hidden"
+              title="CGM LIFE eServices Terminbuchung"
+              allow="geolocation"
+            ></iframe>
+
+          </div>
+
+          <script>
+            document.getElementById('eServiceLoadBtn').addEventListener('click', function () {
+              var iframe = document.getElementById('eServiceIFrame');
+              var consent = document.getElementById('eServiceConsent');
+              iframe.src = 'https://home.cgm-life.de/eServices/embed.html?institution=013001309';
+              iframe.classList.remove('hidden');
+              consent.classList.add('hidden');
+            });
+          </script>
+        </div>
+
+        <!-- Häufige Fragen -->
+        <div class="mb-8">
+          <SectionHeading background="none" size="md" align="left" title="Häufige Fragen zur Online-Terminvereinbarung" />
+
+          <div class="space-y-4">
+            <details class="bg-gray-50 rounded-lg p-5 group" open>
+              <summary class="font-bold text-navy-apobank cursor-pointer flex items-center justify-between">
+                Werden alle verfügbaren Termine online angeboten?
+                <i class="fas fa-chevron-down text-sm text-gray-400 group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <p class="text-sm sm:text-base text-gray-700 mt-3 leading-relaxed">
+                Nein, es wird nur ein bestimmtes Kontingent angeboten. Bei der Terminvergabe orientieren wir uns an der medizinischen Dringlichkeit. Wir bieten daher nicht alle Termine online an, um „flexibel" zu bleiben.
+              </p>
+            </details>
+
+            <details class="bg-gray-50 rounded-lg p-5 group">
+              <summary class="font-bold text-navy-apobank cursor-pointer flex items-center justify-between">
+                Werden nur wirklich verfügbare Termine angezeigt?
+                <i class="fas fa-chevron-down text-sm text-gray-400 group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <p class="text-sm sm:text-base text-gray-700 mt-3 leading-relaxed">
+                Ja. Bei der Terminvergabe wird direkt auf unseren Terminkalender zugegriffen und nur die verfügbaren Termine angezeigt.
+              </p>
+            </details>
+
+            <details class="bg-gray-50 rounded-lg p-5 group">
+              <summary class="font-bold text-navy-apobank cursor-pointer flex items-center justify-between">
+                Was passiert nach einer Online-Terminbuchung?
+                <i class="fas fa-chevron-down text-sm text-gray-400 group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <p class="text-sm sm:text-base text-gray-700 mt-3 leading-relaxed">
+                Bei einer Online-Terminbuchung wird der Termin sofort in unserer Praxissoftware für Sie reserviert. Wir werden uns dann bei Bedarf kurzfristig bei Ihnen melden, um das weitere Vorgehen zu besprechen.
+              </p>
+            </details>
+
+            <details class="bg-gray-50 rounded-lg p-5 group">
+              <summary class="font-bold text-navy-apobank cursor-pointer flex items-center justify-between">
+                Gibt es Sicherheitsrisiken?
+                <i class="fas fa-chevron-down text-sm text-gray-400 group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <p class="text-sm sm:text-base text-gray-700 mt-3 leading-relaxed">
+                Bei Aufruf unseres Online-Zugangs werden Sie in das Rechenzentrum unseres Dienstleisters weitergeleitet. Dieser greift dann über eine verschlüsselte Verbindung auf unser System zu. Im Rahmen unserer Möglichkeiten haben wir alles Mögliche unternommen, um das System sicher zu gestalten.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEUPATIENT: Kontakthinweis -->
+      <div id="to-neupatientContent" class="hidden">
+
+        <div class="bg-blue-50 rounded-xl p-8 mb-8 text-center">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-5">
+            <i class="fas fa-user-plus text-primary-dark text-2xl"></i>
+          </div>
+          <SectionHeading background="none" size="md" align="left" title="Herzlich willkommen!" />
+          <p class="text-sm sm:text-base text-gray-700 text-lg max-w-2xl mx-auto mb-2">
+            Wir freuen uns, dass Sie sich für unsere Praxis interessieren.
+          </p>
+          <p class="text-sm sm:text-base text-gray-700 max-w-2xl mx-auto">
+            Für Neupatienten bieten wir die Terminvereinbarung <strong>telefonisch</strong> oder über unsere <strong>Online-Rezeption</strong> an, damit wir Ihr Anliegen vorab besprechen und den passenden Termin für Sie finden können.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+          <!-- Telefon -->
+          <div class="bg-white border border-gray-200 rounded-xl p-8 text-center">
+            <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-phone text-primary-dark text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-navy-apobank mb-3">Telefonisch</h3>
+            <a href="tel:+498171999499" class="text-primary-dark hover:text-primary text-xl font-bold block mb-3">
+              +49 (0) 8171 999 499
+            </a>
+            <p class="text-sm text-gray-600">{SPRECHZEITEN_SHORT}</p>
+          </div>
+
+          <!-- Online-Rezeption -->
+          <div class="bg-white border border-gray-200 rounded-xl p-8 text-center">
+            <h3 class="text-xl font-bold text-navy-apobank mb-3">Online-Rezeption</h3>
+            <p class="text-sm sm:text-base text-gray-700 mb-4">Schildern Sie uns Ihr Anliegen und wir melden uns bei Ihnen.</p>
+            <a href="/kontakt/" class="inline-block bg-accent hover:bg-accent-dark text-white font-bold py-3 px-6 rounded-full transition shadow-md">
+              <i class="fas fa-envelope mr-2"></i>Zur Online-Rezeption
+            </a>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-lg" style="background:var(--ps);border:1px solid rgba(126,196,219,0.2);">
+          <h3 class="font-bold text-navy-apobank mb-3">
+            Gut zu wissen
+          </h3>
+          <ul class="space-y-2 text-gray-700 text-sm sm:text-base">
+            <li class="flex items-start gap-4">
+              <i class="fas fa-check text-primary-dark mt-1 mr-3 flex-shrink-0"></i>
+              <span>Sollten Sie bereits bei einem anderen Urologen gewesen sein, bringen Sie bitte Ihre <strong>Vorbefunde</strong> mit.</span>
+            </li>
+            <li class="flex items-start gap-4">
+              <i class="fas fa-check text-primary-dark mt-1 mr-3 flex-shrink-0"></i>
+              <span>Wir sind <strong>zwei Urologen mit unterschiedlichen Schwerpunkten</strong> und finden den passenden Ansprechpartner für Sie.</span>
+            </li>
+            <li class="flex items-start gap-4">
+              <i class="fas fa-check text-primary-dark mt-1 mr-3 flex-shrink-0"></i>
+              <span>Bitte halten Sie Ihre <strong>Versichertenkarte</strong> und ggf. eine <strong>Überweisung</strong> bereit.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FAQ Schema.org -->
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Werden alle verfügbaren Termine online angeboten?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nein, es wird nur ein bestimmtes Kontingent angeboten. Bei der Terminvergabe orientieren wir uns an der medizinischen Dringlichkeit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Werden nur wirklich verfügbare Termine angezeigt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Bei der Terminvergabe wird direkt auf unseren Terminkalender zugegriffen und nur die verfügbaren Termine angezeigt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Was passiert nach einer Online-Terminbuchung?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Der Termin wird sofort in unserer Praxissoftware reserviert. Wir melden uns bei Bedarf kurzfristig, um das weitere Vorgehen zu besprechen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Gibt es Sicherheitsrisiken bei der Online-Terminbuchung?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bei Aufruf werden Sie in das Rechenzentrum unseres Dienstleisters weitergeleitet, der über eine verschlüsselte Verbindung auf unser System zugreift."
+            }
+          }
+        ]
+      }
+      </script>
+
+      <!-- Telefonische Terminvereinbarung (immer sichtbar) -->
+      <div class="bg-white p-8 rounded-lg mt-8">
+        <h3 class="text-2xl sm:text-3xl font-bold text-navy-apobank mb-6 text-center">
+          Telefonische Terminvereinbarung
+        </h3>
+        <div class="max-w-md mx-auto text-center">
+          <i class="fas fa-phone text-primary-dark text-4xl mb-3"></i>
+          <p class="text-gray-700 font-semibold mb-2">Telefon</p>
+          <a href="tel:+498171999499" class="text-accent hover:underline text-xl font-bold">
+            +49 (0) 8171 999 499
+          </a>
+          <p class="text-sm text-gray-600 mt-2">{SPRECHZEITEN_SHORT}</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</BaseLayout>

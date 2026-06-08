@@ -1,0 +1,14 @@
+node_modules/
+tools/*/node_modules/
+*~
+.env
+.DS_Store
+
+# Playwright / lokale Verifikations-Artefakte (Screenshots im Repo-Root)
+.playwright-mcp/
+/*.png
+/*.jpeg
+/*.jpg
+
+# Archiv-/Zip-Artefakte gehören nicht ins Repo
+*.zip

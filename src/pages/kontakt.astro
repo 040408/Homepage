@@ -1,0 +1,242 @@
+---
+// Kontakt & Anfahrt — Hub (handover_2026-06-02_Kontakt-Sprechzeiten-IA).
+// Ersetzt /kontaktdaten-wolfratshausen/ (301). KI-Telefon zuerst, kompakte
+// Sprechzeiten (SprechzeitenTabelle = einzige Datenquelle), Anfahrt NUR
+// Wolfratshausen, Formular sekundär. Stammdaten aus practice-data.ts.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import SprechzeitenTabelle from '../components/SprechzeitenTabelle.astro';
+import { CONTACT } from '../data/practice-data';
+import '../styles/subpage.css';
+
+const siteUrl = (Astro.site?.href ?? 'https://www.urologie-wor.de/').replace(/\/$/, '');
+const mapsWor = 'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent(`${CONTACT.address.street}, ${CONTACT.address.zip} ${CONTACT.address.city}`);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': siteUrl + '/#praxis',
+  name: 'Urologische Praxis Dr. med. Sandra Kurbin',
+  alternateName: 'Urologie Wolfratshausen – Dr. Kurbin',
+  description:
+    'Kontakt & Anfahrt der urologischen Praxis Dr. med. Sandra Kurbin in Wolfratshausen — telefonisch, online und persönlich. Adresse Moosbauerweg 5, Anfahrt und Parken.',
+  url: siteUrl + '/kontakt/',
+  telephone: '+49-8171-999499',
+  email: CONTACT.emailPatients,
+  medicalSpecialty: 'Urology',
+  address: { '@type': 'PostalAddress', streetAddress: CONTACT.address.street, addressLocality: CONTACT.address.city, postalCode: CONTACT.address.zip, addressRegion: 'BY', addressCountry: 'DE' },
+  areaServed: ['Wolfratshausen', 'Geretsried', 'Bad Tölz', 'Starnberg', 'Penzberg', 'Holzkirchen', 'München Süd'],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'reception',
+    telephone: '+49-8171-999499',
+    email: CONTACT.emailPatients,
+    availableLanguage: ['de'],
+  },
+};
+---
+
+<BaseLayout
+  title="Kontakt & Anfahrt | Urologie Wolfratshausen – Dr. med. Sandra Kurbin"
+  description="Kontakt & Anfahrt der Urologie-Praxis Dr. med. Sandra Kurbin in Wolfratshausen: telefonisch (08171 999 499), online und persönlich. Adresse Moosbauerweg 5, Anfahrt & Parken."
+  breadcrumbLabel="Kontakt & Anfahrt"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <SubpageHero parentLabel="Praxis" parentHref="/" current="Kontakt & Anfahrt">
+    <h1>Kontakt &amp; Anfahrt</h1>
+    <p class="subpage-hero-sub">
+      So erreichen Sie uns — telefonisch, online und persönlich in unserer Praxis in Wolfratshausen.
+    </p>
+  </SubpageHero>
+
+  <!-- ═══ KONTAKTWEGE (KI-Telefon zuerst) + Sprechzeiten ═══ -->
+  <section class="lead-section">
+    <div class="lead-inner lead-inner--single">
+      <div class="lead-text">
+        <h2>So erreichen Sie uns<br /><span style="color:var(--g600);font-weight:500;">am schnellsten telefonisch</span></h2>
+        <div class="kw-list">
+          <div class="kw kw--primary">
+            <span class="kw-ic"><i class="fas fa-phone"></i></span>
+            <div class="kw-body">
+              <p class="kw-label">Telefon · Digitale Rezeption</p>
+              <p class="kw-num"><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></p>
+              <p class="kw-desc">Sie sprechen ganz normal, in eigenen Worten und in aller Ruhe — Sie können sich Zeit lassen, und wenn etwas unklar bleibt, fragt der Assistent einfach nach. Kein Tasten-Menü, keine Ansage „Drücken Sie die 1" wie bei früheren Telefonsystemen: Er hört genau zu, erfasst Ihr Anliegen vollständig und leitet es an das Praxisteam weiter; wir rufen Sie kurzfristig zurück. So erreichen Sie uns ohne Warteschleife — und unser Team behält den Kopf frei für die Patienten vor Ort.</p>
+            </div>
+          </div>
+          <div class="kw">
+            <span class="kw-ic"><i class="fas fa-comment-sms"></i></span>
+            <div class="kw-body">
+              <p class="kw-label">SMS-Chat · Digitale Rezeption</p>
+              <p class="kw-main"><a href={`sms:${CONTACT.tel}`}>Per SMS schreiben</a></p>
+              <p class="kw-desc">Senden Sie uns eine Textnachricht an <a href={`sms:${CONTACT.tel}`}>{CONTACT.phone}</a> — unsere digitale Rezeption nimmt Terminanfragen und kurze Fragen auch schriftlich entgegen.</p>
+            </div>
+          </div>
+          <div class="kw">
+            <span class="kw-ic"><i class="fas fa-calendar-check"></i></span>
+            <div class="kw-body">
+              <p class="kw-label">Online-Termin</p>
+              <p class="kw-main"><a href="/termine-online/">Termin rund um die Uhr buchen</a></p>
+              <p class="kw-desc">Freie Zeiten direkt online wählen — der schnellste Weg zu einem Termin. <a href="/termine-online/">Zur Terminvergabe →</a></p>
+            </div>
+          </div>
+          <div class="kw">
+            <span class="kw-ic"><i class="fas fa-envelope"></i></span>
+            <div class="kw-body">
+              <p class="kw-label">Nachricht</p>
+              <p class="kw-main"><a href="#kontaktformular">Schriftliche Anfrage</a></p>
+              <p class="kw-desc">Für nicht-dringende Anliegen nutzen Sie als Patient bitte unser Kontaktformular. <a href="#kontaktformular">Zum Formular →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ANFAHRT — nur Wolfratshausen ═══ -->
+  <section class="alt-section" id="anfahrt">
+    <div class="alt-inner">
+      <div class="alt-block">
+        <div>
+          <p style="font-size:0.7rem;font-weight:700;color:var(--pd);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;">Anfahrt</p>
+          <h2>Zentral in Wolfratshausen</h2>
+          <p style="font-size:0.9375rem;color:var(--g600);line-height:1.7;margin-top:10px;">Urologische Praxis Dr. med. Sandra Kurbin<br />{CONTACT.address.street} · {CONTACT.address.zip} {CONTACT.address.city}</p>
+          <ul class="anfahrt-facts">
+            <li><i class="fas fa-car-side"></i><span><strong>Parken:</strong> Kostenlose Parkplätze direkt am Gebäude der Kreisklinik.</span></li>
+            <li><i class="fas fa-train"></i><span><strong>ÖPNV:</strong> S-Bahn S7 bis Wolfratshausen, ca. 400 m Fußweg.</span></li>
+            <li><i class="fas fa-wheelchair"></i><span><strong>Barrierefrei:</strong> Praxis ebenerdig und rollstuhlgerecht zugänglich.</span></li>
+            <li><i class="fas fa-location-dot"></i><span>Gelegen an der Kreisklinik Wolfratshausen.</span></li>
+          </ul>
+          <a href={mapsWor} target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:20px;"><i class="fas fa-diamond-turn-right"></i>Route planen</a>
+        </div>
+        <div class="map-card">
+          <i class="fas fa-map-location-dot map-pin"></i>
+          <p class="map-addr">{CONTACT.address.street}<br />{CONTACT.address.zip} {CONTACT.address.city}</p>
+          <p class="map-note">„Route planen" öffnet Google Maps — erst beim Klick werden Daten an Google übertragen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ KONTAKTFORMULAR (sekundär) + Kollegen/Partner ═══ -->
+  <section class="lead-section" id="kontaktformular">
+    <div class="lead-inner">
+      <div class="lead-text">
+        <h2>Schriftliche Anfrage<br /><span style="color:var(--g600);font-weight:500;">für nicht-dringende Anliegen</span></h2>
+        <p>Bitte beschreiben Sie Ihr Anliegen kurz. Wir antworten in der Regel innerhalb von ein bis zwei Werktagen. Für Termine ist die <a href="/termine-online/" style="color:var(--navy);text-decoration:underline;text-underline-offset:3px;">Online-Terminvergabe</a> der schnellere Weg.</p>
+        <p><strong>Bitte beachten:</strong> Für medizinische Notfälle wählen Sie <strong>112</strong>. Dieses Formular ist nicht für dringende Anliegen geeignet; Diagnosen stellen wir nicht per E-Mail.</p>
+
+        <form id="contactForm" class="contact-form">
+          <div class="form-row">
+            <label class="form-field">
+              <span class="form-label">Name <span class="form-required">*</span></span>
+              <input type="text" id="cf-name" name="name" required />
+            </label>
+            <label class="form-field">
+              <span class="form-label">Telefon</span>
+              <input type="tel" id="cf-phone" name="phone" placeholder="optional, für Rückrufe" />
+            </label>
+          </div>
+          <label class="form-field">
+            <span class="form-label">E-Mail <span class="form-required">*</span></span>
+            <input type="email" id="cf-email" name="email" required />
+          </label>
+          <label class="form-field">
+            <span class="form-label">Ihr Anliegen <span class="form-required">*</span></span>
+            <textarea id="cf-message" name="message" rows="6" required placeholder="Bitte beschreiben Sie kurz Ihr Anliegen."></textarea>
+          </label>
+          <label class="form-consent">
+            <input type="checkbox" id="cf-consent" name="consent" required />
+            <span>Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a> zur Kenntnis genommen und stimme der Verarbeitung meiner Angaben zur Beantwortung der Anfrage zu. <span class="form-required">*</span></span>
+          </label>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i>Nachricht senden</button>
+          <p style="font-size:0.8125rem;color:var(--g600);line-height:1.5;margin-top:4px;">Beim Absenden öffnet sich Ihr E-Mail-Programm, um die Nachricht zu übermitteln.</p>
+        </form>
+        <p style="margin-top:18px;padding:24px 28px;background:var(--ps);border:1px solid rgba(126,196,219,0.2);border-radius:12px;font-size:0.875rem;line-height:1.6;color:var(--g700);">Bitte senden Sie als Patient keine sensiblen Gesundheitsdaten (etwa Befunde oder Diagnosen) über das Formular. Für medizinische Details ist ein persönliches Gespräch oder ein Anruf der sichere Weg.</p>
+      </div>
+
+      <aside class="lead-side">
+        <h4>Für Kollegen &amp; Partner</h4>
+        <ul>
+          <li><i class="fas fa-envelope"></i><span>Anfragen von Praxen, Kliniken, Kollegen, Behörden, Lieferanten oder Medien: <a href={`mailto:${CONTACT.email}`} style="color:var(--pd);font-weight:600;">{CONTACT.email}</a></span></li>
+          <li><i class="fas fa-envelope"></i><span>Rechnungen &amp; Buchhaltung: <a href="mailto:rechnung@kurbin.de" style="color:var(--pd);font-weight:600;">rechnung@kurbin.de</a></span></li>
+          <li><i class="fas fa-phone"></i><span>Administratives telefonisch zu den Sprechzeiten.</span></li>
+        </ul>
+        <p style="margin-top:14px;font-size:0.8125rem;line-height:1.5;color:var(--g600);">E-Mails an unsere Geschäfts-Postfächer unterliegen gesetzlichen Aufbewahrungsfristen.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══ CTA-CLOSER ═══ -->
+  <section class="cta-closer">
+    <div class="cta-closer-inner">
+      <div class="cta-closer-text">
+        <p class="lead">Schneller ans Ziel</p>
+        <h2>Termin direkt vereinbaren</h2>
+        <p class="body">Für neue Termine ist die Online-Terminvereinbarung der schnellste Weg — für Kassen- und Privatpatienten sowie Selbstzahler.</p>
+      </div>
+      <div class="cta-buttons">
+        <a href="/termine-online/" class="btn btn-primary"><i class="fas fa-calendar-check"></i>Termin</a>
+        <a href={`tel:${CONTACT.tel}`} class="btn btn-outline"><i class="fas fa-phone"></i><span class="phone-num">{CONTACT.phoneDisplay}</span><span class="phone-action">Anrufen</span></a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    /* Kontakt & Anfahrt — seiten-eigene Bausteine (Mockup-Pattern). */
+    /* Erste Sektion ohne Aside → einspaltig (sonst klafft eine leere Spalte). */
+    .lead-inner--single{grid-template-columns:1fr;max-width:760px;}
+    .kw-list{display:flex;flex-direction:column;gap:12px;margin-top:6px;}
+    .kw{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border:1px solid var(--g200);border-radius:14px;background:#fff;}
+    .kw--primary{background:var(--ps);border-color:rgba(126,196,219,0.32);}
+    .kw-ic{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid rgba(126,196,219,0.32);display:flex;align-items:center;justify-content:center;color:var(--pd);font-size:1.05rem;flex-shrink:0;}
+    .kw-body{min-width:0;flex:1;}
+    .kw-label{font-size:0.7rem;font-weight:700;color:var(--pd);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px;}
+    .kw-num{font-size:1.375rem;font-weight:700;color:var(--navy);letter-spacing:-0.02em;font-variant-numeric:tabular-nums;line-height:1.1;margin-bottom:4px;}
+    .kw-num a{color:var(--navy);}
+    .kw-main{font-size:1.0625rem;font-weight:600;color:var(--navy);letter-spacing:-0.01em;margin-bottom:3px;}
+    .kw-main a{color:var(--navy);}
+    .kw-desc{font-size:0.875rem;color:var(--g600);line-height:1.55;}
+    .kw-desc a{color:var(--pd);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+    .anfahrt-facts{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:16px;}
+    .anfahrt-facts li{display:flex;gap:12px;font-size:0.9375rem;color:var(--g700);line-height:1.5;}
+    .anfahrt-facts li i{color:var(--pd);font-size:0.9rem;margin-top:3px;flex-shrink:0;width:18px;text-align:center;}
+    .map-card{border:1px solid var(--g200);border-radius:16px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px;background:repeating-linear-gradient(45deg,var(--g50),var(--g50) 12px,#fff 12px,#fff 24px);}
+    .map-card .map-pin{font-size:1.7rem;color:var(--pd);}
+    .map-card .map-addr{font-size:0.9375rem;font-weight:600;color:var(--navy);line-height:1.5;}
+    .map-card .map-note{font-size:0.75rem;color:var(--g600);line-height:1.5;max-width:280px;}
+    /* Kontaktformular */
+    .contact-form{display:flex;flex-direction:column;gap:14px;margin-top:20px;}
+    .form-row{display:flex;gap:14px;}
+    .form-field{display:flex;flex-direction:column;gap:6px;flex:1;}
+    .form-label{font-size:0.8125rem;font-weight:600;color:var(--navy);}
+    .form-required{color:var(--a);}
+    .contact-form input,.contact-form textarea{font-family:inherit;font-size:0.9375rem;color:var(--navy);padding:11px 14px;border:1px solid var(--g200);border-radius:10px;background:var(--g50);transition:border-color .18s ease,background .18s ease;}
+    .contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--p);background:#fff;}
+    .form-consent{display:flex;gap:10px;align-items:flex-start;font-size:0.8125rem;color:var(--g600);line-height:1.5;}
+    .form-consent input{margin-top:3px;flex-shrink:0;}
+    .form-consent a{color:var(--pd);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+    .contact-form .btn-primary{align-self:flex-start;}
+    @media(max-width:560px){ .form-row{flex-direction:column;} }
+  </style>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('contactForm');
+      if (!form) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('cf-name').value;
+        var phone = document.getElementById('cf-phone').value;
+        var email = document.getElementById('cf-email').value;
+        var message = document.getElementById('cf-message').value;
+        var body = 'Nachricht von: ' + name + '\n' + 'E-Mail: ' + email + '\n';
+        if (phone) body += 'Telefon: ' + phone + '\n';
+        body += '\n' + message;
+        window.location.href = 'mailto:anmeldung@urologie-wor.de?subject=' +
+          encodeURIComponent('Anfrage über die Website') + '&body=' + encodeURIComponent(body);
+      });
+    })();
+  </script>
+</BaseLayout>

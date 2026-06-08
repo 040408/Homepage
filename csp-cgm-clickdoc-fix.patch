@@ -1,0 +1,32 @@
+diff --git a/dist/.htaccess b/dist/.htaccess
+index 6cba3b4d..d47577de 100644
+--- a/dist/.htaccess
++++ b/dist/.htaccess
+@@ -110,7 +110,10 @@
+   # Content Security Policy
+   # 'unsafe-inline' für Scripts: Astro inline JS (Mobile-Menü u.a.)
+   # 'unsafe-inline' für Styles: Tailwind (inlineStylesheets: always)
+-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://assistant.clickdoc.de https://cdn.matomo.cloud; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://home.cgm-life.de https://www.google.com; connect-src 'self' https://urologiewor.matomo.cloud; object-src 'none'; base-uri 'self'; form-action 'self'"
++  # frame-src: CGM LIFE eServices (Terminbuchung). home.cgm-life.de leitet auf
++  # clickdoc.de weiter; der Buchungs-Flow navigiert das iframe zudem über CGM-LIFE-
++  # Subdomains (Login) – deshalb beide Familien (Apex + Wildcard) freigeben.
++  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://assistant.clickdoc.de https://cdn.matomo.cloud; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://cgm-life.de https://*.cgm-life.de https://cgmlife.com https://*.cgmlife.com https://clickdoc.de https://*.clickdoc.de https://www.google.com; connect-src 'self' https://urologiewor.matomo.cloud; object-src 'none'; base-uri 'self'; form-action 'self'"
+ 
+   # Browserfunktionen einschränken
+   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+diff --git a/public/.htaccess b/public/.htaccess
+index 6cba3b4d..d47577de 100644
+--- a/public/.htaccess
++++ b/public/.htaccess
+@@ -110,7 +110,10 @@
+   # Content Security Policy
+   # 'unsafe-inline' für Scripts: Astro inline JS (Mobile-Menü u.a.)
+   # 'unsafe-inline' für Styles: Tailwind (inlineStylesheets: always)
+-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://assistant.clickdoc.de https://cdn.matomo.cloud; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://home.cgm-life.de https://www.google.com; connect-src 'self' https://urologiewor.matomo.cloud; object-src 'none'; base-uri 'self'; form-action 'self'"
++  # frame-src: CGM LIFE eServices (Terminbuchung). home.cgm-life.de leitet auf
++  # clickdoc.de weiter; der Buchungs-Flow navigiert das iframe zudem über CGM-LIFE-
++  # Subdomains (Login) – deshalb beide Familien (Apex + Wildcard) freigeben.
++  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://assistant.clickdoc.de https://cdn.matomo.cloud; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; frame-src https://cgm-life.de https://*.cgm-life.de https://cgmlife.com https://*.cgmlife.com https://clickdoc.de https://*.clickdoc.de https://www.google.com; connect-src 'self' https://urologiewor.matomo.cloud; object-src 'none'; base-uri 'self'; form-action 'self'"
+ 
+   # Browserfunktionen einschränken
+   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"

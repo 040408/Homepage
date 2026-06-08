@@ -1,0 +1,1961 @@
+---
+// Main landing page for Urologie Wolfratshausen
+
+// Image Optimization
+import { Image } from 'astro:assets';
+import sprechzimmerImage from '../images/sprechzimmer.jpg';
+import behandlungsraumImage from '../images/Behandlungsraum.jpg';
+import wartezimmerImage from '../images/Wartezimmer.jpg';
+import emsellaGeraetImage from '../images/emsella-geraet.jpg';
+import emsellaFrauImage from '../images/emsella-frau-stuhl.jpg';
+import emsellaMannImage from '../images/emsella-mann-stuhl.png';
+import emsellaMannFrauImage from '../images/emsella-mann-frau-stuhl.png';
+import drDudekImage from '../images/dr-dudek.jpg';
+import drKurbinImage from '../images/0H2A5416-1.jpg';
+import ultraschallImage from '../images/Grafik_Ultraschall_Beckenboden-vor-Emsella.jpg';
+import emsellaVorherImage from '../images/Emsella_PIC_Grafik_vorher_DE100.png';
+import emsellaNachherImage from '../images/Emsella_PIC_Grafik_nachher_DE100.png';
+import SprechzeitenTabelle from '../components/SprechzeitenTabelle.astro';
+import PatientTypeSelector from '../components/PatientTypeSelector.astro';
+
+// Preload-URLs für Hero-Bilder zur Build-Zeit generieren
+import { getImage } from 'astro:assets';
+const drKurbinPreload600 = await getImage({ src: drKurbinImage, width: 600, format: 'webp', quality: 85 });
+const drKurbinPreload760 = await getImage({ src: drKurbinImage, width: 760, format: 'webp', quality: 85 });
+---
+
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- Archiv-Seite (alte Landingpage) — nie indexieren. -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Favicon - Safari-optimiert (Apple-Touch-Icon zuerst, dann PNG, dann SVG) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5347c3a4">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=227b6439">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=b17245cd">
+  <link rel="icon" href="/favicon.ico?v=afd9b83d" sizes="48x48">
+
+  <!-- Primary SEO Tags -->
+  <title>Urologe Wolfratshausen | Dr. Kurbin – München Süd</title>
+  <meta name="description" content="Urologie Wolfratshausen – Ihr Urologe Dr. Sandra Kurbin ✓ Fachärztin für Urologie ✓ Kassen- & Privatpatienten ✓ EMSELLA® ✓ Online-Termine ☎ +49 (0) 8171 999 499">
+  <meta name="keywords" content="urologie wolfratshausen, urologe wolfratshausen, emsella münchen, emsella wolfratshausen, emsella münchen süd, beckenboden therapie münchen, inkontinenz behandlung münchen, urologische praxis wolfratshausen, facharzt urologie wolfratshausen, dr kurbin, urologe süden münchen, prostata vorsorge, blasenspiegelung">
+  <link rel="canonical" href="https://www.urologie-wor.de/">
+
+  <!-- Local SEO -->
+  <meta name="geo.region" content="DE-BY">
+  <meta name="geo.placename" content="Wolfratshausen">
+  <meta name="geo.position" content="47.9114449;11.4285623">
+
+  <!-- Font Awesome 6 - Lokal gehostet (Solid + Brands), async geladen -->
+  <link rel="stylesheet" href="/css/fontawesome.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/css/fontawesome.min.css"></noscript>
+
+  <!-- Preload Hero-Portrait (LCP-Element) -->
+  <link
+    rel="preload"
+    as="image"
+    type="image/webp"
+    imagesrcset={`${drKurbinPreload600.src} 600w, ${drKurbinPreload760.src} 760w`}
+    imagesizes="(max-width: 768px) 100vw, 50vw"
+  >
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Urologie Wolfratshausen | Urologe Dr. Sandra Kurbin">
+  <meta property="og:description" content="Ihre Fachärztin für Urologie in Wolfratshausen. Moderne urologische Diagnostik, Therapie und Vorsorge im Süden von München. Jetzt Termin vereinbaren!">
+  <meta property="og:url" content="https://www.urologie-wor.de/">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Urologie Wolfratshausen - Dr. Sandra Kurbin">
+  <meta property="og:image" content="https://www.urologie-wor.de/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Urologische Praxis Dr. med. Sandra Kurbin in Wolfratshausen">
+
+  <!-- Optimized H1 Typography + iOS Optimizations -->
+  <style>
+    /* ========================================
+       iOS SAFE AREA SUPPORT
+       ======================================== */
+    :root {
+      /* iOS Safe Area Insets für Notch, Dynamic Island, Home Indicator */
+      --safe-area-inset-top: env(safe-area-inset-top);
+      --safe-area-inset-bottom: env(safe-area-inset-bottom);
+      --safe-area-inset-left: env(safe-area-inset-left);
+      --safe-area-inset-right: env(safe-area-inset-right);
+    }
+
+    /* Scrollbar-Platz reservieren, verhindert Layout-Shift beim Laden */
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    /* ========================================
+       iOS TOUCH & SCROLL OPTIMIZATIONS
+       ======================================== */
+    body {
+      /* Smooth Scrolling für iOS Safari */
+      -webkit-overflow-scrolling: touch;
+      /* Verhindert Bounce bei Scroll-Ende (optional) */
+      overscroll-behavior-y: contain;
+    }
+
+    /* Deaktiviert iOS Long-Press Callout-Menü auf nicht-interaktiven Elementen */
+    * {
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Aktiviert Callout nur für Links und Buttons */
+    a, button, input, textarea, select {
+      -webkit-touch-callout: default;
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    }
+
+    /* ========================================
+       H1 TYPOGRAPHY OPTIMIZATION
+       ======================================== */
+    h1 {
+      font-weight: 800; /* Extrabold für mehr Präsenz */
+      letter-spacing: -0.025em; /* Tighter tracking für professionellen Look */
+      line-height: 1.1; /* Optimale Lesbarkeit */
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    /* ========================================
+       SMOOTH TRANSITIONS (Apple-Style)
+       ======================================== */
+    a, button {
+      transition-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+
+    /* ========================================
+       APPLE GLASS EFFECT (Subtiler Medical Glass)
+       ======================================== */
+    .glass-header {
+      background-color: rgba(255, 255, 255, 0.82);
+      /* Glass-Effekt erst nach Scroll aktivieren (vermeidet LCP-blockierendes Compositing) */
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    .glass-header.scrolled {
+      background-color: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+    }
+
+    .glass-cta-bar {
+      background-color: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+    }
+
+    /* Smooth transition beim Scrollen — nur visuelle Properties, kein Layout-Shift */
+    .glass-header {
+      transition: background-color 0.3s cubic-bezier(0.4, 0.0, 0.2, 1),
+                  backdrop-filter 0.3s cubic-bezier(0.4, 0.0, 0.2, 1),
+                  -webkit-backdrop-filter 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+
+    /* Mobile Drawer */
+    #mobile-menu.drawer-open {
+      transform: translateX(0);
+    }
+    #mobile-menu-overlay.drawer-open {
+      opacity: 1;
+    }
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    /* ========================================
+       ACCORDION STYLING (SEO-optimiert)
+       ======================================== */
+    details {
+      transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+
+    details summary {
+      list-style: none; /* Entfernt Standard-Dreieck */
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Entfernt Standard-Marker in allen Browsern */
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Animiert das Öffnen auf Desktop */
+    @media (min-width: 768px) {
+      details[open] {
+        animation: fadeIn 0.3s ease-in-out;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-gray-800 text-sm sm:text-base">
+
+  <!-- Skip Link für Barrierefreiheit -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-navy-apobank focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:font-bold">
+    Zum Hauptinhalt springen
+  </a>
+
+  <!-- Header/Navigation - iOS Safe Area optimiert mit Apple Glass Effect -->
+  <header class="glass-header shadow-sm sticky top-0 z-50" role="banner" style="padding-top: var(--safe-area-inset-top, 0px);">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between h-[72px]">
+        <!-- Logo -->
+        <div class="flex items-center">
+          <a href="/" aria-label="Zur Startseite" class="flex items-center">
+            <svg class="h-11 w-auto" viewBox="0 0 1167 280" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+              <g transform="matrix(4.16667,0,0,4.16667,-3,-4.25013)">
+                <g id="Ebene-1">
+                  <g>
+                    <g transform="matrix(1,0,0,1,1.291,14.5545)">
+                      <path d="M0,39.37C0,32.74 4.618,27.765 10.131,27.765C14.129,27.765 17.092,30.599 17.092,33.153C17.092,34.743 16.059,36.608 14.129,36.608C12.818,36.608 11.232,35.432 10.889,33.774C10.544,31.981 9.581,30.527 7.995,30.458C6.203,30.599 3.582,33.567 3.651,37.988C3.72,44.064 9.44,50.148 17.506,50.148C28.187,50.148 35.493,42.549 35.493,33.774C35.493,24.174 31.496,18.578 29.015,12.569C27.017,7.733 25.5,3.59 25.5,0.067C25.5,-7.254 31.289,-13.193 38.803,-13.193C46.659,-13.193 47.831,-8.016 47.763,-6.08C47.763,-4.699 46.385,-2.834 44.246,-2.834C42.868,-2.834 41.766,-4.147 41.766,-5.321C41.766,-6.427 42.179,-7.254 42.524,-8.016C43.282,-9.672 41.766,-11.193 38.526,-11.193C34.253,-11.193 30.601,-7.531 30.808,-1.867C30.945,2.001 32.6,5.801 34.874,10.635C37.699,16.646 41.215,22.31 41.215,29.838C41.215,42.684 31.015,52.563 17.022,52.563C5.514,52.563 0,45.653 0,39.37" style="fill:rgb(99,178,233);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,61.3584,60.7637)">
+                      <path d="M0,-51.6C0.896,-54.639 0.343,-56.02 -2.275,-56.02L-3.999,-56.02C-4.549,-56.02 -4.756,-56.296 -4.618,-56.711L-4.136,-58.16C-3.999,-58.507 -3.791,-58.576 -3.31,-58.576C-2.688,-58.576 -0.208,-58.369 4.411,-58.369C9.924,-58.369 11.993,-58.576 12.819,-58.576C13.233,-58.576 13.302,-58.298 13.233,-57.885L13.026,-56.573C12.958,-56.088 12.749,-56.02 12.2,-56.02L10.544,-56.02C8.202,-56.02 6.754,-54.984 6.134,-52.704L1.102,-35.229C3.033,-36.195 22.399,-52.082 23.502,-53.741C24.397,-55.052 24.122,-56.158 22.261,-56.158L21.435,-56.158C20.952,-56.158 20.814,-56.502 20.884,-56.849L21.16,-58.091C21.296,-58.507 21.504,-58.644 21.916,-58.644C22.606,-58.644 25.501,-58.438 29.497,-58.438C33.634,-58.438 35.563,-58.644 36.183,-58.644C36.803,-58.644 37.01,-58.369 36.942,-58.024L36.667,-56.779C36.527,-56.365 36.459,-56.088 35.977,-56.088L33.842,-56.088C31.773,-56.088 29.98,-55.052 28.396,-53.808C27.155,-52.912 9.028,-38.543 7.789,-37.578C11.923,-27.56 20.884,-9.739 27.087,-2.625C29.086,-0.346 33.357,4.559 38.183,4.559C42.388,4.559 45.005,2.074 44.454,-0.556C44.11,-2.417 44.937,-3.727 46.04,-3.727C47.28,-3.798 48.384,-2.764 48.384,-1.176C48.384,2.21 44.523,7.044 36.735,7.044C31.498,7.044 25.362,3.87 19.573,-3.727C15.646,-8.844 8.202,-22.726 3.377,-34.607L0.343,-32.535L-3.378,-18.996C-4.273,-15.958 -3.239,-14.437 -1.035,-14.437L0.688,-14.437C1.033,-14.437 1.24,-14.228 1.17,-13.748L0.896,-12.435C0.827,-12.088 0.62,-11.882 0,-11.882C-0.758,-11.882 -3.791,-12.088 -8.479,-12.088C-13.647,-12.088 -15.715,-11.882 -16.196,-11.882C-16.61,-11.882 -16.817,-12.226 -16.748,-12.642L-16.474,-13.883C-16.403,-14.228 -16.266,-14.437 -15.715,-14.437L-13.785,-14.437C-11.992,-14.437 -10.063,-15.682 -9.374,-18.097L0,-51.6Z" style="fill:rgb(99,178,233);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(-1,0.000217425,0.000217425,1,81.0309,32.6171)">
+                      <path d="M-85.98,15.813L-3.193,15.813L4.892,-0.028L-90.878,-0.008L-85.98,15.813Z" style="fill:rgb(213,232,247);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,119.136,12.944)">
+                      <path d="M0,3.999C-2.321,11.252 -7.217,15.139 -13.563,15.139C-19.911,15.139 -22.315,11.252 -19.988,3.999L-15.129,-11.14L-11.444,-11.14L-16.145,3.517C-17.736,8.476 -17.278,11.882 -12.52,11.882C-7.76,11.882 -5.121,8.476 -3.534,3.517L1.159,-11.14L4.845,-11.14L0,3.999Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,130.502,16.5349)">
+                      <path d="M0,-3.627L3.135,-3.627C6.639,-3.627 9.199,-5.181 9.99,-7.66C10.734,-9.992 9.438,-11.473 6.047,-11.473L2.507,-11.473L0,-3.627ZM-0.136,-14.731L6.166,-14.731C11.252,-14.731 15.893,-13.917 13.921,-7.735C12.918,-4.59 9.886,-2.368 6.734,-1.849L6.711,-1.776C7.713,-1.332 8.088,-0.777 8.391,0.815L9.978,11.104L5.772,11.104L4.683,2.147C4.344,-0.37 3.128,-0.37 1.173,-0.37L-1.041,-0.37L-4.708,11.104L-8.397,11.104L-0.136,-14.731Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,156.845,4.6178)">
+                      <path d="M0,20.208C5.938,20.208 10.06,15.247 11.695,10.104C13.365,4.848 12.119,-0.038 6.431,0C0.766,-0.038 -3.592,4.848 -5.267,10.104C-6.906,15.247 -5.941,20.208 0,20.208M7.467,-3.257C15.279,-3.257 18.04,2.441 15.605,10.104C13.113,17.951 6.822,23.465 -1.037,23.465C-8.897,23.465 -11.678,17.951 -9.176,10.104C-6.733,2.441 -0.348,-3.257 7.467,-3.257" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,181.76,27.6394)">
+                      <path d="M0,-25.835L3.686,-25.835L-3.478,-3.259L7.294,-3.259L6.262,0L-8.201,0L0,-25.835Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,204.009,4.6178)">
+                      <path d="M0,20.208C5.94,20.208 10.053,15.247 11.677,10.104C13.336,4.848 12.078,-0.038 6.388,0C0.726,-0.038 -3.624,4.848 -5.287,10.104C-6.915,15.247 -5.939,20.208 0,20.208M7.417,-3.257C15.23,-3.257 18.003,2.441 15.585,10.104C13.108,17.951 6.828,23.465 -1.03,23.465C-8.888,23.465 -11.681,17.951 -9.195,10.104C-6.77,2.441 -0.395,-3.257 7.417,-3.257" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,247.001,23.0492)">
+                      <path d="M0,-16.655C-1.433,-17.84 -3.198,-18.431 -6.516,-18.431C-12.449,-18.431 -17.759,-14.102 -19.579,-8.328C-21.492,-2.258 -18.411,1.777 -13.062,1.777C-10.516,1.777 -9.771,1.519 -8.789,1.331L-6.321,-6.513L-11.743,-6.513L-10.788,-9.548L-1.68,-9.548L-5.903,3.887C-7.459,4.366 -10.103,5.033 -14.122,5.033C-22.278,5.033 -26.046,-0.221 -23.454,-8.439C-20.944,-16.396 -13.526,-21.688 -5.676,-21.688C-1.916,-21.688 -0.433,-21.133 1.47,-20.394L0,-16.655Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,255.532,27.6394)">
+                      <path d="M0,-25.835L3.684,-25.835L-4.427,0L-8.115,0L0,-25.835Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,265.964,27.6394)">
+                      <path d="M0,-25.835L14.409,-25.835L13.39,-22.577L2.664,-22.577L0.298,-15.029L10.071,-15.029L9.051,-11.77L-0.724,-11.77L-3.392,-3.259L7.343,-3.259L6.322,0L-8.104,0L0,-25.835Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,170.108,34.5914)">
+                      <path d="M0,11.836L2.27,11.836C5.987,11.836 8.638,9.956 9.933,5.872C11.105,2.172 9.396,-0.006 6.285,-0.006L3.758,-0.006L0,11.836ZM2.23,-2.002L6.68,-2.002C11.152,-2.002 13.799,0.901 12.253,5.778C10.571,11.091 6.626,13.838 1.655,13.838L-2.797,13.838L2.23,-2.002Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,186.523,48.1551)">
+                      <path d="M0,-11.3L1.903,-11.3L1.336,-9.508L1.379,-9.508C2.3,-10.708 3.741,-11.574 4.907,-11.574C5.512,-11.574 5.795,-11.505 6.197,-11.413L5.594,-9.508C5.279,-9.666 4.88,-9.712 4.534,-9.712C2.719,-9.712 0.954,-7.896 0.035,-4.992L-1.633,0.274L-3.666,0.274L0,-11.3Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,190.155,48.4294)">
+                      <path d="M0,-2.544L2.419,-2.544L1.614,0L-0.806,0L0,-2.544Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,206.615,48.4295)">
+                      <path d="M0,-15.84L2.16,-15.84L-0.039,-8.874L8.597,-15.84L11.472,-15.84L2.02,-8.352L7.035,0L3.879,0L-0.391,-7.762L-2.842,0L-5.004,0L0,-15.84Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,225.486,37.1254)">
+                      <path d="M0,11.304L-1.969,11.304L-1.39,9.464L-1.435,9.464C-2.456,10.779 -4.177,11.574 -5.71,11.574C-8.565,11.574 -9.252,9.711 -8.272,6.604L-6.105,-0.27L-4.077,-0.27L-5.965,5.719C-6.814,8.417 -6.668,9.736 -4.931,9.85C-2.616,9.85 -0.963,7.9 -0.077,5.085L1.609,-0.27L3.644,-0.27L0,11.304Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,232.587,48.1551)">
+                      <path d="M0,-11.3L1.905,-11.3L1.342,-9.508L1.385,-9.508C2.303,-10.708 3.741,-11.574 4.908,-11.574C5.512,-11.574 5.792,-11.505 6.194,-11.413L5.596,-9.508C5.28,-9.666 4.883,-9.712 4.537,-9.712C2.722,-9.712 0.962,-7.896 0.048,-4.992L-1.608,0.274L-3.642,0.274L0,-11.3Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,245.834,41.7993)">
+                      <path d="M0,-3.491C-2.199,-3.491 -3.951,-1.29 -4.628,0.864C-5.234,2.792 -5.034,5.176 -2.743,5.176C-0.558,5.176 1.153,2.612 1.681,0.797C2.378,-1.29 2.204,-3.491 0,-3.491M-3.123,-10.391L-1.092,-10.391L-3.302,-3.356L-3.261,-3.356C-2.3,-4.423 -0.948,-5.219 0.977,-5.219C4.172,-5.219 4.867,-2.471 3.892,0.637C2.895,3.815 0.522,6.9 -2.81,6.9C-4.776,6.9 -5.7,5.855 -5.969,4.995L-6.012,4.995L-6.525,6.63L-8.473,6.63L-3.123,-10.391Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,254.464,43.4351)">
+                      <path d="M0,-6.58L2.03,-6.58L-1.599,4.994L-3.63,4.994L0,-6.58ZM2.972,-9.166L0.681,-9.166L1.437,-11.574L3.728,-11.574L2.972,-9.166Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                    <g transform="matrix(1,0,0,1,260.213,48.1551)">
+                      <path d="M0,-11.3L1.968,-11.3L1.392,-9.461L1.433,-9.461C2.45,-10.779 4.172,-11.574 5.704,-11.574C8.559,-11.574 9.25,-9.712 8.277,-6.604L6.124,0.274L4.089,0.274L5.966,-5.719C6.811,-8.419 6.663,-9.736 4.923,-9.847C2.613,-9.847 0.962,-7.896 0.08,-5.081L-1.599,0.274L-3.627,0.274L0,-11.3Z" style="fill:rgb(255,102,0);fill-rule:nonzero;"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-button"
+          class="md:hidden text-navy-apobank hover:text-accent transition p-3"
+          aria-label="Menü öffnen"
+          aria-expanded="false"
+        >
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex space-x-6" role="navigation" aria-label="Hauptnavigation">
+          <!-- Leistungsangebot with Dropdown -->
+          <div class="relative group">
+            <a href="/leistungsangebot/" class="hover:text-primary transition flex items-center">
+              Leistungsangebot
+              <svg class="ml-1 w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <div class="absolute left-0 mt-2 w-72 bg-white shadow-lg rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+              <div class="py-2">
+                <a href="/leistungsangebot/" class="block px-4 py-2 text-sm hover:bg-gray-100 hover:text-primary transition font-semibold border-b border-gray-200">
+                  Alle Leistungen
+                </a>
+                <a href="/diagnostik/" class="block px-4 py-2 text-sm hover:bg-gray-100 hover:text-primary transition">
+                  Diagnostik
+                </a>
+                <a href="/vorsorge/" class="block px-4 py-2 text-sm hover:bg-gray-100 hover:text-primary transition">
+                  Vorsorge
+                </a>
+                <a href="/ambulantes-operieren/" class="block px-4 py-2 text-sm hover:bg-gray-100 hover:text-primary transition">
+                  Ambulantes Operieren
+                </a>
+                <a href="/stationaere-eingriffe/" class="block px-4 py-2 text-sm hover:bg-gray-100 hover:text-primary transition">
+                  Stationäre Eingriffe
+                </a>
+                <a href="/therapie-der-blase-mit-botox/" class="block px-4 py-2 text-sm hover:bg-gray-100 hover:text-primary transition">
+                  Therapie mit Botox
+                </a>
+                <a href="/akupunktur/" class="block px-4 py-2 text-sm hover:bg-gray-100 hover:text-primary transition">
+                  Akupunktur
+                </a>
+                <a href="/psychosomatik/" class="block px-4 py-2 text-sm hover:bg-gray-100 hover:text-primary transition">
+                  Psychosomatik
+                </a>
+                <a href="/fuer-experten/" class="block px-4 py-2 text-sm hover:bg-gray-100 hover:text-primary transition border-t border-gray-200">
+                  Für Fachpersonal
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Beckenboden / EMSella -->
+          <a href="/emsella/" class="hover:text-primary transition">
+            Beckenboden (EMSELLA®)
+          </a>
+
+          <a href="/termine-online/" class="hover:text-primary transition">Termine online</a>
+
+          <a href="/sprechzeiten/" class="hover:text-primary transition">Sprechzeiten</a>
+
+          <!-- Kontakt with Dropdown -->
+          <div class="relative group">
+            <a href="/kontakt/" class="hover:text-primary transition flex items-center">
+              Kontakt
+              <svg class="ml-1 w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <div class="absolute left-0 mt-2 w-72 bg-white shadow-lg rounded-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+              <div class="py-2">
+                <a href="/kontakt/" class="block px-4 py-2 text-sm hover:bg-gray-100 hover:text-primary transition font-semibold border-b border-gray-200">
+                  Kontakt & Anfragen
+                </a>
+                <a href="/kontaktdaten-wolfratshausen/" class="block px-4 py-2 text-sm hover:bg-gray-100 hover:text-primary transition">
+                  Wolfratshausen (Praxis)
+                </a>
+                <a href="/urologie-starnberg/" class="block px-4 py-2 text-sm hover:bg-gray-100 hover:text-primary transition">
+                  Starnberg (Klinikum)
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Mobile CTA Bar (nur Mobile) - iOS Safe Area optimiert mit Apple Glass Effect -->
+  <div id="mobile-cta-bar" class="md:hidden sticky z-40 glass-cta-bar border-b-2 border-gray-200 shadow-md" style="top: calc(72px + var(--safe-area-inset-top, 0px));">
+    <div class="container mx-auto px-4 py-2" style="padding-left: max(1rem, var(--safe-area-inset-left, 1rem)); padding-right: max(1rem, var(--safe-area-inset-right, 1rem));">
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Jetzt Anrufen Button -->
+        <a
+          href="tel:+498171999499"
+          class="flex items-center justify-center bg-accent hover:bg-accent-dark text-white font-bold py-3 px-4 rounded-lg transition shadow text-sm"
+        >
+          <i class="fas fa-phone mr-2"></i>
+          Jetzt Anrufen
+        </a>
+        <!-- Online-Termin Button -->
+        <a
+          href="/termine-online/"
+          class="flex items-center justify-center bg-accent hover:bg-accent-dark text-white font-bold py-3 px-4 rounded-lg transition shadow text-sm"
+        >
+          <i class="fas fa-calendar-check mr-2"></i>
+          Online-Termin
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Practice Status Banner (unter CTA Bar) -->
+  <div id="mobile-practice-status" class="md:hidden sticky z-30 hidden transition-all duration-300 ease-in-out" style="top: calc(141px + var(--safe-area-inset-top, 0px));">
+    <div class="bg-blue-50/95 backdrop-blur-sm border-b border-primary/20 px-4 py-2" style="padding-left: max(1rem, var(--safe-area-inset-left, 1rem)); padding-right: max(1rem, var(--safe-area-inset-right, 1rem));">
+      <div class="flex items-center gap-2 text-center justify-center">
+        <i class="fas fa-info-circle text-primary-dark text-xs flex-shrink-0"></i>
+        <span id="mobile-practice-status-text" class="text-xs text-gray-700"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden opacity-0 transition-opacity duration-300"></div>
+
+  <!-- Mobile Slide-in Drawer -->
+  <nav
+    id="mobile-menu"
+    class="fixed top-0 left-0 h-full w-72 max-w-[80vw] bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out md:hidden overflow-y-auto"
+    style="padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);"
+  >
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between p-4 border-b border-gray-200">
+      <span class="font-bold text-navy-apobank text-lg">Menü</span>
+      <button id="mobile-menu-close" class="p-2 text-gray-500 hover:text-navy-apobank transition rounded-lg" aria-label="Menü schließen">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menüinhalt -->
+    <div class="px-4 py-4 space-y-3">
+      <!-- Leistungsangebot Section -->
+      <div>
+        <a href="/leistungsangebot/" class="block py-2 text-gray-800 hover:text-primary transition font-semibold">
+          Leistungsangebot
+        </a>
+        <div class="ml-6 space-y-2 mt-2">
+          <a href="/diagnostik/" class="block py-1 text-sm text-gray-700 hover:text-primary transition">
+            Diagnostik
+          </a>
+          <a href="/vorsorge/" class="block py-1 text-sm text-gray-700 hover:text-primary transition">
+            Vorsorge
+          </a>
+          <a href="/ambulantes-operieren/" class="block py-1 text-sm text-gray-700 hover:text-primary transition">
+            Ambulantes Operieren
+          </a>
+          <a href="/stationaere-eingriffe/" class="block py-1 text-sm text-gray-700 hover:text-primary transition">
+            Stationäre Eingriffe
+          </a>
+          <a href="/therapie-der-blase-mit-botox/" class="block py-1 text-sm text-gray-700 hover:text-primary transition">
+            Therapie mit Botox
+          </a>
+          <a href="/akupunktur/" class="block py-1 text-sm text-gray-700 hover:text-primary transition">
+            Akupunktur
+          </a>
+          <a href="/psychosomatik/" class="block py-1 text-sm text-gray-700 hover:text-primary transition">
+            Psychosomatik
+          </a>
+          <a href="/fuer-experten/" class="block py-1 text-sm text-gray-700 hover:text-primary transition border-t border-gray-200 pt-2 mt-2">
+            Für Fachpersonal
+          </a>
+        </div>
+      </div>
+
+      <!-- Beckenboden / EMSella -->
+      <a href="/emsella/" class="block py-2 text-gray-800 hover:text-primary transition font-medium">
+        Beckenboden-Therapie (EMSELLA®)
+      </a>
+
+      <a href="/termine-online/" class="block py-2 text-gray-800 hover:text-primary transition font-medium border-t border-gray-200 pt-3">
+        <i class="fas fa-calendar-check text-primary-dark mr-3 w-5"></i>
+        Termine online
+      </a>
+
+      <!-- Sprechzeiten -->
+      <a href="/sprechzeiten/" class="block py-2 text-gray-800 hover:text-primary transition font-medium">
+        Sprechzeiten
+      </a>
+
+      <!-- Kontakt Section -->
+      <div>
+        <a href="/kontakt/" class="block py-2 text-gray-800 hover:text-primary transition font-semibold">
+          Kontakt
+        </a>
+        <div class="ml-6 space-y-2 mt-2">
+          <a href="/kontaktdaten-wolfratshausen/" class="block py-1 text-sm text-gray-700 hover:text-primary transition">
+            Wolfratshausen (Praxis)
+          </a>
+          <a href="/urologie-starnberg/" class="block py-1 text-sm text-gray-700 hover:text-primary transition">
+            Starnberg (Klinikum)
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="border-t border-gray-200 pt-4 mt-4 space-y-3">
+        <a href="tel:+498171999499" class="block py-3 bg-accent text-white text-center rounded-lg font-bold hover:bg-accent-dark transition">
+          <i class="fas fa-phone mr-2"></i>
+          Jetzt Anrufen
+        </a>
+        <a href="/termine-online/" class="block py-3 bg-accent text-white text-center rounded-lg font-bold hover:bg-accent-dark transition">
+          <i class="fas fa-calendar-check mr-2"></i>
+          Online-Termin
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="main-content">
+
+    <!-- Urlaubsmeldung -->
+    <div class="bg-amber-50 border-b-2 border-amber-400 py-3 px-4">
+      <div class="container mx-auto flex items-center justify-center gap-3 text-center">
+        <i class="fas fa-triangle-exclamation text-amber-500 text-lg flex-shrink-0"></i>
+        <p class="text-amber-900 font-semibold text-sm sm:text-base">
+          Die Praxis ist vom Dienstag, dem 26. Mai 2026, bis zum Donnerstag, dem 28. Mai 2026, wegen Urlaub geschlossen.
+        </p>
+      </div>
+    </div>
+
+    <!-- ===== Hero ===== -->
+    <section class="py-12 sm:py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-2 gap-10 lg:gap-12 items-center">
+
+          <!-- Text -->
+          <div class="space-y-6">
+            <span class="inline-block text-xs font-bold uppercase tracking-[0.12em] text-primary-dark">
+              Ärztin &amp; Arzt · Wolfratshausen
+            </span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-apobank leading-tight">
+              Ihr Urologe in Wolfratshausen
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-700 leading-relaxed">
+              Fachärztliche Praxis für Frauen und Männer — diskret, mit Zeit für das, was Sie beschäftigt.
+            </p>
+            <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+              Ausführliche Gespräche, kurze Wartezeiten, gründliche Diagnostik. Diskretion und Zeit für unsere Patienten.
+            </p>
+
+            <!-- CTAs (Desktop) -->
+            <div class="hidden md:flex flex-col sm:flex-row gap-4 pt-2">
+              <a href="#online-termin"
+                 class="inline-flex items-center justify-center bg-accent hover:bg-accent-dark text-white font-bold py-3 px-7 rounded-full transition shadow-lg hover:shadow-xl">
+                Termin vereinbaren
+              </a>
+              <a href="tel:+498171999499"
+                 class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-navy-apobank font-bold py-3 px-7 rounded-full transition border border-gray-200">
+                <i class="fas fa-phone text-primary-dark text-sm"></i>
+                +49 (0) 8171 999 499
+              </a>
+            </div>
+
+            <!-- Praxis-Status (live) -->
+            <div id="practice-closed-notice" class="hidden pt-2">
+              <span id="practice-status-text" class="text-sm text-gray-700"></span>
+            </div>
+
+            <p class="pt-2 text-sm text-gray-600">Moosbauerweg 5, 82515 Wolfratshausen (Kreisklinik)</p>
+          </div>
+
+          <!-- Portrait Card -->
+          <div class="relative">
+            <div class="bg-navy-apobank rounded-2xl shadow-2xl overflow-hidden">
+              <Image
+                src={drKurbinImage}
+                alt="Dr. med. Sandra Kurbin – Fachärztin für Urologie in der Praxis Wolfratshausen"
+                width={760}
+                height={620}
+                widths={[400, 600, 760]}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                format="webp"
+                quality={85}
+                class="w-full h-auto object-cover object-[center_22%]"
+                loading="eager"
+                fetchpriority="high"
+              />
+              <div class="p-5 text-center">
+                <p class="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-white/60 mb-1">Praxisinhaberin</p>
+                <p class="font-itc-samuel text-2xl text-white leading-snug">Dr. med. Sandra Kurbin</p>
+                <p class="text-sm text-white/75 mt-1">Fachärztin für Urologie · Naturheilkunde · Psychosomatische Grundversorgung</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Was uns wichtig ist ===== -->
+    <section class="py-12 sm:py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-apobank text-center mb-3">Was uns wichtig ist</h2>
+          <p class="text-sm sm:text-base text-gray-700 text-center mb-8 max-w-2xl mx-auto leading-relaxed">
+            Urologische Anliegen kosten oft Überwindung. Bei uns müssen Sie nichts erklären, was sich von selbst versteht — wir hören zu, fragen nach und nehmen uns Zeit für Sie.
+          </p>
+
+          <!-- Zitat -->
+          <div class="flex items-start gap-4 bg-white rounded-xl p-5 border border-primary/20 mb-8 max-w-3xl mx-auto">
+            <Image
+              src={drKurbinImage}
+              alt="Dr. med. Sandra Kurbin"
+              width={56}
+              height={56}
+              class="w-14 h-14 rounded-full object-cover flex-shrink-0"
+              style="object-position: center 22%;"
+            />
+            <blockquote class="text-gray-700 italic text-sm sm:text-base leading-relaxed">
+              „Mir ist es wichtig, dass Sie sich in unserer Praxis wohl und respektiert fühlen. Urologische Anliegen erfordern Vertrauen – und dieses Vertrauen möchte ich mir bei jedem Patienten verdienen."
+              <footer class="mt-2 text-xs sm:text-sm font-semibold text-navy-apobank not-italic">— Dr. med. Sandra Kurbin, Fachärztin für Urologie</footer>
+            </blockquote>
+          </div>
+
+          <!-- 2x2 Werte -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Vertrauensvolle Atmosphäre</h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Wir hören zu – bevor wir antworten.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Ursachen statt Symptome</h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Beschwerden haben Gründe. Wir suchen sie.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Ganzheitlicher Ansatz</h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Neben der fachärztlichen Urologie behandeln wir mit Naturheilkunde, psychosomatischer Grundversorgung und koreanischer Handakupunktur. Körperliche und psychische Faktoren werden gemeinsam betrachtet.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Interdisziplinäre Vernetzung</h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Eng vernetzt mit Spezialisten – wenn ein Thema mehr braucht als unsere Praxis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Unser Leistungsangebot ===== -->
+    <section class="py-12 sm:py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-apobank text-center mb-3">
+            Unser Leistungsangebot<br/>
+            <span class="text-gray-500 font-semibold text-xl sm:text-2xl">Umfassende urologische Versorgung aus einer Hand</span>
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+            <a href="/diagnostik/" class="block bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md hover:border-primary/40 transition">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Diagnostik</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Ultraschall, Harnflussmessung, Videozystoskopie, PSA</p>
+            </a>
+            <a href="/vorsorge/" class="block bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md hover:border-primary/40 transition">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Vorsorge</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Prostatavorsorge, Nierenultraschall, Blasenspiegelung</p>
+            </a>
+            <a href="/ambulantes-operieren/" class="block bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md hover:border-primary/40 transition">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Ambulantes Operieren</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Eingriffe in der Praxis unter Lokalanästhesie</p>
+            </a>
+            <a href="/stationaere-eingriffe/" class="block bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md hover:border-primary/40 transition">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Operative Sprechstunde</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Mittwochs mit Dr. Dudek in unserer Praxis</p>
+            </a>
+            <a href="/therapie-der-blase-mit-botox/" class="block bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md hover:border-primary/40 transition">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Botox-Therapie</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Blasentherapie bei überaktiver Blase</p>
+            </a>
+            <a href="/akupunktur/" class="block bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md hover:border-primary/40 transition">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Akupunktur</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Komplementärmedizin bei urologischen Beschwerden</p>
+            </a>
+            <a href="/psychosomatik/" class="block bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md hover:border-primary/40 transition">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Psychosomatik</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Psychosomatische Grundversorgung für Körper &amp; Seele</p>
+            </a>
+            <a href="/emsella/" class="block bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md hover:border-primary/40 transition">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">EMSELLA®</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Nicht-invasive Beckenbodentherapie in 28 Minuten</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Operative Urologie / Dr. Dudek ===== -->
+    <section class="py-12 sm:py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-navy-apobank mb-3">
+              Operative Urologie<br/>
+              <span class="text-gray-500 font-semibold text-xl sm:text-2xl">Mittwochs bei uns</span>
+            </h2>
+            <p class="text-sm sm:text-base text-gray-700 leading-relaxed mb-4">
+              Dr. med. Carsten Dudek, Chefarzt der Urologie am Klinikum Starnberg, hält jeden Mittwoch in unserer Praxis in Wolfratshausen Sprechstunde — für Beratung, Voruntersuchung und Nachsorge rund um operative Fragestellungen.
+            </p>
+            <div class="bg-white rounded-lg p-4 border border-primary/20 text-sm text-gray-700">
+              <strong class="text-navy-apobank">Sprechstunde in Wolfratshausen</strong><br/>
+              Mittwoch · 8:00 – 14:00 Uhr · ausschließlich an unserem Standort
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+            <Image
+              src={drDudekImage}
+              alt="Dr. med. Carsten Dudek – Facharzt für Urologie, mittwochs in der Praxis Wolfratshausen"
+              width={640}
+              height={480}
+              widths={[360, 540, 640]}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              format="webp"
+              quality={82}
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+            <div class="p-5">
+              <p class="font-bold text-navy-apobank">Dr. med. Carsten Dudek</p>
+              <p class="text-sm text-gray-600">Chefarzt Urologie, Klinikum Starnberg</p>
+              <p class="text-sm text-gray-600">Facharzt für Urologie</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EMSELLA Teaser (Navy) ===== -->
+    <section class="py-12 sm:py-16 bg-navy-apobank text-white">
+      <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+          <div class="rounded-2xl overflow-hidden shadow-2xl">
+            <Image
+              src={emsellaMannFrauImage}
+              alt="EMSELLA® Behandlungsstuhl für Frauen und Männer in Wolfratshausen"
+              width={640}
+              height={480}
+              widths={[360, 540, 640]}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              format="webp"
+              quality={82}
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold mb-3">
+              Beckenboden stärken<br/>
+              <span class="text-white/70 font-semibold text-xl sm:text-2xl">schmerzfrei · 28 Minuten</span>
+            </h2>
+            <p class="text-sm sm:text-base text-white/85 leading-relaxed mb-6">
+              Nicht-invasiv, vollständig bekleidet – 11.200 Muskelkontraktionen pro Sitzung. Für Frauen und Männer.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="/emsella/" class="inline-flex items-center justify-center bg-accent hover:bg-accent-dark text-white font-bold py-3 px-7 rounded-full transition shadow-lg">
+                Beratungstermin
+              </a>
+              <a href="/downloads/Emsella-Bin-ich-geeignet.pdf" target="_blank" rel="noopener"
+                 class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold py-3 px-7 rounded-full transition border border-white/30">
+                <i class="fas fa-file-pdf text-sm"></i>
+                Bin ich geeignet?
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Zeit, Diskretion, persönliche Betreuung ===== -->
+    <section class="py-12 sm:py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-apobank text-center mb-3">Zeit, Diskretion, persönliche Betreuung</h2>
+          <p class="text-sm sm:text-base text-gray-700 text-center mb-8 max-w-3xl mx-auto leading-relaxed">
+            Persönliche Betreuung, Zeit und gründliche Diagnostik gelten bei uns für alle Patienten. Privatpatienten und Selbstzahler erhalten zusätzlich Termin-Flexibilität, einen separaten Wartebereich und Abrechnung nach GOÄ.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Ausführliche Sprechzeit</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Bis zu 45 Minuten für Ihr Erstgespräch. Keine Stoppuhr.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Termine in 24–48 Stunden</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Kurzfristige Termine für Privatpatienten und Selbstzahler.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Abrechnung nach GOÄ</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Privatärztliche Abrechnung – erstattungsfähig bei PKV und Beihilfe.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Diskretion auf jedem Schritt</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Separater Wartebereich. Vertrauliche Kommunikation – auch per WhatsApp.</p>
+            </div>
+          </div>
+          <div class="mt-8 bg-gradient-to-br from-blue-50 to-white rounded-xl p-6 border border-primary/20 text-center max-w-3xl mx-auto">
+            <p class="text-xs font-bold uppercase tracking-[0.1em] text-primary-dark mb-2">Privatpatienten-Sprechstunde</p>
+            <p class="text-sm sm:text-base text-gray-700 mb-5">Gerne auch außerhalb der regulären Sprechzeiten – nach persönlicher Vereinbarung.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+              <a href="#online-termin" class="inline-flex items-center justify-center bg-accent hover:bg-accent-dark text-white font-bold py-3 px-7 rounded-full transition">Termin vereinbaren</a>
+              <a href="tel:+498171999499" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-navy-apobank font-bold py-3 px-7 rounded-full transition border border-gray-200"><i class="fas fa-phone text-primary-dark text-sm"></i>+49 (0) 8171 999 499</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Ihr Leistungsspektrum / Für Frauen ===== -->
+    <section class="py-12 sm:py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-apobank text-center mb-3">
+            Ihr Leistungsspektrum<br/>
+            <span class="text-gray-500 font-semibold text-xl sm:text-2xl">Alles aus einer Hand</span>
+          </h2>
+          <p class="text-sm sm:text-base text-gray-700 text-center mb-8 max-w-3xl mx-auto leading-relaxed">
+            Als Fachärztin für Urologie mit langjähriger Erfahrung bieten wir Ihnen in unserer Praxis am Moosbauerweg 5 <strong>umfassende urologische Versorgung</strong> für Frauen und Männer. Von der Vorsorge über moderne Diagnostik bis zur Therapie – alles aus einer Hand.
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-8 items-center mb-10">
+            <div>
+              <h3 class="text-lg font-bold text-navy-apobank mb-3">Moderne Diagnostik und individuelle Therapie</h3>
+              <p class="text-sm sm:text-base text-gray-700 leading-relaxed mb-3">
+                Wir verbinden moderne Medizintechnik mit <strong>persönlicher, einfühlsamer Betreuung</strong>. Ob hochauflösender <strong>Ultraschall</strong>, Videoendoskopie oder Verfahren wie EMSELLA® – wir wählen die Methode, die zu Ihrer Situation passt.
+              </p>
+              <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+                Dabei nehmen wir uns Zeit für Sie: ausführliche Gespräche, eine sorgfältige Diagnostik und eine Behandlung, die auf Sie persönlich abgestimmt ist.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <Image src={ultraschallImage} alt="Ultraschall-Diagnostik in der Urologie-Praxis Wolfratshausen" width={400} height={300} format="webp" quality={80} class="w-full h-full object-cover rounded-xl shadow-sm" loading="lazy" />
+              <Image src={sprechzimmerImage} alt="Sprechzimmer der Urologie-Praxis Dr. Kurbin in Wolfratshausen" width={400} height={300} format="webp" quality={80} class="w-full h-full object-cover rounded-xl shadow-sm" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border border-primary/20 max-w-3xl mx-auto">
+            <h3 class="text-lg font-bold text-navy-apobank mb-3">Urologie für Frauen – bei uns selbstverständlich</h3>
+            <p class="text-sm sm:text-base text-gray-700 leading-relaxed mb-3">
+              Viele Patientinnen wissen nicht, dass eine <strong>Urologin auch für Frauen</strong> die richtige Ansprechpartnerin ist. Urologische Beschwerden wie wiederkehrende <strong>Blasenentzündungen</strong>, <strong>Inkontinenz</strong> oder <strong>Beckenbodenschwäche</strong> betreffen Frauen ebenso häufig wie Männer.
+            </p>
+            <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+              In unserer Praxis schaffen wir eine Atmosphäre, in der sich unsere Patienten wohl und respektiert fühlen – mit der nötigen Diskretion und Einfühlsamkeit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Häufige Beschwerden ===== -->
+    <section class="py-12 sm:py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-apobank text-center mb-3">Häufige Beschwerden</h2>
+          <p class="text-sm sm:text-base text-gray-700 text-center mb-8 max-w-2xl mx-auto leading-relaxed">
+            Urologische Symptome betreffen Frauen und Männer jeden Alters. Wir helfen Ihnen bei der Abklärung und Behandlung.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Prostatabeschwerden</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Wenn das Wasserlassen Sie beschäftigt – wir nehmen uns Zeit für eine sorgfältige Abklärung.</p>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Blasenentzündung</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Akut behandeln, langfristig vermeiden – gerade bei wiederkehrenden Infekten.</p>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Inkontinenz &amp; Blasenschwäche</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Ein häufiges Thema, über das selten gesprochen wird. EMSELLA®, Beckenbodentraining oder Medikamente – wir wählen gemeinsam.</p>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Erektionsstörungen</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Diskret und einfühlsam. Wir betrachten körperliche und seelische Ursachen gemeinsam.</p>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Nieren- &amp; Harnsteine</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Schmerzen abklären, Steine sichtbar machen, gemeinsam über das weitere Vorgehen sprechen.</p>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Blut im Urin</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Ein Symptom, das immer abgeklärt gehört – wir tun das gründlich und ohne Verzögerung.</p>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Wiederkehrende Infekte</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Wenn Antibiotika allein nicht reichen – wir suchen nach einem nachhaltigen Weg.</p>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-1 text-sm">Nach Schwangerschaft / OP</h3>
+              <p class="text-xs text-gray-600 leading-relaxed">Der Beckenboden lässt sich gezielt wieder aufbauen – mit EMSELLA® und ergänzenden Therapien.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Testimonials ===== -->
+    <section class="py-12 sm:py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto">
+          <p class="text-xs font-bold uppercase tracking-[0.12em] text-primary-dark text-center mb-2">Stimmen unserer Patienten</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-apobank text-center mb-8">Was uns Patienten zurückkommen lässt</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <figure class="bg-white rounded-xl p-6 border border-gray-200">
+              <div class="text-accent mb-3">★★★★★</div>
+              <blockquote class="text-sm text-gray-700 leading-relaxed italic">„Endlich eine Ärztin, die zuhört. Nach zwei männlichen Urologen, die mein gynäkologisches Anliegen nicht ernst genommen haben, fühlte ich mich bei Dr. Kurbin verstanden. Das Erstgespräch war ausführlich und respektvoll."</blockquote>
+              <figcaption class="mt-4 text-xs text-gray-500"><span class="font-semibold text-navy-apobank">M. C.</span> · Patientin · Google-Bewertung 5★</figcaption>
+            </figure>
+            <figure class="bg-white rounded-xl p-6 border border-gray-200">
+              <div class="text-accent mb-3">★★★★★</div>
+              <blockquote class="text-sm text-gray-700 leading-relaxed italic">„Endlich eine Ärztin, die nicht sofort Antibiotika bei Blasenentzündungen verschreibt, sondern langfristig mit alternativen Methoden behandelt. Dafür bin ich sehr dankbar."</blockquote>
+              <figcaption class="mt-4 text-xs text-gray-500"><span class="font-semibold text-navy-apobank">S. L.</span> · Patientin · Google-Bewertung 5★</figcaption>
+            </figure>
+            <figure class="bg-white rounded-xl p-6 border border-gray-200">
+              <div class="text-accent mb-3">★★★★★</div>
+              <blockquote class="text-sm text-gray-700 leading-relaxed italic">„Ich habe noch nie eine Ärztin erlebt, die sich so umfassend Zeit für gesundheitliche Beratung nimmt und ihr großes Fachwissen so bereitwillig teilt. Diese Praxis kann ich uneingeschränkt empfehlen."</blockquote>
+              <figcaption class="mt-4 text-xs text-gray-500"><span class="font-semibold text-navy-apobank">A. T.</span> · Patient · Google-Bewertung 5★</figcaption>
+            </figure>
+          </div>
+          <p class="text-xs text-gray-400 text-center mt-6">Ausgewählte öffentliche Google-Bewertungen unserer Praxis. Namen anonymisiert.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Zentral gelegen / Gut erreichbar ===== -->
+    <section class="py-12 sm:py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-apobank text-center mb-3">
+            Zentral gelegen<br/>
+            <span class="text-gray-500 font-semibold text-xl sm:text-2xl">Gut erreichbar</span>
+          </h2>
+          <p class="text-sm sm:text-base text-gray-700 text-center mb-8 max-w-2xl mx-auto leading-relaxed">
+            Direkt an der Kreisklinik Wolfratshausen. Kostenlose Parkplätze. Barrierefrei.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+            <div class="bg-gray-50 rounded-lg p-5 border border-gray-200 text-center">
+              <p class="font-bold text-navy-apobank text-sm mb-1">S-Bahn (S7)</p>
+              <p class="text-xs text-gray-600">400 m Fußweg ab Bahnhof Wolfratshausen</p>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-5 border border-gray-200 text-center">
+              <p class="font-bold text-navy-apobank text-sm mb-1">Kostenlos parken</p>
+              <p class="text-xs text-gray-600">Direkt am Gebäude der Kreisklinik</p>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-5 border border-gray-200 text-center">
+              <p class="font-bold text-navy-apobank text-sm mb-1">Barrierefrei</p>
+              <p class="text-xs text-gray-600">Ebenerdig zugänglich</p>
+            </div>
+          </div>
+          <p class="text-xs font-bold uppercase tracking-[0.1em] text-primary-dark text-center mb-5">Unser Einzugsgebiet — Münchner Süden</p>
+          <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="#online-termin" class="inline-flex items-center justify-center bg-accent hover:bg-accent-dark text-white font-bold py-3 px-7 rounded-full transition">Termin vereinbaren</a>
+            <a href="/kontaktdaten-wolfratshausen/" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-navy-apobank font-bold py-3 px-7 rounded-full transition border border-gray-200"><i class="fas fa-map-marker-alt text-primary-dark text-sm"></i>Anfahrt &amp; Kontakt</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Für wen wir da sind (Kasse → Privat) ===== -->
+    <section class="py-12 sm:py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-apobank text-center mb-3">Für wen wir da sind</h2>
+          <p class="text-sm sm:text-base text-gray-700 text-center mb-8 max-w-2xl mx-auto leading-relaxed">
+            Unsere Praxis steht <strong>sowohl Kassenpatienten als auch Privatpatienten</strong> offen.
+          </p>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-xl p-6 border border-primary/20">
+              <div class="w-9 h-1 bg-primary rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-2">Gesetzlich versichert</h3>
+              <p class="text-sm text-gray-700 leading-relaxed mb-4">
+                Auch als gesetzlich Versicherte/r sind Sie bei uns willkommen. Wir behandeln Sie im vollen Rahmen Ihrer Kassenleistungen – mit der gleichen Sorgfalt und Zeit wie alle anderen Patienten.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li class="flex items-start gap-2"><i class="fas fa-check text-primary-dark mt-1 text-xs flex-shrink-0"></i><span>Urologische Basisdiagnostik (Ultraschall, Urin, PSA)</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-check text-primary-dark mt-1 text-xs flex-shrink-0"></i><span>Vorsorgeuntersuchungen (Prostatakrebsvorsorge)</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-check text-primary-dark mt-1 text-xs flex-shrink-0"></i><span>Behandlung urologischer Erkrankungen</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-check text-primary-dark mt-1 text-xs flex-shrink-0"></i><span>Blasen- und Nierensteindiagnostik</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-check text-primary-dark mt-1 text-xs flex-shrink-0"></i><span>Harnwegsinfektion und Antibiotikatherapie</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-check text-primary-dark mt-1 text-xs flex-shrink-0"></i><span>Überweisungen zu Spezialisten und Kliniken</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-check text-primary-dark mt-1 text-xs flex-shrink-0"></i><span>Ambulante Operationen (GKV-abgedeckt)</span></li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-xl p-6 border border-primary/20">
+              <div class="w-9 h-1 bg-accent rounded-full mb-3"></div>
+              <h3 class="font-bold text-navy-apobank mb-2">Privat &amp; Selbstzahler</h3>
+              <p class="text-sm text-gray-700 leading-relaxed mb-4">
+                Privatpatienten und Selbstzahler erhalten zusätzlich Termin-Flexibilität, einen separaten Wartebereich, ausführliche Sprechzeit und Abrechnung nach GOÄ – erstattungsfähig bei PKV und Beihilfe.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-700">
+                <li class="flex items-start gap-2"><i class="fas fa-check text-accent mt-1 text-xs flex-shrink-0"></i><span>Termine kurzfristig in 24–48 Stunden</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-check text-accent mt-1 text-xs flex-shrink-0"></i><span>Bis zu 45 Minuten Erstgespräch</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-check text-accent mt-1 text-xs flex-shrink-0"></i><span>EMSELLA®-Beckenbodentherapie &amp; IGeL-Leistungen</span></li>
+                <li class="flex items-start gap-2"><i class="fas fa-check text-accent mt-1 text-xs flex-shrink-0"></i><span>Sprechstunde auch außerhalb regulärer Zeiten</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EMSELLA Detail (Beleg) ===== -->
+    <section class="py-12 sm:py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy-apobank text-center mb-8">EMSELLA®-Beckenbodentherapie in Wolfratshausen</h2>
+          <div class="grid md:grid-cols-2 gap-8 items-center mb-10">
+            <div class="rounded-2xl overflow-hidden shadow-sm border border-gray-200">
+              <Image src={emsellaGeraetImage} alt="EMSELLA Gerät zur Beckenbodentherapie in Wolfratshausen" width={600} height={450} format="webp" quality={82} class="w-full h-auto object-cover" loading="lazy" />
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+                <p class="text-2xl font-bold text-primary-dark mb-1">28 Min</p>
+                <p class="text-xs text-gray-600 leading-relaxed">pro Sitzung – vollständig bekleidet, keine Ausfallzeit.</p>
+              </div>
+              <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+                <p class="text-2xl font-bold text-primary-dark mb-1">11.200</p>
+                <p class="text-xs text-gray-600 leading-relaxed">Kontraktionen – entspricht 11.200 Kegel-Übungen pro Sitzung.</p>
+              </div>
+              <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+                <p class="text-2xl font-bold text-primary-dark mb-1">0</p>
+                <p class="text-xs text-gray-600 leading-relaxed">Schmerz · Schnitt · Ausfall. Keine Nadeln, keine Betäubung.</p>
+              </div>
+              <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+                <p class="text-2xl font-bold text-primary-dark mb-1">6</p>
+                <p class="text-xs text-gray-600 leading-relaxed">Sitzungen empfohlen, 2× pro Woche. Erste Ergebnisse oft nach 3 Sitzungen.</p>
+              </div>
+            </div>
+          </div>
+          <h3 class="text-lg font-bold text-navy-apobank text-center mb-5">Messbarer Erfolg – Ultraschall-Vergleich</h3>
+          <div class="grid grid-cols-2 gap-4 max-w-2xl mx-auto">
+            <figure class="text-center">
+              <Image src={emsellaVorherImage} alt="Beckenboden vor EMSELLA-Behandlung" width={400} height={300} format="webp" quality={80} class="w-full h-auto object-cover rounded-xl border border-gray-200" loading="lazy" />
+              <figcaption class="text-xs text-gray-500 mt-2">Vor der Behandlung</figcaption>
+            </figure>
+            <figure class="text-center">
+              <Image src={emsellaNachherImage} alt="Beckenboden nach EMSELLA-Behandlung" width={400} height={300} format="webp" quality={80} class="w-full h-auto object-cover rounded-xl border border-gray-200" loading="lazy" />
+              <figcaption class="text-xs text-gray-500 mt-2">Nach der Behandlung</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Sprechzeiten + Standort ===== -->
+    <section class="py-12 sm:py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-navy-apobank mb-5">Wann wir für Sie da sind</h2>
+            <SprechzeitenTabelle variant="full" />
+            <p class="mt-5 text-sm text-gray-700">
+              <i class="fas fa-phone text-primary-dark mr-2"></i>
+              <a href="tel:+498171999499" class="font-semibold text-navy-apobank hover:text-primary transition">+49 (0) 8171 999 499</a>
+            </p>
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-navy-apobank mb-5">Hier finden Sie uns</h2>
+            <div class="bg-white rounded-xl p-6 border border-gray-200">
+              <p class="font-bold text-navy-apobank mb-1">Praxis Wolfratshausen</p>
+              <p class="text-sm text-gray-700">Moosbauerweg 5<br/>82515 Wolfratshausen</p>
+              <p class="text-sm text-gray-600 mt-3">Direkt an der Kreisklinik · Kostenlose Parkplätze</p>
+              <p class="text-sm text-gray-600 mt-3">
+                Die Praxis hat <strong>keinen weiteren Standort</strong>. Sämtliche Sprechstunden und Behandlungen finden in Wolfratshausen statt.
+              </p>
+              <a href="/kontaktdaten-wolfratshausen/" class="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-primary hover:text-primary-dark transition">
+                <i class="fas fa-map-marker-alt text-xs"></i>Anfahrt &amp; Routenplaner
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- Online-Termin Section mit Bestands-/Neupatient-Auswahl -->
+  <section class="py-14 bg-gradient-to-br from-blue-50 to-white" id="online-termin">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-2xl font-bold text-navy-apobank text-center mb-6">Online-Termin vereinbaren</h2>
+
+        <!-- Patient Type Selection -->
+        <div class="bg-white rounded-xl shadow-md p-6 border border-primary/20 mb-8">
+          <h3 class="text-lg font-bold text-navy-apobank mb-2 text-center">Sind Sie bereits Patient/in bei uns?</h3>
+          <p class="text-sm text-gray-600 text-center mb-5">Bitte wählen Sie eine Option, damit wir Ihnen den passenden Buchungsweg anzeigen können.</p>
+          <PatientTypeSelector prefix="lp" />
+        </div>
+
+        <!-- BESTANDSPATIENT: Online-Terminbuchung -->
+        <div id="lp-bestandspatientContent" class="hidden">
+          <div class="bg-white rounded-xl shadow-md p-6 border border-primary/20">
+            <div class="bg-blue-50 border-l-4 border-accent p-4 rounded-lg mb-5">
+              <ul class="space-y-2 text-gray-700 text-sm">
+                <li class="flex items-start gap-3">
+                  <i class="fas fa-check text-primary-dark mt-0.5 flex-shrink-0"></i>
+                  <span>Bitte geben Sie <strong>unbedingt den Grund Ihres Terminwunsches</strong> an, damit wir die benötigte Zeit planen können.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fas fa-check text-primary-dark mt-0.5 flex-shrink-0"></i>
+                  <span>Bedenken Sie, dass wir <strong>zwei Urologen mit unterschiedlichen Schwerpunkten</strong> sind.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Aufklapp-Button -->
+            <button
+              id="termin-toggle"
+              class="w-full py-3 bg-accent hover:bg-accent-dark text-white font-bold rounded-lg transition flex items-center justify-center gap-2"
+              aria-expanded="false"
+              aria-controls="termin-iframe-container"
+            >
+              <i class="fas fa-calendar-check"></i>
+              Termin buchen
+              <i class="fas fa-chevron-down text-sm transition-transform duration-300" id="termin-chevron"></i>
+            </button>
+
+            <!-- iFrame Container (versteckt) -->
+            <div id="termin-iframe-container" class="hidden mt-6">
+              <div class="bg-gray-100 p-4 rounded-lg shadow-inner">
+
+                <!-- Consent overlay – shown until user explicitly loads iframe -->
+                <div id="termin-consent" class="flex flex-col items-center justify-center gap-5 py-16 px-6 text-center">
+                  <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-full flex items-center justify-center">
+                    <i class="fas fa-calendar-check text-primary-dark text-2xl"></i>
+                  </div>
+                  <p class="text-gray-700 text-sm sm:text-base max-w-xl">
+                    Das Buchungsformular wird von <strong>CGM LIFE eServices</strong> (home.cgm-life.de) bereitgestellt.
+                    Beim Laden werden Ihre IP-Adresse und weitere technische Daten an diesen Dienst übertragen.
+                    Bitte klicken Sie auf die Schaltfläche, um das Formular zu laden und dieser Datenübertragung zuzustimmen.
+                  </p>
+                  <button
+                    id="termin-iframe-placeholder"
+                    class="inline-flex items-center gap-2 bg-primary-dark hover:bg-primary text-white font-bold py-3 px-8 rounded-full transition-colors"
+                  >
+                    <i class="fas fa-calendar-alt"></i>
+                    Terminbuchung laden
+                  </button>
+                </div>
+
+                <!-- iframe injected here after consent -->
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEUPATIENT: Kontakthinweis -->
+        <div id="lp-neupatientContent" class="hidden">
+          <div class="bg-white rounded-xl shadow-md p-6 border border-primary/20 text-center">
+            <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-user-plus text-primary-dark text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-navy-apobank mb-3">Herzlich willkommen!</h3>
+            <p class="text-sm sm:text-base text-gray-700 max-w-2xl mx-auto mb-6">
+              Wir freuen uns, dass Sie sich für unsere Praxis interessieren. Für Neupatienten bieten wir die Terminvereinbarung <strong>telefonisch</strong> oder über unsere <strong>Online-Rezeption</strong> an, damit wir Ihr Anliegen vorab besprechen und den passenden Termin finden können.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+              <a href="tel:+498171999499" class="inline-flex items-center justify-center bg-accent hover:bg-accent-dark text-white font-bold py-3 px-6 rounded-lg transition">
+                <i class="fas fa-phone mr-2"></i>
+                +49 (0) 8171 999 499
+              </a>
+              <a href="/kontakt/" class="inline-flex items-center justify-center bg-white hover:bg-gray-50 text-navy-apobank font-bold py-3 px-6 rounded-lg transition border border-gray-200">
+                <i class="fas fa-envelope mr-2"></i>
+                Online-Rezeption
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-12 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-bold text-navy-apobank text-center mb-8">
+          Häufige Fragen an unsere Praxis
+        </h2>
+
+        <div class="space-y-4">
+          <details class="group bg-gradient-to-br from-blue-50 to-white rounded-xl border border-primary/20 overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 font-bold text-navy-apobank text-sm sm:text-base">
+              Ich habe Hemmungen, zum Urologen zu gehen. Was erwartet mich?
+              <i class="fas fa-chevron-down text-primary-dark text-xs transition-transform group-open:rotate-180"></i>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-gray-700 leading-relaxed">
+              Das ist völlig normal – viele unserer Patienten kennen dieses Gefühl. Urologische Themen sind sensibel und mit Scham verbunden. In unserer Praxis legen wir besonderen Wert auf eine einfühlsame, respektvolle Atmosphäre. Dr. Kurbin verfügt neben der Facharztausbildung über Erfahrung in <strong>Naturheilkunde</strong> und eine Zusatzqualifikation in <strong>psychosomatischer Grundversorgung</strong> – das bedeutet: Wir nehmen uns Zeit, hören zu und erklären jeden Schritt. Sie bestimmen das Tempo. Sprechen Sie uns gerne an, wenn Sie besondere Bedenken haben – unser Praxisteam ist dafür da, dass Sie sich wohlfühlen.
+            </div>
+          </details>
+
+          <details class="group bg-gradient-to-br from-blue-50 to-white rounded-xl border border-primary/20 overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 font-bold text-navy-apobank text-sm sm:text-base">
+              Brauche ich eine Überweisung zum Urologen?
+              <i class="fas fa-chevron-down text-primary-dark text-xs transition-transform group-open:rotate-180"></i>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-gray-700 leading-relaxed">
+              Nein, für gesetzlich Versicherte ist keine Überweisung nötig. Sie können direkt einen Termin bei uns vereinbaren – telefonisch unter <a href="tel:+498171999499" class="text-primary-dark hover:text-primary underline">+49 (0) 8171 999 499</a> oder über unsere <a href="/termine-online/" class="text-primary-dark hover:text-primary underline">Online-Terminbuchung</a>.
+            </div>
+          </details>
+
+          <details class="group bg-gradient-to-br from-blue-50 to-white rounded-xl border border-primary/20 overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 font-bold text-navy-apobank text-sm sm:text-base">
+              Welche Kassen werden akzeptiert?
+              <i class="fas fa-chevron-down text-primary-dark text-xs transition-transform group-open:rotate-180"></i>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-gray-700 leading-relaxed">
+              Wir behandeln Patienten aller gesetzlichen und privaten Krankenversicherungen. Zusätzlich bieten wir individuelle Gesundheitsleistungen (IGeL) und Selbstzahler-Leistungen wie die <a href="/emsella/" class="text-primary-dark hover:text-primary underline">EMSELLA®-Therapie</a> an.
+            </div>
+          </details>
+
+          <details class="group bg-gradient-to-br from-blue-50 to-white rounded-xl border border-primary/20 overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 font-bold text-navy-apobank text-sm sm:text-base">
+              Ab welchem Alter sollte ich zur urologischen Vorsorge?
+              <i class="fas fa-chevron-down text-primary-dark text-xs transition-transform group-open:rotate-180"></i>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-gray-700 leading-relaxed">
+              Die gesetzliche Krebsvorsorge für Männer beginnt ab 45 Jahren. Bei familiärer Vorbelastung (Prostatakrebs in der Familie) empfehlen wir bereits ab 40 Jahren mit der <a href="/vorsorge/" class="text-primary-dark hover:text-primary underline">Vorsorge</a> zu beginnen. Die erweiterte Vorsorge mit PSA-Test und Ultraschall bieten wir als individuelle Gesundheitsleistung an.
+            </div>
+          </details>
+
+          <details class="group bg-gradient-to-br from-blue-50 to-white rounded-xl border border-primary/20 overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 font-bold text-navy-apobank text-sm sm:text-base">
+              Wie kann ich einen Termin vereinbaren?
+              <i class="fas fa-chevron-down text-primary-dark text-xs transition-transform group-open:rotate-180"></i>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-gray-700 leading-relaxed">
+              Sie können uns telefonisch unter <a href="tel:+498171999499" class="text-primary-dark hover:text-primary underline">+49 (0) 8171 999 499</a> erreichen oder bequem rund um die Uhr über unsere <a href="/termine-online/" class="text-primary-dark hover:text-primary underline">Online-Terminbuchung</a> einen Termin buchen. Auch außerhalb der Sprechzeiten können Sie online einen Wunschtermin anfragen.
+            </div>
+          </details>
+
+          <details class="group bg-gradient-to-br from-blue-50 to-white rounded-xl border border-primary/20 overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 font-bold text-navy-apobank text-sm sm:text-base">
+              Behandeln Sie auch Frauen?
+              <i class="fas fa-chevron-down text-primary-dark text-xs transition-transform group-open:rotate-180"></i>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-gray-700 leading-relaxed">
+              Ja, selbstverständlich. Die Urologie behandelt Erkrankungen der Harnwege bei Frauen und Männern. Besonders bei Inkontinenz, wiederkehrenden Harnwegsinfekten und Reizblase können wir Ihnen helfen – unter anderem mit der <a href="/emsella/" class="text-primary-dark hover:text-primary underline">EMSELLA®-Beckenbodentherapie</a> und <a href="/akupunktur/" class="text-primary-dark hover:text-primary underline">Akupunktur</a>.
+            </div>
+          </details>
+
+          <details class="group bg-gradient-to-br from-blue-50 to-white rounded-xl border border-primary/20 overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer p-5 font-bold text-navy-apobank text-sm sm:text-base">
+              Was erwartet mich beim ersten Besuch in Ihrer Praxis?
+              <i class="fas fa-chevron-down text-primary-dark text-xs transition-transform group-open:rotate-180"></i>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-gray-700 leading-relaxed">
+              Bei Ihrem ersten Besuch nehmen wir uns besonders viel Zeit für Sie. Bitte bringen Sie Ihre Versichertenkarte, eventuell vorhandene Vorbefunde und eine aktuelle Medikamentenliste mit. Der Termin beginnt mit einem ausführlichen Gespräch, in dem wir Ihre Beschwerden, Vorerkrankungen und Ihre persönliche Situation besprechen. Erst danach folgt – falls nötig – eine körperliche Untersuchung, die wir Ihnen vorab genau erklären. Sie können jederzeit Fragen stellen und bestimmen selbst, was Sie sich zutrauen. Unser Ziel ist es, dass Sie sich von Anfang an gut aufgehoben fühlen. Der gesamte Ersttermin dauert in der Regel 30 bis 45 Minuten. Neupatienten bitten wir, möglichst 10 Minuten vor dem Termin zu erscheinen, damit wir in Ruhe Ihre Daten aufnehmen können.
+            </div>
+          </details>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Ich habe Hemmungen, zum Urologen zu gehen. Was erwartet mich?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Das ist völlig normal – viele unserer Patienten kennen dieses Gefühl. In unserer Praxis legen wir besonderen Wert auf eine einfühlsame, respektvolle Atmosphäre. Dr. Kurbin verfügt über Erfahrung in Naturheilkunde und eine Zusatzqualifikation in psychosomatischer Grundversorgung. Wir nehmen uns Zeit, hören zu und erklären jeden Schritt. Sie bestimmen das Tempo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Brauche ich eine Überweisung zum Urologen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nein, für gesetzlich Versicherte ist keine Überweisung nötig. Sie können direkt einen Termin bei uns vereinbaren – telefonisch unter +49 (0) 8171 999 499 oder über unsere Online-Terminbuchung."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Welche Kassen werden akzeptiert?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Wir behandeln Patienten aller gesetzlichen und privaten Krankenversicherungen. Zusätzlich bieten wir individuelle Gesundheitsleistungen (IGeL) und Selbstzahler-Leistungen wie die EMSELLA®-Therapie an."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ab welchem Alter sollte ich zur urologischen Vorsorge?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Die gesetzliche Krebsvorsorge für Männer beginnt ab 45 Jahren. Bei familiärer Vorbelastung (Prostatakrebs in der Familie) empfehlen wir bereits ab 40 Jahren mit der Vorsorge zu beginnen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wie kann ich einen Termin vereinbaren?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sie können uns telefonisch unter +49 (0) 8171 999 499 erreichen oder bequem rund um die Uhr über unsere Online-Terminbuchung einen Termin buchen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Behandeln Sie auch Frauen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja, selbstverständlich. Die Urologie behandelt Erkrankungen der Harnwege bei Frauen und Männern. Besonders bei Inkontinenz, wiederkehrenden Harnwegsinfekten und Reizblase können wir Ihnen helfen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Was erwartet mich beim ersten Besuch in Ihrer Praxis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bei Ihrem ersten Besuch nehmen wir uns besonders viel Zeit. Bringen Sie Ihre Versichertenkarte, Vorbefunde und eine Medikamentenliste mit. Der Termin beginnt mit einem ausführlichen Gespräch über Ihre Beschwerden und Vorerkrankungen. Erst danach folgt eine Untersuchung, die wir vorab erklären. Der Ersttermin dauert 30 bis 45 Minuten. Bitte erscheinen Sie 10 Minuten vor dem Termin."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Footer - Professional & Clean - iOS Safe Area optimiert -->
+
+    <!-- ===== Final CTA (Navy) ===== -->
+    <section class="py-12 sm:py-16 bg-gradient-to-br from-navy-apobank to-navy-dark text-white">
+      <div class="container mx-auto px-4 text-center max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-[0.12em] text-white/60 mb-3">Jetzt Termin vereinbaren</p>
+        <h2 class="text-2xl sm:text-3xl font-bold mb-3">Sprechen Sie uns an</h2>
+        <p class="text-sm sm:text-base text-white/85 leading-relaxed mb-7">
+          Telefonisch oder über unser Online-System – wir melden uns kurzfristig bei Ihnen zurück.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#online-termin" class="inline-flex items-center justify-center bg-accent hover:bg-accent-dark text-white font-bold py-3 px-7 rounded-full transition shadow-lg">Termin vereinbaren</a>
+          <a href="tel:+498171999499" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold py-3 px-7 rounded-full transition border border-white/30"><i class="fas fa-phone text-sm"></i>+49 (0) 8171 999 499</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-gray-100 py-10" style="padding-bottom: calc(2.5rem + var(--safe-area-inset-bottom, 0px));">
+    <div class="container mx-auto px-4" style="padding-left: max(1rem, var(--safe-area-inset-left, 1rem)); padding-right: max(1rem, var(--safe-area-inset-right, 1rem));">
+
+      <!-- Main Footer Content - 3 Columns -->
+      <div class="grid md:grid-cols-3 gap-10 mb-8">
+
+        <!-- Kontakt Wolfratshausen -->
+        <div>
+          <h3 class="text-lg font-bold text-navy-apobank mb-4">Kontakt</h3>
+          <div class="text-sm space-y-2 text-gray-700">
+            <p class="font-semibold text-navy-apobank">Urologische Praxis<br>Dr. med. Sandra Kurbin</p>
+            <p class="mt-3">
+              <i class="fas fa-map-marker-alt text-primary-dark mr-2"></i>
+              Moosbauerweg 5<br>
+              <span class="ml-5">82515 Wolfratshausen</span>
+            </p>
+            <p>
+              <i class="fas fa-phone text-primary-dark mr-2"></i>
+              <a href="tel:+498171999499" class="hover:text-primary transition">+49 (0) 8171 999 499</a>
+            </p>
+            <p class="text-xs text-gray-500 ml-6">
+              <i class="fas fa-robot mr-1"></i> KI-Telefonsystem: Wir rufen kurzfristig zurück.
+            </p>
+            <p>
+              <i class="fas fa-comment-dots text-primary-dark mr-2"></i>
+              <a href="/kontakt/" class="hover:text-primary transition">Kontaktformular</a>
+            </p>
+          </div>
+          <div class="mt-4">
+            <a href="/kontaktdaten-wolfratshausen/" class="text-sm text-primary hover:text-primary-dark transition font-semibold">
+              <i class="fas fa-arrow-right mr-1"></i> Anfahrt & Routenplaner
+            </a>
+          </div>
+        </div>
+
+        <!-- Sprechzeiten -->
+        <div>
+          <h3 class="text-lg font-bold text-navy-apobank mb-4">Sprechzeiten</h3>
+          <SprechzeitenTabelle variant="compact" />
+        </div>
+
+        <!-- Downloads -->
+        <div>
+          <h3 class="text-lg font-bold text-navy-apobank mb-4">Unterlagen EMSELLA®</h3>
+          <nav class="space-y-2 text-sm">
+            <a href="/downloads/Emsella-Broschuere-Frauen.pdf" target="_blank" rel="noopener" class="flex items-center text-gray-700 hover:text-primary transition">
+              <i class="fas fa-file-pdf text-primary-dark mr-3 w-4"></i>
+              Broschüre für Frauen
+            </a>
+            <a href="/downloads/Emsella-Broschuere-Maenner.pdf" target="_blank" rel="noopener" class="flex items-center text-gray-700 hover:text-primary transition">
+              <i class="fas fa-file-pdf text-primary-dark mr-3 w-4"></i>
+              Broschüre für Männer
+            </a>
+            <a href="/downloads/Emsella-Kurzinfo-Frauen.pdf" target="_blank" rel="noopener" class="flex items-center text-gray-700 hover:text-primary transition">
+              <i class="fas fa-file-pdf text-primary-dark mr-3 w-4"></i>
+              Kurzinfo für Frauen
+            </a>
+            <a href="/downloads/Emsella-Kurzinfo.pdf" target="_blank" rel="noopener" class="flex items-center text-gray-700 hover:text-primary transition">
+              <i class="fas fa-file-pdf text-primary-dark mr-3 w-4"></i>
+              Kurzinfo für Patienten
+            </a>
+            <a href="/downloads/Emsella-Bin-ich-geeignet.pdf" target="_blank" rel="noopener" class="flex items-center text-gray-700 hover:text-primary transition">
+              <i class="fas fa-file-pdf text-primary-dark mr-3 w-4"></i>
+              Bin ich geeignet?
+            </a>
+            <p class="text-xs font-bold text-navy-apobank pt-3 pb-1">Anfahrt</p>
+            <a href="/downloads/Anfahrt-Urologie-Wolfratshausen.pdf" target="_blank" rel="noopener" class="flex items-center text-gray-700 hover:text-primary transition">
+              <i class="fas fa-map-marked-alt text-primary-dark mr-3 w-4"></i>
+              Praxis Wolfratshausen
+            </a>
+            <a href="/downloads/Anfahrt-Klinikum-Starnberg.pdf" target="_blank" rel="noopener" class="flex items-center text-gray-700 hover:text-primary transition">
+              <i class="fas fa-map-marked-alt text-primary-dark mr-3 w-4"></i>
+              Klinikum Starnberg
+            </a>
+          </nav>
+        </div>
+
+      </div>
+
+      <!-- Copyright & Legal -->
+      <div class="text-center text-sm text-gray-600 pt-6 border-t border-gray-300">
+        <p class="mb-3">© {new Date().getFullYear()} Urologische Praxis Dr. med. Sandra Kurbin | Alle Rechte vorbehalten</p>
+        <div class="flex justify-center gap-6">
+          <a href="/impressum/" class="hover:text-primary transition font-medium">Impressum</a>
+          <span class="text-gray-400">|</span>
+          <a href="/datenschutz/" class="hover:text-primary transition font-medium">Datenschutz</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Online-Rezeption: eigener Button + Consent-Modal (ClickDoc erst nach Einwilligung laden) -->
+
+  <!-- Floating Button (Desktop) -->
+  <button
+    id="rezeption-open-btn"
+    class="hidden md:flex fixed items-center gap-2 bg-accent hover:bg-accent-dark text-white font-bold py-3 px-5 rounded-full shadow-lg transition-colors z-50"
+    style="bottom: calc(2rem + var(--safe-area-inset-bottom, 0px)); right: calc(2rem + var(--safe-area-inset-right, 0px));"
+    aria-label="Online-Rezeption öffnen"
+  >
+    <i class="fas fa-laptop-medical"></i>
+    Online-Rezeption
+  </button>
+
+  <!-- Consent Modal Backdrop -->
+  <div id="rezeption-modal" class="hidden fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="rezeption-modal-title">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 relative">
+      <button id="rezeption-modal-close" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition" aria-label="Schließen">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="flex flex-col items-center text-center gap-4">
+        <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center">
+          <i class="fas fa-laptop-medical text-accent text-2xl"></i>
+        </div>
+        <h2 id="rezeption-modal-title" class="text-xl font-bold text-navy-apobank">Online-Rezeption laden?</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Die Online-Rezeption wird von <strong>ClickDoc</strong> (assistant.clickdoc.de) bereitgestellt.
+          Beim Laden werden Ihre <strong>IP-Adresse</strong> und weitere technische Daten an diesen Dienst übertragen.
+          Weitere Informationen finden Sie in unserer <a href="/datenschutz/" class="text-primary-dark hover:underline">Datenschutzerklärung</a>.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 w-full mt-2">
+          <button id="rezeption-consent-cancel" class="flex-1 py-3 px-4 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-50 font-semibold transition text-sm">
+            Abbrechen
+          </button>
+          <button id="rezeption-consent-accept" class="flex-1 py-3 px-4 rounded-full bg-accent hover:bg-accent-dark text-white font-bold transition text-sm">
+            <i class="fas fa-check mr-1"></i> Zustimmen &amp; laden
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var loaded = false;
+
+      function openModal() {
+        document.getElementById('rezeption-modal').classList.remove('hidden');
+      }
+      function closeModal() {
+        document.getElementById('rezeption-modal').classList.add('hidden');
+      }
+      function loadClickDoc() {
+        if (loaded) return;
+        loaded = true;
+        closeModal();
+
+        var s = document.createElement('script');
+        s.src = 'https://assistant.clickdoc.de/embed/online-assistant-embed.min.js?identifier=f4c3faec-a57d-47a7-ad6f-f5786308895c&context=EXTERNAL_IDENTIFIER&color=FFB366&preventClose=true';
+        s.async = true;
+
+        // As soon as the ClickDoc button (#or-open-assistant) appears in the DOM,
+        // hide it and programmatically click it so the widget opens immediately.
+        var observer = new MutationObserver(function (mutations, obs) {
+          var btn = document.getElementById('or-open-assistant');
+          if (btn) {
+            obs.disconnect();
+            btn.style.display = 'none'; // hide native button
+            btn.click();               // open widget directly
+          }
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+
+        document.body.appendChild(s);
+      }
+
+      document.getElementById('rezeption-open-btn').addEventListener('click', openModal);
+      document.getElementById('rezeption-modal-close').addEventListener('click', closeModal);
+      document.getElementById('rezeption-consent-cancel').addEventListener('click', closeModal);
+      document.getElementById('rezeption-consent-accept').addEventListener('click', loadClickDoc);
+
+      // Close on backdrop click
+      document.getElementById('rezeption-modal').addEventListener('click', function (e) {
+        if (e.target === this) closeModal();
+      });
+    })();
+  </script>
+
+  <!-- Matomo Analytics -->
+  <script is:inline>
+    var _paq=window._paq=window._paq||[];_paq.push(['trackPageView']);_paq.push(['enableLinkTracking']);(function(){var u="https://urologiewor.matomo.cloud/";_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setSiteId','1']);_paq.push(['addTracker',u+'matomo.php','3']);var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=!0;g.src='https://cdn.matomo.cloud/urologiewor.matomo.cloud/matomo.js';s.parentNode.insertBefore(g,s)})();
+  </script>
+
+  <!-- Back to Top Button - iOS Safe Area optimiert -->
+  <button
+    onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+    class="fixed bg-gray-600 hover:bg-gray-700 text-white w-12 h-12 rounded-full shadow-lg transition flex items-center justify-center z-50"
+    style="bottom: calc(2rem + var(--safe-area-inset-bottom, 0px)); left: calc(2rem + var(--safe-area-inset-left, 0px));"
+    aria-label="Nach oben scrollen"
+  >
+    ↑
+  </button>
+
+  <!-- CTA-Bar: top-Wert dynamisch an tatsächliche Header-Höhe anpassen -->
+  <script>
+    (function() {
+      const header = document.querySelector('header');
+      const ctaBar = document.getElementById('mobile-cta-bar');
+      if (!header || !ctaBar) return;
+
+      // ResizeObserver fires async (no forced reflow) and covers resize + font-load changes
+      new ResizeObserver(function(entries) {
+        ctaBar.style.top = entries[0].contentRect.height + 'px';
+      }).observe(header);
+    })();
+  </script>
+
+  <!-- Mobile Drawer Script -->
+  <script>
+    const menuButton = document.getElementById('mobile-menu-button');
+    const menu = document.getElementById('mobile-menu');
+    const overlay = document.getElementById('mobile-menu-overlay');
+    const closeBtn = document.getElementById('mobile-menu-close');
+
+    function openMenu() {
+      menu.classList.add('drawer-open');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => overlay.classList.add('drawer-open'));
+      document.body.classList.add('menu-open');
+      menuButton.setAttribute('aria-expanded', 'true');
+      menuButton.setAttribute('aria-label', 'Menü schließen');
+    }
+
+    function closeMenu() {
+      menu.classList.remove('drawer-open');
+      overlay.classList.remove('drawer-open');
+      document.body.classList.remove('menu-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Menü öffnen');
+      setTimeout(() => overlay.classList.add('hidden'), 300);
+    }
+
+    if (menuButton && menu && overlay && closeBtn) {
+      menuButton.addEventListener('click', openMenu);
+      closeBtn.addEventListener('click', closeMenu);
+      overlay.addEventListener('click', closeMenu);
+
+      // Schließen bei Link-Klick
+      menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      // Escape-Taste
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+    }
+  </script>
+
+  <!-- Header Glass-Effekt erst nach Scroll aktivieren (LCP-Optimierung) -->
+  <script>
+    const header = document.querySelector('.glass-header');
+    if (header) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 10) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }, { passive: true });
+    }
+  </script>
+
+  <!-- Termin-iFrame Aufklapp Script -->
+  <script>
+    (function() {
+      const terminToggle = document.getElementById('termin-toggle');
+      const terminContainer = document.getElementById('termin-iframe-container');
+      const terminChevron = document.getElementById('termin-chevron');
+      const terminConsentBtn = document.getElementById('termin-iframe-placeholder');
+      const terminConsent = document.getElementById('termin-consent');
+      let iframeLoaded = false;
+
+      // Step 1: Toggle opens the container (shows consent overlay)
+      if (terminToggle && terminContainer) {
+        terminToggle.addEventListener('click', () => {
+          const isOpen = terminToggle.getAttribute('aria-expanded') === 'true';
+
+          if (isOpen) {
+            terminContainer.classList.add('hidden');
+            terminToggle.setAttribute('aria-expanded', 'false');
+            terminChevron.style.transform = 'rotate(0deg)';
+          } else {
+            terminContainer.classList.remove('hidden');
+            terminToggle.setAttribute('aria-expanded', 'true');
+            terminChevron.style.transform = 'rotate(180deg)';
+            terminContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+
+      // Step 2: Consent button loads the iframe
+      if (terminConsentBtn) {
+        terminConsentBtn.addEventListener('click', () => {
+          if (!iframeLoaded) {
+            const iframe = document.createElement('iframe');
+            iframe.src = 'https://home.cgm-life.de/eServices/embed.html?institution=013001309';
+            iframe.className = 'w-full h-[700px] border-0 rounded';
+            iframe.title = 'CGM LIFE eServices Terminbuchung';
+            iframe.allow = 'geolocation';
+            terminConsent.replaceWith(iframe);
+            iframeLoaded = true;
+          }
+        });
+      }
+    })();
+  </script>
+
+<!-- Structured Data - LocalBusiness (am Body-Ende, nicht render-blockierend) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  "@id": "https://www.urologie-wor.de/",
+  "name": "Urologie Wolfratshausen - Dr. med. Sandra Kurbin",
+  "alternateName": "Urologische Praxis Dr. Kurbin Wolfratshausen",
+  "description": "Fachärztin für Urologie in Wolfratshausen im Süden von München. Moderne urologische Diagnostik, Therapie und Vorsorge. Spezialisiert auf EMSELLA® Beckenboden-Therapie, Inkontinenzbehandlung, Prostata-Vorsorge und alternative Heilmethoden.",
+  "url": "https://www.urologie-wor.de/",
+  "telephone": "+498171999499",
+  "email": "info@urologie-wor.de",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Moosbauerweg 5",
+    "addressLocality": "Wolfratshausen",
+    "postalCode": "82515",
+    "addressCountry": "DE"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "47.9114449",
+    "longitude": "11.4285623"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday"],
+      "opens": "08:00",
+      "closes": "15:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Thursday",
+      "opens": "08:00",
+      "closes": "14:00"
+    }
+  ],
+  "priceRange": "$$",
+  "medicalSpecialty": "Urologic",
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Wolfratshausen"
+    },
+    {
+      "@type": "City",
+      "name": "Geretsried"
+    },
+    {
+      "@type": "City",
+      "name": "Bad Tölz"
+    },
+    {
+      "@type": "City",
+      "name": "Starnberg"
+    },
+    {
+      "@type": "City",
+      "name": "München Süd"
+    }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Urologische Leistungen",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "EMSELLA® München - Beckenboden-Therapie"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "EMSELLA® Wolfratshausen"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Inkontinenzbehandlung München Süd"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Urologische Vorsorge"
+        }
+      }
+    ]
+  },
+  "memberOf": [
+    {
+      "@type": "Organization",
+      "name": "Berufsverband der Deutschen Urologen e.V."
+    }
+  ],
+  "employee": {
+    "@type": "Physician",
+    "name": "Dr. med. Sandra Kurbin",
+    "medicalSpecialty": "Urologic",
+    "qualification": [
+      "Fachärztin für Urologie",
+      "Psychosomatische Grundversorgung"
+    ]
+  }
+}
+</script>
+
+<!-- Praxis Öffnungszeiten Check Script -->
+<script>
+  (function() {
+    // Öffnungszeiten definieren (gemeinsam genutzt)
+    const openingHours = {
+      1: [{ start: 8 * 60, end: 14 * 60 }], // Montag: 08:00-14:00
+      2: [{ start: 8 * 60, end: 15 * 60 }], // Dienstag: 08:00-15:00
+      3: [{ start: 8 * 60, end: 14 * 60 }], // Mittwoch: 08:00-14:00
+      4: [{ start: 8 * 60, end: 14 * 60 }], // Donnerstag: 08:00-14:00
+      // Freitag: nach Vereinbarung → kein Eintrag → gilt als geschlossen
+    };
+
+    function isPracticeClosed() {
+      const now = new Date();
+      const day = now.getDay(); // 0 = Sonntag, 1 = Montag, ..., 6 = Samstag
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const timeInMinutes = hours * 60 + minutes;
+
+      // Samstag (6) und Sonntag (0) sind immer geschlossen
+      if (day === 0 || day === 6) {
+        return true;
+      }
+
+      // Prüfe ob aktuelle Zeit in Öffnungszeiten liegt
+      const todayHours = openingHours[day];
+      if (!todayHours) {
+        return true; // Kein Eintrag = geschlossen
+      }
+
+      for (const period of todayHours) {
+        if (timeInMinutes >= period.start && timeInMinutes < period.end) {
+          return false; // Praxis ist offen
+        }
+      }
+
+      return true; // Außerhalb der Öffnungszeiten
+    }
+
+    function getNextOpeningDateTime() {
+      const now = new Date();
+      let checkDate = new Date(now);
+
+      // Maximale Suche: 14 Tage in die Zukunft
+      for (let i = 0; i < 14; i++) {
+        const day = checkDate.getDay();
+        const hours = openingHours[day];
+
+        if (hours && hours.length > 0) {
+          // Wenn es heute ist, prüfe ob noch eine Öffnungszeit kommt
+          if (i === 0) {
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            for (const period of hours) {
+              if (currentMinutes < period.start) {
+                // Es gibt heute noch eine Öffnung
+                const openingTime = new Date(checkDate);
+                openingTime.setHours(Math.floor(period.start / 60), period.start % 60, 0, 0);
+                return openingTime;
+              }
+            }
+          } else {
+            // An einem zukünftigen Tag: nimm die erste Öffnungszeit
+            const openingTime = new Date(checkDate);
+            openingTime.setHours(Math.floor(hours[0].start / 60), hours[0].start % 60, 0, 0);
+            return openingTime;
+          }
+        }
+
+        // Nächsten Tag prüfen
+        checkDate.setDate(checkDate.getDate() + 1);
+        checkDate.setHours(0, 0, 0, 0);
+      }
+
+      return null; // Fallback
+    }
+
+    function formatDateTime(date, short = false, veryShort = false) {
+      if (!date) return '';
+
+      const days = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+      const daysShort = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+      const months = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+      const monthsShort = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+
+      const dayName = (short || veryShort) ? daysShort[date.getDay()] : days[date.getDay()];
+      const day = date.getDate();
+      const month = veryShort ? monthsShort[date.getMonth()] : months[date.getMonth()];
+      const hours = String(date.getHours()).padStart(2, '0');
+      const minutes = String(date.getMinutes()).padStart(2, '0');
+
+      if (veryShort) {
+        return `Ab ${dayName} ${day}.${month} ${hours}:${minutes} Uhr`;
+      }
+      if (short) {
+        return `Ab ${dayName}, ${day}. ${month} ${hours}:${minutes} Uhr telefonisch erreichbar`;
+      }
+      return `Am ${dayName}, ${day}. ${month} sind wir ab ${hours}:${minutes} Uhr wieder telefonisch erreichbar`;
+    }
+
+    // matchMedia statt window.innerWidth — löst keinen Reflow aus
+    const mobileQuery = window.matchMedia('(max-width: 767px)');
+
+    // Prüfe Status und zeige Anzeige
+    function updatePracticeStatus() {
+      const closedIndicator = document.getElementById('practice-closed-notice');
+      const statusText = document.getElementById('practice-status-text');
+      const mobileStatusBanner = document.getElementById('mobile-practice-status');
+      const mobileStatusText = document.getElementById('mobile-practice-status-text');
+
+      if (isPracticeClosed()) {
+        const nextOpening = getNextOpeningDateTime();
+        const heroMessage = formatDateTime(nextOpening, mobileQuery.matches);
+        const stickyMessage = formatDateTime(nextOpening, false, true); // veryShort für Sticky Banner
+
+        // Desktop/Hero Bereich
+        if (statusText) {
+          statusText.textContent = heroMessage;
+        }
+        if (closedIndicator) {
+          closedIndicator.classList.remove('hidden');
+        }
+
+        // Mobile Sticky Banner (nur auf mobil, extra kurz)
+        if (mobileStatusText) {
+          mobileStatusText.textContent = stickyMessage;
+        }
+        if (mobileStatusBanner) {
+          mobileStatusBanner.classList.remove('hidden');
+        }
+      } else {
+        // Verstecke beide wenn offen
+        if (closedIndicator) {
+          closedIndicator.classList.add('hidden');
+        }
+        if (mobileStatusBanner) {
+          mobileStatusBanner.classList.add('hidden');
+        }
+      }
+    }
+
+    // Initiale Prüfung beim Laden
+    updatePracticeStatus();
+
+    // Aktualisiere alle 60 Sekunden
+    setInterval(updatePracticeStatus, 60000);
+
+    // Aktualisiere bei Breakpoint-Wechsel (matchMedia statt resize — kein Reflow)
+    mobileQuery.addEventListener('change', updatePracticeStatus);
+  })();
+</script>
+
+<script>
+  // ITC Samuel Font lazy laden (nicht LCP-kritisch)
+  const style = document.createElement('style');
+  style.textContent = `
+    @font-face {
+      font-family: 'ITC Samuel';
+      src: url('/fonts/ITC Samuel W01 Regular.woff2?v=59f8d0f4') format('woff2');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    .font-itc-samuel {
+      font-family: 'ITC Samuel', serif;
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+
+</body>
+</html>

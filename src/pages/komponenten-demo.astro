@@ -1,0 +1,106 @@
+---
+// Demo: wiederverwendbare Komponenten — alle als Astro-Komponenten
+// (TopBar, PrimaryCtaButton, PhoneCta, SectionHeading, SiteFooter).
+import '../styles/global.css';
+import SectionHeading from '../components/SectionHeading.astro';
+import PhoneCta from '../components/PhoneCta.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import TopBar from '../components/TopBar.astro';
+import PrimaryCtaButton from '../components/PrimaryCtaButton.astro';
+---
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Komponenten-Demo · Top-Bar &amp; Footer</title>
+  <meta name="robots" content="noindex" />
+  <!-- Font Awesome (auf der Site global vorhanden) -->
+  <link rel="stylesheet" href="/css/fontawesome.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/css/fontawesome.min.css" /></noscript>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d1d1f; }
+    .demo-main { max-width: 800px; margin: 0 auto; padding: 64px 24px; min-height: 50vh; }
+    .demo-main h1 { color: #10243d; }
+    .demo-main code { background: #f5f5f7; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <TopBar active="emsella" />
+
+  <main class="demo-main">
+    <h1>Wiederverwendbare Komponenten</h1>
+    <p>Oben die Astro-Komponente <code>&lt;TopBar /&gt;</code>,
+       unten der Footer als <code>&lt;SiteFooter /&gt;</code>.</p>
+    <pre><code>import TopBar from '../components/TopBar.astro';
+&lt;TopBar active="emsella" /&gt;
+
+import SiteFooter from '../components/SiteFooter.astro';
+&lt;SiteFooter /&gt;</code></pre>
+    <p>Der Footer bezieht Sprechzeiten, Telefon und Adresse aus
+       <code>practice-data.ts</code> (Single Source of Truth).</p>
+
+    <h2 style="color:#10243d;margin-top:48px;">Primär-CTA-Button</h2>
+    <p><code>&lt;PrimaryCtaButton /&gt;</code> – Text über das <code>text</code>-Prop
+       (Default: „Termin vereinbaren"), Ziel über <code>href</code>, Icon über <code>icon</code>
+       (<code>icon="none"</code> = ohne Icon).</p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:20px 0;">
+      <PrimaryCtaButton />
+      <PrimaryCtaButton text="Beratungstermin" />
+      <PrimaryCtaButton text="Jetzt anrufen" href="tel:+498171999499" icon="fa-phone" />
+      <PrimaryCtaButton text="Mehr erfahren" href="/leistungsangebot/" icon="none" />
+    </div>
+    <pre><code>&lt;PrimaryCtaButton /&gt;
+&lt;PrimaryCtaButton text="Beratungstermin" /&gt;
+&lt;PrimaryCtaButton text="Jetzt anrufen" href="tel:+498171999499" icon="fa-phone" /&gt;</code></pre>
+
+    <h2 style="color:#10243d;margin-top:48px;">Telefon-CTA (Astro)</h2>
+    <p><code>&lt;PhoneCta&gt;</code> – zeigt „Jetzt anrufen" nur auf wählfähigen Geräten in
+       schmalem Viewport, sonst die Rufnummer. <code>variant="secondary"</code> (blau,
+       Default) | <code>"primary"</code> (amber).</p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:20px 0;">
+      <PhoneCta />
+      <PhoneCta variant="primary" />
+    </div>
+    <pre><code>&lt;PhoneCta /&gt;                    sekundär (blau, Default)
+&lt;PhoneCta variant="primary" /&gt;   bernstein/amber</code></pre>
+
+    <h2 style="color:#10243d;margin-top:48px;">SectionHeading (Astro)</h2>
+    <p><code>&lt;SectionHeading&gt;</code> – zweizeilige Überschrift + optionales
+       Eyebrow + Intro. <code>background="white|grey"</code> rendert eine
+       Kopf-Bahn; Schriftfarben pro Zeile überschreibbar
+       (<code>titleColor</code>, <code>subtitleColor</code>, …).</p>
+  </main>
+
+  <!-- SectionHeading: volle Breite, daher außerhalb des schmalen <main> -->
+  <SectionHeading
+    background="white"
+    eyebrow="Für Privatpatienten & Selbstzahler"
+    title="Zeit, Diskretion,"
+    titleBottom="persönliche Betreuung"
+    intro="Persönliche Betreuung, Zeit und gründliche Diagnostik gelten bei uns für alle Patienten."
+  />
+  <SectionHeading
+    background="grey"
+    title="Ihr Leistungsspektrum"
+    titleBottom="Alles aus einer Hand"
+    intro="Von der Vorsorge über moderne Diagnostik bis zur Therapie – alles aus einer Hand."
+  />
+  <SectionHeading
+    background="white"
+    align="left"
+    title="Apple-Ink-Überschrift"
+    titleBottom="linksbündig"
+    titleColor="var(--g800)"
+    intro="Override-Beispiel: titleColor=&quot;var(--g800)&quot; statt Navy-Default, align=&quot;left&quot;."
+  />
+  <SectionHeading
+    background="grey"
+    title="Akzent-Unterzeile"
+    titleBottom="abweichende Farbe"
+    subtitleColor="var(--a)"
+  />
+
+  <SiteFooter />
+</body>
+</html>

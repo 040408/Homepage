@@ -1,0 +1,10 @@
+# HTTPS und www erzwingen fuer urologie-wor.de
+RewriteEngine On
+
+# HTTPS erzwingen
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# non-www auf www weiterleiten
+RewriteCond %{HTTP_HOST} ^urologie-wor\.de$ [NC]
+RewriteRule ^(.*)$ https://www.urologie-wor.de/$1 [R=301,L]
